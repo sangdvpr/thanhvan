@@ -645,6 +645,31 @@ function furTex(){return makeTex(256,256,function(g,w,h){
   g.fillStyle='#eae6e0';g.fillRect(0,0,w,h);
   streaks(g,w,h,900,['#b8b0a4','#989084','#f6f2ea','#7e766a'],true,.16,.42);
 },2,2)}
+function skinTex(){return makeTex(256,256,function(g,w,h){
+  g.fillStyle='#f8e7d6';g.fillRect(0,0,w,h);
+  speckle(g,w,h,900,['#f2d4bc','#fbeee0','#eec9ae','#f6dcc4'],1.5,5,.14,.34);
+  speckle(g,w,h,120,['#e8b498','#dfa888'],2,7,.08,.2);
+},2,2)}
+function hairTex(){return makeTex(256,256,function(g,w,h){
+  g.fillStyle='#8a8496';g.fillRect(0,0,w,h);
+  streaks(g,w,h,1100,['#5a5468','#c8c2d4','#6e687c','#a49eb2','#484254'],true,.22,.55);
+},3,2)}
+function robePatternTex(){return makeTex(256,256,function(g,w,h){
+  g.fillStyle='#f2f2ec';g.fillRect(0,0,w,h);
+  speckle(g,w,h,260,['#e4e6dc','#fafaf4'],2,8,.14,.3);
+  /* Vân mây thêu lặp lại */
+  g.strokeStyle='rgba(105,118,112,.5)';g.lineWidth=2.4;g.lineCap='round';
+  for(var ry=0;ry<4;ry++)for(var rx=0;rx<4;rx++){
+    var cx=rx*64+(ry%2?32:6),cy=ry*64+30;
+    g.beginPath();g.arc(cx,cy,13,Math.PI*.15,Math.PI*1.75);g.stroke();
+    g.beginPath();g.arc(cx+3,cy-1,7.5,Math.PI*1.8,Math.PI*.35,true);g.stroke();
+    g.beginPath();g.moveTo(cx-16,cy+12);g.quadraticCurveTo(cx,cy+19,cx+18,cy+11);g.stroke();
+  }
+  g.fillStyle='rgba(150,124,70,.55)';
+  for(var dy=0;dy<4;dy++)for(var dx=0;dx<4;dx++){
+    g.beginPath();g.arc(dx*64+(dy%2?6:38),dy*64+8,2.2,0,6.3);g.fill();
+  }
+},5,3)}
 var TEX={
   grassDetail:grassDetailTex(80,80),
   bark:barkTex(),
@@ -657,6 +682,9 @@ var TEX={
   bambooLeaf:leafClusterTex(true),
   bamboo:bambooTex(),
   fabric:fabricTex(),
+  skin:skinTex(),
+  hair:hairTex(),
+  robePattern:robePatternTex(),
   fur:furTex(),
   waterBump:makeTex(256,256,function(g,w,h){
     g.fillStyle='#808080';g.fillRect(0,0,w,h);
@@ -1101,7 +1129,7 @@ function instanced(geo,mat,pts,place,shadow,parent){
     });
   }
   /* Pines: tapered trunk, whorled branches, rough tiers + needle cards */
-  var pines=scatter(GFX.software?95:135,15,90);
+  var pines=scatter(GFX.software?52:76,16,90);
   instanced(new THREE.CylinderGeometry(.13,.36,8.8,8),trunkMat,pines,function(p){
     dummy.position.set(p.x,p.y+4.4*p.s,p.z);dummy.scale.setScalar(p.s);dummy.rotation.set(0,p.rot,0)});
   instanced(new THREE.ConeGeometry(.62,.85,8),trunkMat,pines,function(p){
@@ -1141,7 +1169,7 @@ function instanced(geo,mat,pts,place,shadow,parent){
   });
   leafCards(pineCards,cardMat(TEX.needleCluster,.055),.33,.25,.78,.98);
   /* Cherry trees: splitting limbs + blossom-cluster cards */
-  var cherries=scatter(34,16,80);
+  var cherries=scatter(19,16,80);
   instanced(new THREE.CylinderGeometry(.15,.34,3.4,8),trunkMat,cherries,function(p){
     dummy.position.set(p.x,p.y+1.7*p.s,p.z);dummy.scale.setScalar(p.s);
     dummy.rotation.set(rand(-.03,.03),p.rot,rand(-.03,.03))});
@@ -1158,7 +1186,7 @@ function instanced(geo,mat,pts,place,shadow,parent){
   });
   leafCards(cherryCards,cardMat(TEX.blossomCluster,.06),.96,.28,.86,1.0);
   /* Broadleaf trees: thick trunk, spreading limbs, dense leaf cards */
-  var broad=scatter(GFX.software?16:26,18,86);
+  var broad=scatter(GFX.software?9:15,18,86);
   instanced(new THREE.CylinderGeometry(.2,.44,3.8,9),trunkMat,broad,function(p){
     dummy.position.set(p.x,p.y+1.9*p.s,p.z);dummy.scale.setScalar(p.s);dummy.rotation.set(0,p.rot,0)});
   instanced(new THREE.ConeGeometry(.7,.9,9),trunkMat,broad,function(p){
@@ -1174,7 +1202,7 @@ function instanced(geo,mat,pts,place,shadow,parent){
   });
   leafCards(broadCards,cardMat(TEX.leafCluster,.05),.31,.26,.76,.97);
   /* Bushes */
-  var bushes=scatter(GFX.software?60:100,6,86,true);
+  var bushes=scatter(GFX.software?34:56,6,86,true);
   var bushMat=addWind(new THREE.MeshStandardMaterial({map:TEX.pineLeaf,roughness:.95}),.03);
   var bushIm=instanced(roughGeo(new THREE.IcosahedronGeometry(.85,1),.13),bushMat,bushes,function(p){
     dummy.position.set(p.x,p.y+.5*p.s,p.z);
@@ -1194,7 +1222,7 @@ function instanced(geo,mat,pts,place,shadow,parent){
   leafCards(bushCards,cardMat(TEX.leafCluster,.07),.31,.28,.72,.95);
   /* Bamboo grove near the pond */
   var bamboo=[];
-  for(var i=0;i<85;i++){
+  for(var i=0;i<46;i++){
     var a=rand(0,Math.PI*2),r=rand(POND.r+2.2,POND.r+9.5);
     var x=POND.x+Math.cos(a)*r,z=POND.z+Math.sin(a)*r;
     if(Math.sqrt(x*x+z*z)<95)bamboo.push({x:x,z:z,y:terrainH(x,z),s:rand(.8,1.3),rot:rand(0,3)});
@@ -1476,7 +1504,7 @@ function buildSakuraForest(){
     });
     if(im.instanceColor)im.instanceColor.needsUpdate=true;
   }
-  var pts=[],guard=0,target=GFX.software?46:80;
+  var pts=[],guard=0,target=GFX.software?26:46;
   while(pts.length<target&&guard++<9000){
     var a=rand(0,Math.PI*2),r=rand(15,90),x=Math.cos(a)*r,z=Math.sin(a)*r;
     if(dist2D(x,z,POND.x,POND.z)<POND.r+3)continue;
@@ -1581,7 +1609,7 @@ function buildSakuraForest(){
   /* Bụi hoa hồng + đốm hoa nhỏ trên cỏ */
   var bushes=[];
   guard=0;
-  while(bushes.length<(GFX.software?40:80)&&guard++<4000){
+  while(bushes.length<(GFX.software?22:42)&&guard++<4000){
     var ba2=rand(0,Math.PI*2),br=rand(8,88),bx=Math.cos(ba2)*br,bz=Math.sin(ba2)*br;
     if(dist2D(bx,bz,POND.x,POND.z)<POND.r+2||terrainH(bx,bz)>10)continue;
     if(Math.abs(bx)<4&&bz>-44&&bz<26)continue;
@@ -1815,12 +1843,12 @@ function buildSword(scale){
 }
 function buildPlayer(){
   var g=new THREE.Group();
-  var robe=new THREE.MeshStandardMaterial({color:0x1f7a6e,map:TEX.fabric,roughness:.8,envMapIntensity:.55}),
-      robeDark=new THREE.MeshStandardMaterial({color:0x155e55,map:TEX.fabric,roughness:.85,envMapIntensity:.45}),
-      robeLight=new THREE.MeshStandardMaterial({color:0xf6efdc,map:TEX.fabric,roughness:.85,envMapIntensity:.5}),
-      skin=new THREE.MeshStandardMaterial({color:0xf3c69e,roughness:.46,envMapIntensity:.55}),
-      skinShade=new THREE.MeshStandardMaterial({color:0xe8b088,roughness:.52,envMapIntensity:.45}),
-      hairMat=new THREE.MeshStandardMaterial({color:0x201b28,roughness:.36,envMapIntensity:1.15}),
+  var robe=new THREE.MeshStandardMaterial({color:0x1f7a6e,map:TEX.robePattern,bumpMap:TEX.robePattern,bumpScale:.12,roughness:.78,envMapIntensity:.55}),
+      robeDark=new THREE.MeshStandardMaterial({color:0x155e55,map:TEX.robePattern,bumpMap:TEX.robePattern,bumpScale:.12,roughness:.83,envMapIntensity:.45}),
+      robeLight=new THREE.MeshStandardMaterial({color:0xf6efdc,map:TEX.robePattern,bumpMap:TEX.robePattern,bumpScale:.08,roughness:.85,envMapIntensity:.5}),
+      skin=new THREE.MeshStandardMaterial({color:0xf3c69e,map:TEX.skin,bumpMap:TEX.skin,bumpScale:.05,roughness:.44,envMapIntensity:.55}),
+      skinShade=new THREE.MeshStandardMaterial({color:0xe8b088,map:TEX.skin,roughness:.5,envMapIntensity:.45}),
+      hairMat=new THREE.MeshStandardMaterial({color:0x353040,map:TEX.hair,bumpMap:TEX.hair,bumpScale:.1,roughness:.32,envMapIntensity:1.25}),
       red=stdMat(0xb03a2e,.78),
       pants=new THREE.MeshStandardMaterial({color:0xe9e2d2,map:TEX.fabric,roughness:.88,envMapIntensity:.4}),
       shoeMat=stdMat(0x27313a,.72);
@@ -1851,6 +1879,9 @@ function buildPlayer(){
     var shoe=new THREE.Group();shoe.position.y=-.62;knee.add(shoe);
     var shoeBody=part(new THREE.BoxGeometry(.15,.09,.34),shoeMat,0,-.045,.05,shoe);
     ball(.075,shoeMat,0,-.04,.21,shoe,.95,.62,1.15);       /* mũi giày cong lên */
+    var toeUp=part(new THREE.ConeGeometry(.045,.14,8),shoeMat,0,-.005,.27,shoe);
+    toeUp.rotation.x=-.7;
+    ball(.026,MAT.gold,0,.045,.30,shoe);                   /* hạt vàng đầu mũi giày */
     part(new THREE.BoxGeometry(.16,.035,.40),stdMat(0xf0e8d8,.9),0,-.105,.06,shoe);
     return {hip:hip,knee:knee,shoe:shoe};
   }
@@ -1879,6 +1910,16 @@ function buildPlayer(){
     new THREE.MeshStandardMaterial({color:0x37c8b4,emissive:0x1a8a7a,emissiveIntensity:1.2}),
     0,1.505,.35,body);
   ball(.085,red,.20,1.50,.235,body,1.15,.8,.8);            /* nút thắt lệch hông */
+  [[.115,1.545,.275,.5],[.285,1.545,.205,-.5]].forEach(function(bw){
+    var loop=part(new THREE.TorusGeometry(.068,.027,8,16),red,bw[0],bw[1],bw[2],body);
+    loop.scale.set(1.25,.72,.6);loop.rotation.z=bw[3];loop.rotation.y=.35;
+  });                                                      /* hai cánh nơ */
+  for(var ci3=0;ci3<12;ci3++){                             /* vân mây thêu quanh gấu váy */
+    var ca4=ci3/12*Math.PI*2;
+    var cloudArc=part(new THREE.TorusGeometry(.068,.0135,6,14,Math.PI*1.25),MAT.gold,
+      Math.cos(ca4)*.572,.335,Math.sin(ca4)*.572*.88,body);
+    cloudArc.rotation.y=Math.PI/2-ca4;cloudArc.rotation.z=Math.PI*.85;
+  }
   var sashTails=[];
   [-.05,.07].forEach(function(off,i){
     var tail=part(new THREE.PlaneGeometry(.125,.58,1,6),
@@ -1913,6 +1954,11 @@ function buildPlayer(){
     trim.rotation.z=s*.52;trim.rotation.x=-.10;
   });
   ball(.09,skin,0,2.235,.185,body,.95,1.35,.55);           /* da cổ chữ V */
+  var medallion=part(new THREE.TorusGeometry(.075,.016,8,20),MAT.gold,0,2.13,.345,body);
+  medallion.rotation.x=-.28;
+  part(new THREE.OctahedronGeometry(.042),
+    new THREE.MeshStandardMaterial({color:0x37c8b4,emissive:0x1a9a86,emissiveIntensity:1.4,roughness:.25}),
+    0,2.13,.36,body);
   var collar=part(new THREE.TorusGeometry(.152,.045,8,18),robeDark,0,2.335,0,body);
   collar.rotation.x=Math.PI/2-.18;
   /* Dây chuyền ngọc */
@@ -1922,7 +1968,7 @@ function buildPlayer(){
     new THREE.MeshStandardMaterial({color:0x37c8b4,emissive:0x1a9a86,emissiveIntensity:1.5,roughness:.25}),
     0,2.075,.305,body);
   /* Cổ */
-  part(new THREE.CylinderGeometry(.082,.098,.22,12),skin,0,2.415,0,body);
+  part(new THREE.CylinderGeometry(.080,.098,.27,12),skin,0,2.435,0,body);
 
   /* ---------- Tay: vai -> khuỷu -> bàn tay có ngón ---------- */
   function buildArm(side){
@@ -1935,10 +1981,13 @@ function buildPlayer(){
     sleeve.position.x=side*.03;
     var cuff=part(new THREE.TorusGeometry(.233,.027,8,20),MAT.gold,side*.03,-.55,0,sleeveG);
     cuff.rotation.x=Math.PI/2;
+    var cuff2=part(new THREE.TorusGeometry(.205,.016,8,20),robeLight,side*.03,-.455,0,sleeveG);
+    cuff2.rotation.x=Math.PI/2;
     var cuffIn=lathe([[.225,-.575],[.215,-.49]],robeLight,sleeveG);
     cuffIn.position.x=side*.03;
     /* Cẳng tay + bàn tay */
     var fore=new THREE.Group();fore.position.set(side*.02,-.50,0);arm.add(fore);
+    ball(.072,skinShade,0,0,0,fore,1,.92,1);               /* khuỷu tay */
     var forearm=part(new THREE.CapsuleGeometry(.067,.30,6,12),skin,0,-.17,0,fore);
     forearm.scale.z=.88;
     var band=part(new THREE.TorusGeometry(.074,.03,8,16),red,0,-.355,0,fore);
@@ -1948,9 +1997,13 @@ function buildPlayer(){
     var grip=side>0;                                        /* tay phải nắm kiếm */
     for(var fi=0;fi<4;fi++){
       var fx=-.047+fi*.0315;
+      ball(.023,skinShade,fx,-.082,.028,hand,1,.8,.7);     /* khớp ngón */
       var finger=part(new THREE.CapsuleGeometry(.0205,.07,4,8),skin,fx,-.115,.012,hand);
       finger.rotation.x=grip?1.25:.55;
       finger.scale.y=fi===1||fi===2?1.12:.92;
+      var nail=ball(.0135,stdMat(0xf6d9ce,.35),fx,
+        grip?-.128:-.168,grip?.052:.040,hand,.85,1.15,.4); /* móng tay */
+      nail.castShadow=false;
     }
     var thumb=part(new THREE.CapsuleGeometry(.023,.065,4,8),skin,-side*.072,-.045,.03,hand);
     thumb.rotation.z=side*.75;thumb.rotation.x=.45;
@@ -1964,7 +2017,7 @@ function buildPlayer(){
   armObjR.hand.add(sword);
 
   /* ---------- Đầu + khuôn mặt ---------- */
-  var headG=new THREE.Group();headG.position.y=2.60;body.add(headG);
+  var headG=new THREE.Group();headG.position.y=2.62;headG.scale.setScalar(.94);body.add(headG);
   ball(.255,skin,0,.02,0,headG,.94,1.04,.98);              /* hộp sọ */
   ball(.185,skin,0,-.11,.035,headG,.82,.85,.88);           /* hàm */
   ball(.07,skin,0,-.205,.10,headG,1,.72,.82);              /* cằm */
@@ -1974,16 +2027,25 @@ function buildPlayer(){
       s*.248,-.035,-.005,headG,.3,.7,.5);
   });
   ball(.032,skinShade,0,-.055,.242,headG,.8,1.18,.9);      /* mũi */
+  [-1,1].forEach(function(s){                              /* lỗ mũi */
+    var nostril=ball(.0085,stdMat(0x8a5a44,.6),s*.014,-.088,.252,headG,1,.7,.6);
+    nostril.castShadow=false;
+  });
   var eyeWhite=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.25,envMapIntensity:.8});
   var irisMat=new THREE.MeshStandardMaterial({color:0x4a2a16,roughness:.2,envMapIntensity:1});
+  var lids=[],gazes=[];
   [-1,1].forEach(function(s){
     var ex=s*.092;
-    ball(.047,eyeWhite,ex,.015,.222,headG,1,1.3,.5);       /* lòng trắng */
-    ball(.0275,irisMat,ex,.012,.242,headG,1,1.28,.45);     /* tròng đen */
-    ball(.014,stdMat(0x120c08,.25),ex,.012,.254,headG,1,1.2,.4); /* con ngươi */
+    var eyeG=new THREE.Group();eyeG.position.set(ex,.015,.222);headG.add(eyeG);
+    ball(.047,eyeWhite,0,0,0,eyeG,1,1.3,.5);               /* lòng trắng */
+    var gaze=new THREE.Group();eyeG.add(gaze);gazes.push(gaze);
+    ball(.0275,irisMat,0,-.003,.020,gaze,1,1.28,.45);      /* tròng đen */
+    ball(.014,stdMat(0x120c08,.25),0,-.003,.032,gaze,1,1.2,.4); /* con ngươi */
     var hl=ball(.0085,new THREE.MeshBasicMaterial({color:0xffffff}),
-      ex+.011,.032,.260,headG,1,1,.5);
+      .011,.017,.038,gaze,1,1,.5);
     hl.castShadow=false;
+    var lid=ball(.052,skinShade,0,.055,.016,eyeG,1.05,1.35,.55); /* mí mắt */
+    lids.push(lid);
     /* Mi trên + mi dưới + nếp mí */
     var lash=part(new THREE.TorusGeometry(.049,.0095,6,18,Math.PI*.95),hairMat,ex,.018,.238,headG);
     lash.scale.y=1.28;lash.rotation.z=Math.PI*.025;
@@ -2016,6 +2078,10 @@ function buildPlayer(){
   strand(.078,.30,-.115,.155,.20,headG,.18,-.06);
   strand(.07,.24,0,.175,.215,headG,0,-.05);
   strand(.078,.30,.115,.155,.20,headG,-.18,-.06);
+  for(var bhi=0;bhi<7;bhi++){                              /* tóc con viền trán */
+    var bhf=(bhi-3)/3;
+    strand(.020,.11-Math.abs(bhf)*.03,bhf*.16,.205-Math.abs(bhf)*.035,.205,headG,bhf*-.35,-.1);
+  }
   /* Lọn tóc hai bên má buông tới ngực */
   var locks=[];
   [-1,1].forEach(function(s){
@@ -2057,6 +2123,17 @@ function buildPlayer(){
     ball(.02,MAT.gold,s*.205,.055,.168,headG,1,1.5,1);
   });
 
+  /* Bím tóc tết buông qua vai trái tới thắt lưng */
+  var braid=new THREE.Group();body.add(braid);
+  for(var bri=0;bri<10;bri++){
+    var bt=bri/9;
+    ball(.058-bt*.02,hairMat,-.265+Math.sin(bri*2.4)*.028-bt*.02,
+      2.50-bt*.92,.13+bt*.10,braid,1,.82,1);
+  }
+  var braidRing=part(new THREE.TorusGeometry(.042,.015,6,14),MAT.gold,-.285,1.56,.235,braid);
+  braidRing.rotation.x=Math.PI/2;
+  var braidTas=part(new THREE.ConeGeometry(.04,.2,7),red,-.285,1.42,.235,braid);
+  braidTas.rotation.x=Math.PI;
   /* ---------- Dải lụa tiên bay sau lưng ---------- */
   var ribbons=[];
   [-1,1].forEach(function(s){
@@ -2079,7 +2156,7 @@ function buildPlayer(){
           sleeveL:armObjL.sleeveG,sleeveR:armObjR.sleeveG,sword:sword,headG:headG,
           ribbons:ribbons,legL:legL.hip,legR:legR.hip,shinL:legL.knee,shinR:legR.knee,
           footL:legL.shoe,footR:legR.shoe,hairBack:hairBack,lockL:locks[0],lockR:locks[1],
-          sashTails:sashTails,torso:torso,skirt:skirt,panels:[frontPanel,train],mount:mount,mountGlow:mountGlow,blob:blob};
+          sashTails:sashTails,lids:lids,gazes:gazes,torso:torso,skirt:skirt,panels:[frontPanel,train],mount:mount,mountGlow:mountGlow,blob:blob};
 }
 var P=buildPlayer();
 
@@ -4113,6 +4190,27 @@ function updatePlayer(dt){
   P.body.rotation.z=pose.bodyRoll;
   P.headG.rotation.x=pose.headPitch;
   P.headG.rotation.y=pose.headYaw;
+  P.headG.rotation.z=Math.sin(G.time*.37)*.035*(1-run)*(1-flyB);
+  /* Chớp mắt tự nhiên mỗi vài giây */
+  if(G.blinkT==null){G.blinkT=rand(1.2,3);G.blinkP=0}
+  G.blinkT-=dt;
+  if(G.blinkT<=0){G.blinkP=1;G.blinkT=rand(2.2,4.8)}
+  var blink=0;
+  if(G.blinkP>0){G.blinkP=Math.max(0,G.blinkP-dt*6.5);
+    blink=Math.sin((1-G.blinkP)*Math.PI)}
+  P.lids.forEach(function(lid){
+    lid.position.y=.055-blink*.052;
+    lid.scale.y=1.35+blink*.95;
+  });
+  /* Tròng mắt đảo nhìn khi đứng yên, nhìn thẳng khi chạy/đánh */
+  var gazeK=(1-run)*(1-atkS)*(1-castS);
+  var gzX=Math.sin(G.time*.43)*.013*gazeK;
+  var gzY=Math.cos(G.time*.31)*.006*gazeK-run*.005;
+  P.gazes.forEach(function(gr){gr.position.set(gzX,gzY,0)});
+  /* Hơi thở nâng vai + chuyển trọng tâm khi đứng yên */
+  P.armL.position.y=2.20+breath*.014;
+  P.armR.position.y=2.20+breath*.014;
+  P.body.position.x=Math.sin(G.time*.55)*.02*(1-run)*(1-flyB)*(1-atkS)*(1-castS);
   /* Hơi thở làm ngực phập phồng khi đứng yên */
   P.torso.scale.set(1+breath*.009,1,.82*(1+breath*.014));
   /* Chuyển động phụ: tay áo, tóc, lọn tóc, dải lụa, tà áo */
