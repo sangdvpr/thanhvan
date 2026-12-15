@@ -108,6 +108,8 @@ function sanitizeSave(d) {
     kills: Math.round(num(d.kills, 0, 1e6, 0)),
     potions: Math.round(num(d.potions, 0, 9999, 5)),
     phase,
+    stage: d.stage === 2 ? 2 : 1,
+    stageKills: Math.round(num(d.stageKills, 0, 99, 0)),
     px: num(d.px, -94, 94, 0),
     pz: num(d.pz, -94, 94, 16),
     face: num(d.face, -100, 100, Math.PI),
