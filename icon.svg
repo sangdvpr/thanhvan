@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#175e57"/>
+      <stop offset="0.55" stop-color="#0d3532"/>
+      <stop offset="1" stop-color="#081e22"/>
+    </linearGradient>
+    <linearGradient id="blade" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#bfe6f2"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <circle cx="372" cy="128" r="46" fill="#ffe9a8"/>
+  <circle cx="372" cy="128" r="62" fill="none" stroke="#ffe9a8" stroke-opacity="0.35" stroke-width="6"/>
+  <path d="M0 512 L150 300 L250 420 L340 320 L512 512 Z" fill="#123f3a"/>
+  <path d="M0 512 L110 372 L215 472 L320 380 L430 478 L512 420 L512 512 Z" fill="#0a2a2c"/>
+  <path d="M150 300 L182 348 L150 338 L120 350 Z" fill="#eef4f8"/>
+  <path d="M340 320 L366 358 L340 350 L316 360 Z" fill="#eef4f8"/>
+  <!-- pagoda -->
+  <g fill="#c04434">
+    <rect x="238" y="300" width="36" height="86"/>
+    <rect x="246" y="238" width="20" height="52"/>
+  </g>
+  <g fill="#2b6b74">
+    <path d="M196 306 L256 272 L316 306 L300 318 L212 318 Z"/>
+    <path d="M212 244 L256 216 L300 244 L288 254 L224 254 Z"/>
+    <path d="M228 188 L256 166 L284 188 L276 196 L236 196 Z"/>
+  </g>
+  <rect x="252" y="128" width="8" height="42" fill="#d9a94e"/>
+  <circle cx="256" cy="120" r="11" fill="#d9a94e"/>
+  <rect x="248" y="330" width="16" height="30" fill="#ffe9a8"/>
+  <!-- flying sword -->
+  <g transform="rotate(38 150 170)">
+    <path d="M150 60 L163 150 L150 168 L137 150 Z" fill="url(#blade)"/>
+    <rect x="124" y="168" width="52" height="11" rx="5" fill="#d9a94e"/>
+    <rect x="144" y="179" width="12" height="38" rx="5" fill="#7d3b2e"/>
+    <circle cx="150" cy="226" r="9" fill="#d9a94e"/>
+  </g>
+  <circle cx="256" cy="256" r="238" fill="none" stroke="#d4a24a" stroke-width="7" stroke-opacity="0.85"/>
+</svg>

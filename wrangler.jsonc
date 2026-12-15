@@ -1,0 +1,24 @@
+{
+  // Thanh Vân Tiên Cảnh — Cloudflare Workers + Static Assets + D1
+  //
+  // Chuẩn bị D1 (chạy 1 lần):
+  //   D1 database "thanhvan" đã tạo sẵn, database_id đã điền bên dưới.
+  //   npx wrangler d1 execute thanhvan --remote --file=schema.sql
+  // Deploy: npx wrangler deploy
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "thanhvan",
+  "main": "worker.js",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "thanhvan",
+      "database_id": "d4cae46e-6cfc-42a5-946a-50fca973a884"
+    }
+  ]
+}
