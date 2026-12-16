@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0d3532">
-<meta name="description" content="Game 3D tiên hiệp 5 màn: Thanh Vân Sơn, Rừng Anh Đào, Tuyết Vực Hàn Sơn, Hoả Diệm Dung Cốc và Cửu Thiên Vân Hải. Cấp độ được lưu và giữ nguyên qua từng màn.">
+<meta name="description" content="Game 3D tiên hiệp 5 màn với túi đồ, chi tiết nhân vật và không gian chuyển màn Tiên Môn. Cấp độ, vàng và trang bị được lưu và giữ nguyên qua từng màn.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
@@ -181,6 +181,87 @@
   #shopFoot{font-size:11.5px;color:#8fae9f;text-align:center;margin-top:2px}
   #shopPrompt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:22;display:none;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,217,122,.7);background:rgba(10,30,28,.92);color:#ffe9b0;font-family:inherit;font-weight:800;font-size:13.5px;cursor:pointer;box-shadow:0 8px 26px rgba(0,0,0,.55)}
   body.touch #shopPrompt{bottom:calc(232px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  /* ---------- Túi đồ + chi tiết nhân vật ---------- */
+  [hidden]{display:none!important}
+  #avatar{cursor:pointer}
+  #bagCard{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:46;width:min(96vw,884px);max-height:93dvh;overflow:auto;padding:20px 22px 16px;background:linear-gradient(165deg,rgba(9,34,38,.97),rgba(13,18,34,.97));border:1px solid rgba(212,162,74,.78);border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.72),inset 0 0 64px rgba(84,224,200,.09);display:none}
+  #bagHead{display:flex;align-items:center;gap:12px}
+  #bagHead .seal{display:inline-grid;place-items:center;width:42px;height:42px;flex:none;border-radius:8px;background:#14665c;color:#fff;font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:22px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+  #bagHead h2{font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:25px;margin:0;color:#ffe9a8;letter-spacing:.04em;text-align:left}
+  #bagHead .sub{font-size:12px;color:#b9d8c8;text-align:left}
+  #bagGold{margin-left:auto;display:flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,217,122,.6);background:rgba(60,40,4,.55);font-weight:800;color:#ffe9a8;font-size:16px;font-variant-numeric:tabular-nums}
+  #bagGold svg{width:21px;height:21px;fill:none;stroke:#ffd97a;stroke-width:1.9;stroke-linejoin:round}
+  #btnBagClose{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid rgba(212,162,74,.55);background:rgba(6,24,26,.7);color:#ffe9b0;font-size:17px;cursor:pointer}
+  #bagTabs{display:flex;gap:8px;margin:15px 0 12px}
+  .bagTab{flex:1;min-height:46px;border-radius:10px;border:1px solid rgba(212,162,74,.42);background:rgba(6,24,26,.62);color:#cfe3d8;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+  .bagTab.active{border-color:#ffe9a8;background:linear-gradient(180deg,rgba(46,125,116,.92),rgba(13,53,50,.95));color:#ffe9b0;box-shadow:inset 0 0 18px rgba(255,217,122,.16)}
+  #bagSummary{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px;padding:9px 12px;border-radius:10px;background:rgba(6,24,26,.55);border:1px solid rgba(84,224,200,.28);font-size:12px;color:#cfe3d8}
+  #bagSummary b{color:#ffd97a}
+  #bagLayout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(245px,.85fr);gap:14px;align-items:start}
+  #bagGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+  .bagSlot{position:relative;aspect-ratio:1;min-width:0;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:radial-gradient(circle at 50% 28%,rgba(46,125,116,.42),rgba(5,18,22,.94) 78%);color:#f3ead2;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 3px}
+  .bagSlot svg{width:31px;height:31px;fill:none;stroke:#ffe9b0;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+  .bagSlot .nm{max-width:100%;font-size:10.5px;font-weight:700;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+  .bagSlot .qty{position:absolute;top:5px;right:6px;min-width:20px;padding:1px 5px;border-radius:999px;background:rgba(0,0,0,.62);color:#ffe9a8;font-size:11px;font-weight:900;font-variant-numeric:tabular-nums}
+  .bagSlot.empty{border-style:dashed;border-color:rgba(255,255,255,.13);background:rgba(4,14,18,.5);cursor:default}
+  .bagSlot.selected{outline:2px solid #ffe9a8;outline-offset:1px;box-shadow:0 0 16px rgba(255,217,122,.35)}
+  .bagSlot.r1{border-color:rgba(125,220,140,.65)} .bagSlot.r2{border-color:rgba(110,200,255,.75)}
+  .bagSlot.r3{border-color:rgba(199,155,255,.85)} .bagSlot.r4{border-color:#ffd97a;box-shadow:inset 0 0 16px rgba(255,217,122,.22)}
+  #bagDetail{min-height:238px;padding:16px;border-radius:12px;border:1px solid rgba(212,162,74,.42);background:linear-gradient(165deg,rgba(20,52,48,.72),rgba(7,20,28,.9));text-align:left}
+  #bagDetail .dIco{width:58px;height:58px;display:grid;place-items:center;border-radius:13px;border:1px solid rgba(255,217,122,.55);background:radial-gradient(circle at 50% 28%,rgba(212,162,74,.34),rgba(6,22,24,.92));margin-bottom:10px}
+  #bagDetail .dIco svg{width:35px;height:35px;fill:none;stroke:#ffe9b0;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+  #bagDetail h3{margin:0 0 3px;font-family:Georgia,"Times New Roman",serif;font-size:21px;color:#ffe9a8}
+  #bagDetail .meta{font-size:12px;color:#9fd8c8;font-weight:700;margin-bottom:9px}
+  #bagDetail p{margin:0 0 10px;font-size:13px;line-height:1.55;color:#dfe8d8}
+  #bagDetail .effect{padding:9px 11px;border-radius:9px;background:rgba(4,16,18,.58);border:1px solid rgba(84,224,200,.25);font-size:12.5px;line-height:1.5;color:#cfe3d8}
+  #bagDetail .effect b{color:#ffd97a}
+  #bagAction{width:100%;min-height:44px;margin-top:12px;border-radius:9px;border:1px solid #8a6420;background:linear-gradient(180deg,#ffe9a8,#d4a24a);color:#2a1c05;font-family:inherit;font-weight:900;font-size:14px;cursor:pointer}
+  #bagAction[disabled]{background:rgba(40,44,44,.85);border-color:rgba(255,255,255,.18);color:#9db3a8;cursor:default}
+  #bagMsg{min-height:19px;margin-top:10px;font-size:13px;color:#a8e6b0;text-align:center}
+  #bagMsg.err{color:#ff9d9d}
+  #bagFoot{font-size:11.5px;color:#8fae9f;text-align:center;margin-top:2px}
+  #charLayout{display:grid;grid-template-columns:252px minmax(0,1fr);gap:14px;align-items:start}
+  .charProfile{padding:18px 16px;border-radius:12px;border:1px solid rgba(212,162,74,.42);background:radial-gradient(circle at 50% 0,rgba(84,224,200,.2),rgba(7,20,28,.92) 62%);text-align:center}
+  .charAvatar{width:92px;height:92px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:46px;color:#ffe9b0;background:radial-gradient(circle at 35% 28%,#37a08f,#0d3532 72%);border:3px solid #d4a24a;box-shadow:0 0 0 3px rgba(0,0,0,.45),0 0 26px rgba(212,162,74,.38)}
+  .charProfile h3{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:24px;color:#ffe9a8;overflow-wrap:anywhere}
+  .charProfile .cls{font-size:12px;color:#b9d8c8;margin:3px 0 12px}
+  .charBar{text-align:left;font-size:11px;color:#cfe3d8;margin-top:9px}
+  .charBar .bar{width:100%}
+  .charSection{margin-bottom:13px}
+  .charSection h3{margin:0 0 8px;font-family:Georgia,"Times New Roman",serif;font-size:17px;color:#ffe9a8;text-align:left}
+  .statGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .statBox{padding:10px 11px;border-radius:10px;border:1px solid rgba(84,224,200,.25);background:rgba(6,24,26,.58);text-align:left;min-width:0}
+  .statBox .k{font-size:11px;color:#9fc8b8;font-weight:700}
+  .statBox .v{font-size:17px;color:#fff3c4;font-weight:900;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .statBox .s{font-size:11px;color:#b9d8c8;line-height:1.35}
+  .journey{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .journeyStep{padding:9px 5px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(6,24,26,.55);text-align:center;color:#9db3a8;min-width:0}
+  .journeyStep .n{font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:17px}
+  .journeyStep .nm{font-size:10.5px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+  .journeyStep .st{font-size:10px;margin-top:3px}
+  .journeyStep.cleared{border-color:rgba(125,220,140,.6);color:#bff0c4}
+  .journeyStep.current{border-color:#ffe9a8;color:#ffe9a8;box-shadow:inset 0 0 14px rgba(255,217,122,.18)}
+  .journeyStep.next{border-color:rgba(110,200,255,.75);color:#bfe6ff}
+  .equipList{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .equipRow{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border-radius:10px;border:1px solid rgba(212,162,74,.32);background:rgba(8,26,28,.68);color:#f3ead2;font-family:inherit;text-align:left;cursor:pointer;min-width:0}
+  .equipRow svg{width:27px;height:27px;flex:none;fill:none;stroke:#ffe9b0;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+  .equipRow .nm{font-weight:800;font-size:13px}
+  .equipRow .ds{font-size:11.5px;color:#b9d8c8;line-height:1.35}
+  .equipRow .lv{margin-left:auto;flex:none;color:#ffd97a;font-weight:900;font-size:12px}
+  .skillList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  /* ---------- Không gian chuyển màn ---------- */
+  #hubPrompt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:23;display:none;align-items:center;justify-content:center;gap:8px;max-width:94vw;padding:11px 18px;border-radius:999px;border:1px solid rgba(143,242,220,.82);background:rgba(8,34,38,.94);color:#eafff8;font-family:inherit;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.58),0 0 22px rgba(84,224,200,.25);text-align:center}
+  body.touch #hubPrompt{bottom:calc(232px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #transitionFade{position:fixed;inset:0;z-index:48;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 42%,rgba(38,92,92,.92),rgba(4,12,24,.98) 68%);opacity:0;pointer-events:none;transition:opacity .4s ease;text-align:center}
+  #transitionFade.show{opacity:1;pointer-events:auto}
+  #transitionFade .seal{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:12px;background:#14665c;color:#fff;font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:31px;box-shadow:0 0 34px rgba(84,224,200,.45)}
+  #transitionFade.show .seal{animation:sealPulse 1.15s ease-in-out infinite}
+  @keyframes sealPulse{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.09) rotate(3deg)}}
+  #transitionFade .big{font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:clamp(28px,6vw,44px);color:#ffe9a8;margin-top:14px;text-shadow:0 3px 18px rgba(0,0,0,.75)}
+  #transitionFade .sub{font-size:15px;color:#dff6ec;margin-top:7px;line-height:1.55;min-height:23px}
+  #transitionBar{width:min(300px,72vw);height:5px;margin:16px auto 0;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+  #transitionBar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#54e0c8,#ffd97a);transition:width .25s ease}
+  @media (prefers-reduced-motion:reduce){#transitionFade{transition:none}#transitionFade.show .seal{animation:none}#transitionBar i{transition:none}}
   /* Nút thuốc cảm ứng (trái, trên cần gạt) */
   #touchPots{position:fixed;left:16px;bottom:calc(166px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:21;display:none;flex-direction:column;gap:10px}
   body.touch #touchPots{display:flex}
@@ -208,6 +289,15 @@
     #shopGrid{grid-template-columns:1fr 1fr;gap:8px}
     .shopItem{padding:10px}
     #shopHead h2{font-size:20px}
+    #bagCard{padding:15px 14px 12px}
+    #bagHead h2{font-size:20px}
+    #bagLayout{grid-template-columns:1fr}
+    #bagGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    #bagDetail{min-height:0}
+    #charLayout{grid-template-columns:1fr}
+    .statGrid{grid-template-columns:1fr 1fr}
+    .equipList,.skillList{grid-template-columns:1fr}
+    .journeyStep .nm{font-size:9.5px}
     #combo{top:34%}
     .card{padding:20px 20px 18px}
   }
@@ -219,7 +309,7 @@
 <div id="dmgLayer"></div>
 
 <div id="playerPlate" class="plate">
-  <div id="avatar">俠</div>
+  <div id="avatar" role="button" aria-label="Mở chi tiết nhân vật" title="Chi tiết nhân vật (C)">俠</div>
   <div>
     <div id="pName">Sang <span class="lv" id="pLv">Lv.1</span></div>
     <div id="pClass">Thanh Vân Kiếm Khách · Môn phái Thanh Vân</div>
@@ -243,6 +333,7 @@
   <div id="minimapWrap" class="plate"><canvas id="minimap" width="132" height="132"></canvas></div>
   <div id="quest" class="plate"><b id="questTitle">Màn 1 · Thanh Vân Sơn</b><br><span id="questText">Tiêu diệt yêu thú quanh Thanh Vân Sơn</span><br><span class="prog" id="questProg">0 / 8</span></div>
   <div id="utilRow">
+    <button class="utilBtn" id="btnBag" aria-label="Mở túi đồ và chi tiết nhân vật" title="Túi đồ (I) · Nhân vật (C)"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:#ffe9b0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M6 8 V6.5 a6 6 0 0 1 12 0 V8 M4.5 8 h15 l-1.2 12 H5.7 Z M9 12 h6 v4.5 H9 Z"/></svg></button>
     <button class="utilBtn" id="btnShop" aria-label="Mở shop Bách Bảo Các" title="Shop Bách Bảo Các (B)"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:#ffe9b0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M5 8 L6.2 20 H17.8 L19 8 M3.5 8 H20.5 M9 8 a3 3 0 0 1 6 0"/></svg></button>
     <button class="utilBtn" id="btnQuality" aria-label="Chất lượng đồ hoạ" title="Chất lượng đồ hoạ">✦</button>
     <button class="utilBtn" id="btnSound" aria-label="Bật tắt âm thanh">♪</button>
@@ -276,6 +367,8 @@
   <button class="potBtn mp" id="btnMpT" aria-label="Uống Linh Lực Đan"><span class="cnt" id="mpCntT">2</span><svg viewBox="0 0 24 24"><path d="M12 3 C12 3 6 10.5 6 15 a6 6 0 0 0 12 0 C18 10.5 12 3 12 3 Z"/></svg><small>Linh Đan</small></button>
 </div>
 <button id="shopPrompt" type="button">Bách Bảo Các · Chạm để mua đồ</button>
+<button id="hubPrompt" type="button">Tiên Môn · Chạm để qua màn tiếp theo</button>
+<div id="transitionFade" aria-hidden="true"><div><div class="seal">門</div><div class="big" id="transitionFadeBig">Tiên Môn Mở Ra</div><div class="sub" id="transitionFadeSub">Đang bước vào không gian chuyển màn…</div><div id="transitionBar"><i id="transitionBarFill"></i></div></div></div>
 
 <div id="toast"><div class="big" id="toastBig"></div><div class="sub" id="toastSub"></div></div>
 
@@ -292,7 +385,9 @@
     <div><b>Space</b> Nhảy &nbsp; <b style="min-width:0">Shift</b> Chạy nhanh</div>
     <div><b>H / G</b> Hồi Huyết Đan / Linh Lực Đan</div>
     <div><b>B</b> Shop Bách Bảo Các — đánh quái rơi vàng, nhặt để mua đồ</div>
+    <div><b>I / C</b> Túi đồ / chi tiết nhân vật</div>
     <div><b>Q / E</b> Xoay camera</div>
+    <div><b>Tiên Môn</b> Thắng boss sẽ vào không gian chuyển màn, chuẩn bị rồi mới qua màn kế</div>
     <div style="grid-column:1/-1"><b>✦ Góc phải</b> Chất lượng đồ hoạ: Cao / Trung / Thấp — game tự chỉnh độ phân giải để giữ khung hình mượt</div>
   </div>
   <div class="authBox" id="authBox">
@@ -329,6 +424,42 @@
   <div id="shopGrid"></div>
   <div id="shopMsg"></div>
   <div id="shopFoot">Quái Tinh Anh (vòng vàng dưới chân) rơi vàng gấp nhiều lần · Liên kích cao, vàng rơi càng nhiều · B / Esc để đóng</div>
+</div>
+
+<div id="bagCard" role="dialog" aria-label="Túi đồ và chi tiết nhân vật">
+  <div id="bagHead">
+    <div class="seal">袋</div>
+    <div>
+      <h2 id="bagTitle">Túi Đồ</h2>
+      <div class="sub" id="bagSub">Đan dược, vàng và trang bị đang mang theo</div>
+    </div>
+    <div id="bagGold"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><rect x="9.4" y="9.4" width="5.2" height="5.2"/></svg><span id="bagGoldAmt">60</span></div>
+    <button id="btnBagClose" aria-label="Đóng túi đồ">✕</button>
+  </div>
+  <div id="bagTabs" role="tablist" aria-label="Túi đồ và nhân vật">
+    <button class="bagTab active" id="tabBag" type="button" role="tab" aria-selected="true">Túi Đồ</button>
+    <button class="bagTab" id="tabChar" type="button" role="tab" aria-selected="false">Nhân Vật</button>
+  </div>
+  <section id="bagPane">
+    <div id="bagSummary"></div>
+    <div id="bagLayout">
+      <div id="bagGrid" aria-label="Các ô trong túi đồ"></div>
+      <div id="bagDetail"></div>
+    </div>
+    <div id="bagMsg"></div>
+  </section>
+  <section id="charPane" hidden>
+    <div id="charLayout">
+      <div class="charProfile" id="charProfile"></div>
+      <div>
+        <div class="charSection"><h3>Chỉ Số Chiến Đấu</h3><div class="statGrid" id="charStats"></div></div>
+        <div class="charSection"><h3>Hành Trình Năm Màn</h3><div class="journey" id="charJourney"></div></div>
+        <div class="charSection"><h3>Trang Bị Đang Mang</h3><div class="equipList" id="charEquip"></div></div>
+        <div class="charSection"><h3>Kỹ Năng</h3><div class="skillList" id="charSkills"></div></div>
+      </div>
+    </div>
+  </section>
+  <div id="bagFoot">I mở túi đồ · C mở nhân vật · B mở Bách Bảo Các · Esc để đóng</div>
 </div>
 
 <div class="card" id="endCard">
@@ -906,6 +1037,12 @@ sun.shadow.bias=-0.00012;sun.shadow.normalBias=.025;
 scene.add(sun);scene.add(sun.target);
 var rim=new THREE.DirectionalLight(0x9fd0ff,.5);rim.position.set(-40,30,-60);scene.add(rim);
 var flashLight=new THREE.PointLight(0xbfe0ff,0,60);scene.add(flashLight);
+/* Đèn điểm dùng chung cho địa danh từng màn, luôn có mặt trong cảnh từ đầu.
+   Trước đây mỗi màn 2-5 tự thêm một PointLight riêng: số đèn thay đổi khi
+   chuyển màn khiến Three.js phải biên dịch lại toàn bộ shader của mọi vật
+   liệu được chiếu sáng — đó là cú khựng lớn nhất lúc qua cổng trên điện
+   thoại. Giờ chỉ đổi màu/vị trí/cường độ của đèn này, số đèn không đổi. */
+var stageLight=new THREE.PointLight(0xff8fb8,0,36,2);scene.add(stageLight);
 
 /* Image-based lighting from a procedural sky, for PBR reflections */
 setTimeout(function buildEnvironment(){
@@ -1928,10 +2065,7 @@ function buildSakuraForest(){
     new THREE.MeshStandardMaterial({color:0xff9ec4,emissive:0xe84f92,
       emissiveIntensity:2.0,roughness:.25,metalness:.1}));
   crystal.scale.y=1.65;crystal.position.set(3.4,2.75,4.6);mg.add(crystal);
-  if(!GFX.software){
-    var pinkLight=new THREE.PointLight(0xff8fb8,55,34,2);
-    pinkLight.position.set(0,7.5,0);mg.add(pinkLight);
-  }
+  /* Đèn hồng Mẫu Thụ dùng stageLight chung, xem applyStageVisuals */
   /* Cột sáng hồng đánh dấu Mẫu Thụ từ xa */
   motherBeam=new THREE.Mesh(new THREE.CylinderGeometry(1.7,2.6,46,18,1,true),
     new THREE.MeshBasicMaterial({color:0xff9ec4,transparent:true,opacity:.13,
@@ -2162,10 +2296,7 @@ function buildStageOverlay(stage){
       shard.castShadow=true;lg.add(shard);
     }
     halo(lg,0,5.6,0,0x9fdcf5,8);
-    if(!GFX.software){
-      var iceLight=new THREE.PointLight(0x7fd4ff,55,34,2);
-      iceLight.position.y=6;lg.add(iceLight);
-    }
+    /* Đèn băng dùng stageLight chung, xem applyStageVisuals */
   }else if(stage===4){
     /* Hồ dung nham: viền đỏ sẫm + lõi vàng sáng */
     var pools=stageScatter(Math.round(58*N),lm,11);
@@ -2240,10 +2371,7 @@ function buildStageOverlay(stage){
       ember.position.set(Math.cos(pa)*5.9,5.4,Math.sin(pa)*5.9);lg.add(ember);
     }
     halo(lg,0,4.8,0,0xff8a3d,9);
-    if(!GFX.software){
-      var fireLight=new THREE.PointLight(0xff7a2e,70,38,2);
-      fireLight.position.y=5.5;lg.add(fireLight);
-    }
+    /* Đèn lửa dùng stageLight chung, xem applyStageVisuals */
   }else{
     /* Biển mây lững lờ phủ mặt đất */
     var puffs=stageScatter(Math.round(95*N),lm,10);
@@ -2307,10 +2435,7 @@ function buildStageOverlay(stage){
     heart.scale.y=1.65;heart.position.y=5.9;lg.add(heart);
     lg.rotation.y=Math.atan2(-lm.x,-lm.z);
     halo(lg,0,5.9,0,0xffe9a8,10);
-    if(!GFX.software){
-      var heavenLight=new THREE.PointLight(0xffd97a,65,38,2);
-      heavenLight.position.y=6.5;lg.add(heavenLight);
-    }
+    /* Đèn tiên quang dùng stageLight chung, xem applyStageVisuals */
   }
   addStageBeam(stage,g,lm.x,ly,lm.z,def.accent);
   dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
@@ -2738,6 +2863,320 @@ function buildPlayer(){
           sashTails:sashTails,lids:lids,gazes:gazes,torso:torso,skirt:skirt,panels:[frontPanel,train],mount:mount,mountGlow:mountGlow,blob:blob};
 }
 var P=buildPlayer();
+
+/* ================= Không gian chuyển màn: Tiên Môn =================
+   Một đài ngọc nổi riêng trên mây, tách khỏi bản đồ chiến đấu.
+   Thắng boss không quay về màn 1: người chơi vào đây để mở túi đồ,
+   xem nhân vật, ghé Bách Bảo Các rồi bước qua cổng sang màn kế. */
+var TRANSITION={x:0,y:42,z:16,r:17,spawnX:0,spawnZ:27,portalX:0,portalZ:3};
+var TRANSITION_STATIONS=[
+  {id:'bag',label:'Túi Đồ',x:-10.5,z:20},
+  {id:'char',label:'Nhân Vật',x:10.5,z:20},
+  {id:'shop',label:'Bách Bảo Các',x:10.5,z:10}
+];
+var transitionGroup=new THREE.Group();
+transitionGroup.position.set(TRANSITION.x,TRANSITION.y,TRANSITION.z);
+transitionGroup.visible=false;scene.add(transitionGroup);
+var transitionFx={rings:[],crystals:[],stationIcons:[],portalDisc:null,
+  portalRing:null,portalGlow:null,boundary:null,motes:null,
+  signCanvas:null,signTex:null};
+function transitionSignTexture(w,h){
+  var c=document.createElement('canvas');c.width=w;c.height=h;
+  var tex=new THREE.CanvasTexture(c);
+  tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+  return {canvas:c,tex:tex};
+}
+var transitionSignKey='';
+function drawTransitionSign(title,sub,accentCss){
+  var c=transitionFx.signCanvas;if(!c)return;
+  /* Không vẽ/nạp lại texture bảng hiệu khi nội dung không đổi */
+  var key=title+'|'+sub+'|'+accentCss;
+  if(key===transitionSignKey)return;
+  transitionSignKey=key;
+  var g=c.getContext('2d'),w=c.width,h=c.height;
+  g.clearRect(0,0,w,h);
+  g.fillStyle='rgba(5,24,28,.94)';g.fillRect(0,0,w,h);
+  g.strokeStyle=accentCss||'#54e0c8';g.lineWidth=8;g.strokeRect(12,12,w-24,h-24);
+  g.strokeStyle='rgba(255,217,122,.85)';g.lineWidth=3;g.strokeRect(28,28,w-56,h-56);
+  g.textAlign='center';g.textBaseline='middle';
+  g.fillStyle='#ffe9a8';g.font='900 58px Georgia,"Times New Roman",serif';
+  g.fillText(title,w/2,h/2-28);
+  g.fillStyle='#dff6ec';g.font='700 31px system-ui,sans-serif';
+  g.fillText(sub||'',w/2,h/2+38);
+  transitionFx.signTex.needsUpdate=true;
+}
+var transitionBuilt=false;
+function buildTransitionSpace(){
+  if(transitionBuilt)return;
+  transitionBuilt=true;
+  var jade=new THREE.MeshStandardMaterial({color:0x17665c,roughness:.48,
+    metalness:.08,envMapIntensity:.75});
+  var darkStone=new THREE.MeshStandardMaterial({color:0x33424a,map:rockTex(3,2),
+    roughness:.92,flatShading:true});
+  var paleStone=new THREE.MeshStandardMaterial({color:0xd8e2d8,map:rockTex(2,2),
+    roughness:.78,envMapIntensity:.45});
+  var tealGlow=new THREE.MeshStandardMaterial({color:0x54e0c8,emissive:0x159a86,
+    emissiveIntensity:1.7,roughness:.28,metalness:.1});
+  /* Điện thoại dùng texture đài nhỏ hơn: vẽ và nạp lên GPU nhanh hơn hẳn,
+     nhìn từ khoảng cách chơi vẫn rõ nhờ các vòng pháp trận lớn. */
+  var topSize=document.body.classList.contains('touch')?512:1024;
+  var topTex=makeTex(topSize,topSize,function(g,w,h){
+    g.scale(w/1024,h/1024);w=1024;h=1024; /* vẽ theo hệ toạ độ 1024 */
+    var c=w/2;
+    var grad=g.createRadialGradient(c,c,40,c,c,c);
+    grad.addColorStop(0,'#2b7a6e');grad.addColorStop(.58,'#18564f');
+    grad.addColorStop(1,'#0d3532');
+    g.fillStyle=grad;g.fillRect(0,0,w,h);
+    for(var i=0;i<2600;i++){
+      g.fillStyle='rgba(255,255,255,'+(Math.random()*.07)+')';
+      g.fillRect(Math.random()*w,Math.random()*h,2,2);
+    }
+    [112,205,315,430,492].forEach(function(r,i){
+      g.strokeStyle=i%2?'rgba(84,224,200,.72)':'rgba(255,217,122,.82)';
+      g.lineWidth=i===4?13:5;
+      g.beginPath();g.arc(c,c,r,0,Math.PI*2);g.stroke();
+    });
+    g.strokeStyle='rgba(255,233,176,.42)';g.lineWidth=4;
+    for(var s=0;s<16;s++){
+      var a=s/16*Math.PI*2;
+      g.beginPath();
+      g.moveTo(c+Math.cos(a)*122,c+Math.sin(a)*122);
+      g.lineTo(c+Math.cos(a)*478,c+Math.sin(a)*478);g.stroke();
+      g.fillStyle=s%2?'#54e0c8':'#ffd97a';
+      g.beginPath();g.arc(c+Math.cos(a)*368,c+Math.sin(a)*368,10,0,Math.PI*2);g.fill();
+    }
+    g.fillStyle='rgba(255,233,176,.92)';
+    g.font='900 92px Georgia,serif';g.textAlign='center';g.textBaseline='middle';
+    g.fillText('門',c,c+4);
+  },1,1);
+  var platform=new THREE.Mesh(new THREE.CylinderGeometry(17,15.4,1.25,64),
+    [darkStone,new THREE.MeshStandardMaterial({map:topTex,roughness:.62,
+      metalness:.05,envMapIntensity:.55}),darkStone]);
+  platform.position.y=-.63;platform.receiveShadow=true;platform.castShadow=true;
+  transitionGroup.add(platform);
+  var rim=new THREE.Mesh(new THREE.TorusGeometry(16.85,.17,10,96),MAT.gold);
+  rim.rotation.x=Math.PI/2;rim.position.y=.03;transitionGroup.add(rim);
+  var underside=new THREE.Mesh(new THREE.ConeGeometry(13.5,11,11,4),darkStone);
+  underside.rotation.x=Math.PI;underside.position.y=-6.7;
+  underside.castShadow=true;transitionGroup.add(underside);
+  var core=new THREE.Mesh(new THREE.OctahedronGeometry(1.15,0),tealGlow);
+  core.scale.y=1.8;core.position.y=-12.8;transitionGroup.add(core);
+  transitionFx.crystals.push({m:core,baseY:-12.8,phase:0,spin:.45});
+  var boundary=new THREE.Mesh(new THREE.CylinderGeometry(16.75,16.75,6.2,64,1,true),
+    new THREE.MeshBasicMaterial({color:0x54e0c8,transparent:true,opacity:.065,
+      side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));
+  boundary.position.y=3.1;boundary.renderOrder=5;transitionGroup.add(boundary);
+  transitionFx.boundary=boundary;
+  /* Pháp trận xoay chậm dưới chân */
+  [4.8,8.6,12.8].forEach(function(r,i){
+    var ringG=new THREE.Group();ringG.position.y=.08+i*.035;
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(r,.045,8,80),
+      new THREE.MeshBasicMaterial({color:i===1?0xffd97a:0x54e0c8,
+        transparent:true,opacity:.72,depthWrite:false,
+        blending:THREE.AdditiveBlending}));
+    ring.rotation.x=Math.PI/2;ringG.add(ring);
+    for(var oi=0;oi<8;oi++){
+      var oa=oi/8*Math.PI*2;
+      var orb=new THREE.Mesh(new THREE.OctahedronGeometry(.17,0),
+        i===1?MAT.gold:tealGlow);
+      orb.position.set(Math.cos(oa)*r,.12,Math.sin(oa)*r);ringG.add(orb);
+    }
+    transitionGroup.add(ringG);
+    transitionFx.rings.push({g:ringG,speed:(i%2?-1:1)*(.08+i*.035)});
+  });
+  /* Tám cột đèn quanh đài */
+  for(var pi=0;pi<8;pi++){
+    var pa=pi/8*Math.PI*2+Math.PI/8;
+    var px=Math.cos(pa)*15.1,pz=Math.sin(pa)*15.1;
+    var pillar=new THREE.Group();pillar.position.set(px,0,pz);
+    transitionGroup.add(pillar);
+    box(1.25,.55,1.25,paleStone,0,.28,0,pillar);
+    var shaft=new THREE.Mesh(new THREE.CylinderGeometry(.34,.46,4.7,10),jade);
+    shaft.position.y=2.85;shaft.castShadow=true;pillar.add(shaft);
+    box(1.15,.34,1.15,MAT.gold,0,5.32,0,pillar);
+    var lamp=box(.72,.86,.72,MAT.glow,0,5.92,0,pillar);lamp.castShadow=false;
+    var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:spriteTex,
+      color:0xffd98a,transparent:true,opacity:.48,depthWrite:false,
+      blending:THREE.AdditiveBlending}));
+    halo.scale.set(3.2,3.2,1);halo.position.y=5.92;pillar.add(halo);
+    var cap=new THREE.Mesh(new THREE.ConeGeometry(.92,.62,4),MAT.roof);
+    cap.position.y=6.65;cap.rotation.y=Math.PI/4;cap.castShadow=true;pillar.add(cap);
+  }
+  /* Cổng Tiên Môn ở phía bắc đài */
+  var portal=new THREE.Group();portal.position.set(0,0,-13);
+  transitionGroup.add(portal);
+  box(9.6,.42,3.2,paleStone,0,.21,.8,portal);
+  box(8.2,.42,2.5,jade,0,.58,.45,portal);
+  [-3.65,3.65].forEach(function(x){
+    box(1.55,.8,1.55,paleStone,x,.4,0,portal);
+    var col=new THREE.Mesh(new THREE.CylinderGeometry(.52,.66,8.6,12),jade);
+    col.position.set(x,5.05,0);col.castShadow=true;portal.add(col);
+    var band=new THREE.Mesh(new THREE.TorusGeometry(.62,.09,8,20),MAT.gold);
+    band.rotation.x=Math.PI/2;band.position.set(x,2.2,0);portal.add(band);
+    var band2=band.clone();band2.position.y=7.9;portal.add(band2);
+    box(1.5,.55,1.5,MAT.gold,x,9.55,0,portal);
+    var lantern=box(.62,.78,.62,MAT.glow,x*.72,7.55,.72,portal);
+    lantern.castShadow=false;
+  });
+  var arch=new THREE.Mesh(new THREE.TorusGeometry(3.65,.34,12,48,Math.PI),MAT.gold);
+  arch.position.y=5.55;arch.castShadow=true;portal.add(arch);
+  var arch2=new THREE.Mesh(new THREE.TorusGeometry(4.18,.13,8,56,Math.PI),tealGlow);
+  arch2.position.y=5.55;portal.add(arch2);
+  var portalSize=document.body.classList.contains('touch')?256:512;
+  var portalTex=makeTex(portalSize,portalSize,function(g,w,h){
+    g.scale(w/512,h/512);w=512;h=512;
+    g.clearRect(0,0,w,h);
+    var c=w/2;
+    var grad=g.createRadialGradient(c,c,10,c,c,c);
+    grad.addColorStop(0,'rgba(255,255,255,.96)');
+    grad.addColorStop(.32,'rgba(180,255,240,.72)');
+    grad.addColorStop(.72,'rgba(84,224,200,.34)');
+    grad.addColorStop(1,'rgba(84,224,200,0)');
+    g.fillStyle=grad;g.beginPath();g.arc(c,c,c,0,Math.PI*2);g.fill();
+    for(var arm=0;arm<5;arm++){
+      g.strokeStyle='rgba(255,255,255,.78)';g.lineWidth=10-arm;
+      g.beginPath();
+      for(var t=0;t<=1.001;t+=.025){
+        var a=arm/5*Math.PI*2+t*5.4,r=18+t*218;
+        var x=c+Math.cos(a)*r,y=c+Math.sin(a)*r;
+        if(t===0)g.moveTo(x,y);else g.lineTo(x,y);
+      }
+      g.stroke();
+    }
+  },1,1);
+  var disc=new THREE.Mesh(new THREE.CircleGeometry(3.28,56),
+    new THREE.MeshBasicMaterial({map:portalTex,color:0x54e0c8,transparent:true,
+      opacity:.88,side:THREE.DoubleSide,depthWrite:false,
+      blending:THREE.AdditiveBlending}));
+  disc.position.set(0,4.75,-.08);disc.renderOrder=6;portal.add(disc);
+  transitionFx.portalDisc=disc;
+  var portalRing=new THREE.Mesh(new THREE.TorusGeometry(3.42,.1,10,64),
+    new THREE.MeshBasicMaterial({color:0xffe9a8,transparent:true,opacity:.92,
+      depthWrite:false,blending:THREE.AdditiveBlending}));
+  portalRing.position.set(0,4.75,.04);portalRing.renderOrder=7;portal.add(portalRing);
+  transitionFx.portalRing=portalRing;
+  var portalGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:spriteTex,
+    color:0x54e0c8,transparent:true,opacity:.5,depthWrite:false,
+    blending:THREE.AdditiveBlending}));
+  portalGlow.scale.set(12,12,1);portalGlow.position.set(0,4.8,.5);
+  portal.add(portalGlow);transitionFx.portalGlow=portalGlow;
+  var signData=transitionSignTexture(1024,192);
+  transitionFx.signCanvas=signData.canvas;transitionFx.signTex=signData.tex;
+  var sign=new THREE.Mesh(new THREE.BoxGeometry(8.8,1.65,.18),
+    [MAT.wood,MAT.wood,MAT.wood,MAT.wood,
+     new THREE.MeshStandardMaterial({map:signData.tex,roughness:.62,
+       emissive:0x223a36,emissiveIntensity:.45}),MAT.wood]);
+  sign.position.set(0,10.55,.25);sign.castShadow=true;portal.add(sign);
+  [-3.65,3.65].forEach(function(x){box(.22,1.35,.22,MAT.wood,x,9.9,.1,portal)});
+  drawTransitionSign('TIÊN MÔN','Không gian chuyển màn','#54e0c8');
+  /* Ba đài chuẩn bị: túi đồ, nhân vật, Bách Bảo Các */
+  function stationSign(label,sub,colorCss){
+    var data=transitionSignTexture(640,160),g=data.canvas.getContext('2d');
+    g.fillStyle='rgba(5,24,28,.94)';g.fillRect(0,0,640,160);
+    g.strokeStyle=colorCss;g.lineWidth=7;g.strokeRect(10,10,620,140);
+    g.textAlign='center';g.textBaseline='middle';
+    g.fillStyle='#ffe9a8';g.font='900 52px Georgia,"Times New Roman",serif';
+    g.fillText(label,320,58);
+    g.fillStyle='#dff6ec';g.font='700 29px system-ui,sans-serif';
+    g.fillText(sub,320,116);
+    data.tex.needsUpdate=true;
+    return new THREE.Mesh(new THREE.PlaneGeometry(4.7,1.18),
+      new THREE.MeshStandardMaterial({map:data.tex,roughness:.65,
+        emissive:0x1c332f,emissiveIntensity:.5,side:THREE.DoubleSide}));
+  }
+  function buildStation(st,sub,colorCss,iconBuilder){
+    var lx=st.x-TRANSITION.x,lz=st.z-TRANSITION.z;
+    var g=new THREE.Group();g.position.set(lx,0,lz);transitionGroup.add(g);
+    var base=new THREE.Mesh(new THREE.CylinderGeometry(1.55,1.85,.72,24),paleStone);
+    base.position.y=.36;base.castShadow=true;base.receiveShadow=true;g.add(base);
+    var top=new THREE.Mesh(new THREE.CylinderGeometry(1.28,1.42,.34,24),jade);
+    top.position.y=.88;top.castShadow=true;g.add(top);
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(2.05,.055,8,48),
+      new THREE.MeshBasicMaterial({color:0x54e0c8,transparent:true,opacity:.72,
+        depthWrite:false,blending:THREE.AdditiveBlending}));
+    ring.rotation.x=Math.PI/2;ring.position.y=.1;g.add(ring);
+    var icon=new THREE.Group();icon.position.y=2.05;g.add(icon);
+    iconBuilder(icon);
+    transitionFx.stationIcons.push({g:icon,baseY:2.05,phase:rand(0,6.3)});
+    var label=stationSign(st.label,sub,colorCss);
+    label.position.set(0,3.55,0);
+    var labelAngle=Math.atan2(TRANSITION.spawnX-st.x,TRANSITION.spawnZ-st.z);
+    label.rotation.y=labelAngle;
+    g.add(label);
+    [-1.85,1.85].forEach(function(off){
+      var post=new THREE.Mesh(new THREE.CylinderGeometry(.055,.07,2.75,8),MAT.wood);
+      post.position.set(Math.cos(labelAngle)*off,2.25,-Math.sin(labelAngle)*off);
+      post.castShadow=true;g.add(post);
+    });
+    var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:spriteTex,
+      color:0x8ff2dc,transparent:true,opacity:.38,depthWrite:false,
+      blending:THREE.AdditiveBlending}));
+    halo.scale.set(4.6,4.6,1);halo.position.y=2.05;g.add(halo);
+  }
+  buildStation(TRANSITION_STATIONS[0],'Phím I · chạm để mở','#54e0c8',function(icon){
+    var bagMat=new THREE.MeshStandardMaterial({color:0x8a5a34,map:TEX.fabric,
+      roughness:.82,envMapIntensity:.4});
+    var body=new THREE.Mesh(new THREE.SphereGeometry(.82,20,16),bagMat);
+    body.scale.set(1,.88,.68);body.castShadow=true;icon.add(body);
+    box(1.18,.48,.18,jade,0,.28,.52,icon);
+    var strap=new THREE.Mesh(new THREE.TorusGeometry(.55,.075,8,24,Math.PI),MAT.gold);
+    strap.position.y=.62;icon.add(strap);
+    box(.34,.3,.12,MAT.gold,0,.08,.68,icon);
+  });
+  buildStation(TRANSITION_STATIONS[1],'Phím C · chạm để xem','#ffd97a',function(icon){
+    var sword=buildSword(1.05);sword.rotation.z=-.72;sword.position.x=-.28;icon.add(sword);
+    var shield=new THREE.Mesh(new THREE.CylinderGeometry(.72,.72,.14,28),jade);
+    shield.rotation.x=Math.PI/2;shield.position.set(.48,-.08,.18);
+    shield.castShadow=true;icon.add(shield);
+    var shieldRim=new THREE.Mesh(new THREE.TorusGeometry(.72,.07,8,36),MAT.gold);
+    shieldRim.position.copy(shield.position);shieldRim.position.z+=.08;icon.add(shieldRim);
+    var gem=new THREE.Mesh(new THREE.OctahedronGeometry(.24,0),tealGlow);
+    gem.position.set(.48,-.08,.42);icon.add(gem);
+  });
+  buildStation(TRANSITION_STATIONS[2],'Phím B · mua đan dược','#ffb36b',function(icon){
+    for(var i=0;i<5;i++){
+      var ingot=box(.62,.22,.34,MAT.gold,-.55+(i%3)*.55,-.42+Math.floor(i/3)*.25,.18,icon);
+      ingot.rotation.y=rand(-.25,.25);
+    }
+    [[-.48,0x53c96a],[.05,0x4da3e8],[.58,0xf28bb4]].forEach(function(b){
+      var bottle=new THREE.Mesh(new THREE.SphereGeometry(.3,16,12),
+        new THREE.MeshStandardMaterial({color:b[1],emissive:b[1],
+          emissiveIntensity:.55,roughness:.3}));
+      bottle.position.set(b[0],.34,0);bottle.scale.y=1.16;bottle.castShadow=true;icon.add(bottle);
+      var neck=new THREE.Mesh(new THREE.CylinderGeometry(.1,.15,.34,10),MAT.wood);
+      neck.position.set(b[0],.78,0);icon.add(neck);
+    });
+  });
+  /* Đảo nhỏ và tinh thể lơ lửng quanh đài */
+  [[-25,-4,-12,4.6],[25,2,-16,5.4],[-27,5,10,3.8],[27,-3,12,4.2],[0,8,-31,6]].forEach(function(cfg,i){
+    var g=new THREE.Group();g.position.set(cfg[0],cfg[1],cfg[2]);
+    transitionGroup.add(g);
+    var top=new THREE.Mesh(new THREE.CylinderGeometry(cfg[3],cfg[3]*.78,.8,11),
+      [darkStone,jade,darkStone]);
+    top.castShadow=true;g.add(top);
+    var rock=new THREE.Mesh(new THREE.ConeGeometry(cfg[3]*.78,cfg[3]*1.45,10),darkStone);
+    rock.rotation.x=Math.PI;rock.position.y=-cfg[3]*.78;g.add(rock);
+    var crystal=new THREE.Mesh(new THREE.OctahedronGeometry(.62,0),tealGlow);
+    crystal.scale.y=1.75;crystal.position.y=1.35;g.add(crystal);
+    transitionFx.crystals.push({m:g,baseY:cfg[1],phase:i*1.37,spin:.025});
+    transitionFx.crystals.push({m:crystal,baseY:1.35,phase:i*2.1,spin:.8});
+  });
+  var moteCount=GFX.software?130:260;
+  var motePos=new Float32Array(moteCount*3);
+  for(var mi=0;mi<moteCount;mi++){
+    var ma=rand(0,Math.PI*2),mr=rand(3,35);
+    motePos[mi*3]=Math.cos(ma)*mr;
+    motePos[mi*3+1]=rand(-5,19);
+    motePos[mi*3+2]=Math.sin(ma)*mr;
+  }
+  var moteGeo=new THREE.BufferGeometry();
+  moteGeo.setAttribute('position',new THREE.BufferAttribute(motePos,3));
+  var motes=new THREE.Points(moteGeo,new THREE.PointsMaterial({size:.3,
+    map:spriteTex,color:0xffe9a8,transparent:true,opacity:.78,depthWrite:false,
+    blending:THREE.AdditiveBlending}));
+  motes.frustumCulled=false;transitionGroup.add(motes);
+  transitionFx.motes=motes;
+}
 
 /* ================= Enemies ================= */
 var ENEMY_TYPES={
@@ -3583,9 +4022,11 @@ var G={
   px:0,pz:16,py:0,vy:0,grounded:true,flying:false,face:Math.PI, /* face -z */
   hp:220,maxHp:220,mp:100,maxMp:100,level:1,exp:0,expNext:70,
   kills:0,potions:5,mpPotions:2,stage:1,stageKills:0,phase:'hunt',boss:null,
-  gold:60,goldTotal:0,goldShown:60,shopOpen:false,
+  nextStage:0,clearedStage:0,bossKills:0,lastBossName:'',
+  transitionT:0,transitionReward:false,
+  gold:60,goldTotal:0,goldShown:60,shopOpen:false,bagOpen:false,bagTab:'bag',
   equip:{sword:0,armor:0,amulet:0,boots:0,crit:0,magnet:0},
-  combo:0,comboT:0,
+  combo:0,comboT:0,maxCombo:0,
   yaw:0,pitch:.34,camDist:11.5,camDistT:11.5,shake:0,
   atkCd:0,atkAnim:0,atkCombo:0,castAnim:0,hurtCd:0,lastHurt:-9,
   cd:{s1:0,s2:0,s3:0,pot:0},orbitT:0,orbitTick:0,
@@ -3594,30 +4035,89 @@ var G={
 G.py=terrainH(G.px,G.pz);
 var enemies=[];
 var enemySeq=0;
+/* Kho mô hình quái: dựng một lần rồi tái sử dụng qua các màn. Trước đây
+   mỗi lần chuyển màn game dựng mới toàn bộ 12 con quái (mỗi con hàng chục
+   khối hình học và vật liệu) trong một khung hình duy nhất, đồng thời bỏ
+   mô hình cũ không giải phóng GPU — vừa khựng vừa rò bộ nhớ dần. Mô hình
+   trong kho được ẩn đi (visible=false) nên không tốn chi phí vẽ. */
+var beastPool={},beastPoolTotal=0;
+function beastPoolKey(type,boss,elite){
+  return type+(boss?'#boss':elite?'#elite':'');
+}
+function applyEliteLook(built){
+  built.g.scale.multiplyScalar(1.22);built.scale*=1.22;
+  built.blob.scale.set(1.22,1.22,1);
+  var ringG=new THREE.Group();ringG.position.y=.16;built.g.add(ringG);
+  var ring=new THREE.Mesh(new THREE.RingGeometry(.92,1.08,36),
+    new THREE.MeshBasicMaterial({color:0xffc04d,transparent:true,opacity:.85,
+      side:THREE.DoubleSide,depthWrite:false}));
+  ring.rotation.x=-Math.PI/2;ringG.add(ring);
+  for(var oi=0;oi<4;oi++){
+    var orb=new THREE.Mesh(new THREE.SphereGeometry(.11,10,8),
+      new THREE.MeshStandardMaterial({color:0xffd94d,emissive:0xcc8800,
+        emissiveIntensity:1.4,roughness:.35}));
+    var oa=oi/4*Math.PI*2;
+    orb.position.set(Math.cos(oa),.12,Math.sin(oa));ringG.add(orb);
+  }
+  built.eliteRing=ringG;
+}
+/* Ghi lại màu phát sáng gốc của từng vật liệu (lõi quái đá, v.v.) để khôi
+   phục đúng khi mô hình được tái sử dụng từ kho */
+function tagBeast(built){
+  if(!built.baseEmissive)
+    built.baseEmissive=built.mats.map(function(m){
+      return m.emissive?m.emissive.getHex():0});
+  return built;
+}
+function resetBeast(built,boss,elite){
+  built.g.visible=true;built.barG.visible=false;built.blob.visible=true;
+  built.g.rotation.set(0,0,0); /* xoá tư thế ngã khi chết ở màn trước */
+  built.body.rotation.set(0,0,0);
+  built.barFg.scale.x=1;built.barFg.position.x=0;
+  built.barFg.material.color.set(boss?0xc86bff:elite?0xffc04d:0xe05252);
+  built.mats.forEach(function(m,i){
+    if(!m.emissive)return;
+    if(elite)m.emissive.setRGB(.30,.19,.02);
+    else m.emissive.setHex(built.baseEmissive?built.baseEmissive[i]:0);
+  });
+  if(built.eliteRing){built.eliteRing.rotation.y=0;built.eliteRing.position.y=.16}
+}
+function obtainBeast(type,boss,elite){
+  var arr=beastPool[beastPoolKey(type,boss,elite)];
+  var built;
+  if(arr&&arr.length){built=arr.pop();beastPoolTotal--}
+  else{
+    built=tagBeast(buildBeast(type,boss));
+    if(elite)applyEliteLook(built);
+  }
+  resetBeast(built,boss,elite);
+  return built;
+}
+function releaseBeast(e){
+  var built=e.built;
+  built.g.visible=false;built.barG.visible=false;built.blob.visible=false;
+  var key=beastPoolKey(e.type,e.boss,e.elite);
+  var arr=beastPool[key]||(beastPool[key]=[]);
+  if(arr.length<16&&beastPoolTotal<64){arr.push(built);beastPoolTotal++}
+  else{ /* kho đã đầy: tháo khỏi cảnh hẳn */
+    scene.remove(built.g);scene.remove(built.barG);scene.remove(built.blob);
+  }
+}
+/* Dựng sẵn một mô hình vào kho (dùng khi máy rảnh, trước lúc cần) */
+function prebuildBeast(type,boss,elite){
+  var key=beastPoolKey(type,boss,elite);
+  var arr=beastPool[key]||(beastPool[key]=[]);
+  if(beastPoolTotal>=64)return;
+  var built=tagBeast(buildBeast(type,boss));
+  if(elite)applyEliteLook(built);
+  built.g.visible=false;built.barG.visible=false;built.blob.visible=false;
+  arr.push(built);beastPoolTotal++;
+}
 function spawnEnemy(type,x,z,boss){
   var t=ENEMY_TYPES[type];
-  var built=buildBeast(type,boss);
   /* Quái Tinh Anh: to hơn, trâu hơn, vòng vàng dưới chân, rơi vàng gấp bội */
   var elite=!boss&&Math.random()<.12;
-  if(elite){
-    built.g.scale.multiplyScalar(1.22);built.scale*=1.22;
-    built.blob.scale.set(1.22,1.22,1);
-    built.barFg.material.color.set(0xffc04d);
-    built.mats.forEach(function(m){if(m.emissive)m.emissive.setRGB(.30,.19,.02)});
-    var ringG=new THREE.Group();ringG.position.y=.16;built.g.add(ringG);
-    var ring=new THREE.Mesh(new THREE.RingGeometry(.92,1.08,36),
-      new THREE.MeshBasicMaterial({color:0xffc04d,transparent:true,opacity:.85,
-        side:THREE.DoubleSide,depthWrite:false}));
-    ring.rotation.x=-Math.PI/2;ringG.add(ring);
-    for(var oi=0;oi<4;oi++){
-      var orb=new THREE.Mesh(new THREE.SphereGeometry(.11,10,8),
-        new THREE.MeshStandardMaterial({color:0xffd94d,emissive:0xcc8800,
-          emissiveIntensity:1.4,roughness:.35}));
-      var oa=oi/4*Math.PI*2;
-      orb.position.set(Math.cos(oa),.12,Math.sin(oa));ringG.add(orb);
-    }
-    built.eliteRing=ringG;
-  }
+  var built=obtainBeast(type,boss,elite);
   var e={
     id:++enemySeq,type:type,boss:!!boss,elite:elite,
     name:boss?(t.bossName||'Boss'):(elite?'Tinh Anh ':'')+t.name,
@@ -3661,10 +4161,17 @@ function populateStage(stage){
   types.forEach(function(tp){var p=spawnPos();spawnEnemy(tp,p.x,p.z,false)});
   populatedStage=stage;
 }
-function clearEnemies(){
-  enemies.forEach(function(e){
-    scene.remove(e.built.g);scene.remove(e.built.barG);scene.remove(e.built.blob);
+/* Cùng việc thả quái nhưng chia thành từng bước để màn hình chuyển màn
+   chạy mỗi bước trong một khung hình, không dồn hết vào một khung. */
+function populateStageSteps(stage){
+  return stageDef(stage).types.map(function(tp){
+    return {label:'Triệu hồi '+ENEMY_TYPES[tp].name,fn:function(){
+      var p=spawnPos();spawnEnemy(tp,p.x,p.z,false);
+    }};
   });
+}
+function clearEnemies(){
+  enemies.forEach(releaseBeast); /* trả mô hình về kho thay vì bỏ đi */
   enemies=[];G.boss=null;slamRing.visible=false;
   eProjectiles.forEach(function(p){scene.remove(p.g)});
   eProjectiles.length=0;
@@ -3672,12 +4179,156 @@ function clearEnemies(){
 populateStage(1);
 
 /* ================= Chuyển màn ================= */
+/* Dựng cảnh riêng của một màn (chỉ dựng lần đầu, các lần sau bỏ qua).
+   Tách riêng để có thể dựng trước khi máy rảnh hoặc dựng dưới màn hình
+   chuyển màn, thay vì dồn vào khung hình đầu tiên của màn mới. */
+function buildStageScenery(stage){
+  if(stage===2)buildSakuraForest();
+  else if(stage>=3&&stage<=5)buildStageOverlay(stage);
+}
+function stageSceneryBuilt(stage){
+  return stage===1||(stage===2?sakuraBuilt:!!stageBuilt[stage]);
+}
+/* Đèn địa danh dùng chung: chỉ đổi màu/vị trí, số đèn trong cảnh không đổi
+   nên shader không phải biên dịch lại khi chuyển màn. */
+var STAGE_LIGHTS={
+  2:{color:0xff8fb8,intensity:55,distance:34,height:7.5},
+  3:{color:0x7fd4ff,intensity:55,distance:34,height:6},
+  4:{color:0xff7a2e,intensity:70,distance:38,height:5.5},
+  5:{color:0xffd97a,intensity:65,distance:38,height:6.5}
+};
+function applyStageLight(stage){
+  var cfg=STAGE_LIGHTS[stage];
+  if(!cfg||GFX.software){stageLight.intensity=0;return}
+  var lm=stageDef(stage).landmark;
+  stageLight.color.set(cfg.color);
+  stageLight.intensity=cfg.intensity;
+  stageLight.distance=cfg.distance;
+  stageLight.position.set(lm.x,terrainH(lm.x,lm.z)+cfg.height,lm.z);
+}
+/* ================= Dựng trước khi máy rảnh (prewarm) =================
+   Cảnh màn kế tiếp, mô hình quái/boss và shader của chúng được chuẩn bị
+   dần trong lúc người chơi còn ở menu, mở túi đồ/shop, nhặt thưởng sau
+   boss hoặc chuẩn bị trong Tiên Môn. Nhờ vậy lúc bước qua cổng gần như
+   không còn việc nặng nào phải làm trong một khung hình.
+   Việc nặng (dựng cảnh, biên dịch shader) không chạy giữa lúc đánh nhau;
+   việc nhẹ (một mô hình quái) chạy khi trình duyệt báo rảnh. */
+var prewarmQueue=[],prewarmSeen={},prewarmTimer=0;
+function queuePrewarm(key,heavy,fn){
+  if(prewarmSeen[key])return;
+  prewarmSeen[key]=true;
+  prewarmQueue.push({heavy:heavy,fn:fn});
+  schedulePrewarm();
+}
+function prewarmCombatBusy(){
+  return G.started&&!G.over&&!G.shopOpen&&!G.bagOpen&&
+    (G.phase==='hunt'||G.phase==='boss');
+}
+function schedulePrewarm(){
+  if(prewarmTimer||!prewarmQueue.length)return;
+  var run=function(){
+    prewarmTimer=0;
+    if(!prewarmQueue.length)return;
+    if(document.hidden){prewarmTimer=setTimeout(run,1000);return}
+    /* Chọn việc đầu tiên được phép chạy lúc này: việc nặng chờ lúc không
+       đánh nhau, việc nhẹ tránh giữa trận boss. Việc nhẹ được vượt qua
+       việc nặng đang chờ, nhưng các việc nặng vẫn giữ nguyên thứ tự với
+       nhau (dựng cảnh luôn trước biên dịch shader của cảnh đó). */
+    var busy=prewarmCombatBusy();
+    var bossBusy=G.started&&G.phase==='boss'&&!G.shopOpen&&!G.bagOpen;
+    var idx=-1;
+    for(var i=0;i<prewarmQueue.length;i++){
+      var t=prewarmQueue[i];
+      if(t.heavy?!busy:!bossBusy){idx=i;break}
+    }
+    if(idx<0){prewarmTimer=setTimeout(run,900);return}
+    var task=prewarmQueue.splice(idx,1)[0];
+    try{task.fn()}catch(e){}
+    if(prewarmQueue.length)schedulePrewarm();
+  };
+  if(window.requestIdleCallback)
+    prewarmTimer=requestIdleCallback(run,{timeout:2500});
+  else prewarmTimer=setTimeout(run,90);
+}
+/* Biên dịch shader cho cảnh/mô hình sắp dùng mà không vẽ ra màn hình:
+   hiện tạm các nhóm cần biên dịch, compile, rồi khôi phục trạng thái ẩn
+   đúng với màn hiện tại. Không có khung hình nào được vẽ ở giữa nên
+   người chơi không nhìn thấy gì lạ. */
+function compileGroup(group,restoreVisible){
+  if(!group)return;
+  group.visible=true;
+  try{renderer.compile(scene,camera)}catch(e){}
+  group.visible=restoreVisible;
+}
+function compileStagePrewarm(stage){
+  var inTransition=G.phase==='transition';
+  if(stage===2)compileGroup(sakuraGroup,G.stage===2&&!inTransition);
+  else if(stage>=3&&stage<=5)
+    compileGroup(stageGroups[stage],G.stage===stage&&!inTransition);
+  /* Mô hình quái đang nằm trong kho của màn này */
+  var shown=[];
+  stageDef(stage).types.concat([stageDef(stage).bossType]).forEach(function(tp){
+    ['','#boss','#elite'].forEach(function(suffix){
+      var arr=beastPool[tp+suffix];
+      if(arr)arr.forEach(function(b){
+        b.g.visible=true;b.barG.visible=true;b.blob.visible=true;
+        shown.push(b);
+      });
+    });
+  });
+  if(shown.length){
+    try{renderer.compile(scene,camera)}catch(e){}
+    shown.forEach(function(b){
+      b.g.visible=false;b.barG.visible=false;b.blob.visible=false;
+    });
+  }
+}
+function queueStagePrewarm(stage){
+  if(stage<1||stage>5)return;
+  var def=stageDef(stage);
+  /* Quái thường theo đúng số lượng của màn + 1 Tinh Anh mỗi loại + boss.
+     Xếp trước việc dựng cảnh để việc nhẹ chạy được ngay cả lúc đang săn. */
+  var counts={};
+  def.types.forEach(function(tp){counts[tp]=(counts[tp]||0)+1});
+  Object.keys(counts).forEach(function(tp){
+    for(var i=0;i<counts[tp];i++)(function(tp,i){
+      queuePrewarm('beast:'+tp+':'+i,false,function(){
+        prebuildBeast(tp,false,false);
+      });
+    })(tp,i);
+    queuePrewarm('elite:'+tp,false,function(){prebuildBeast(tp,false,true)});
+  });
+  queuePrewarm('boss:'+def.bossType,false,function(){
+    prebuildBeast(def.bossType,true,false);
+  });
+  if(!stageSceneryBuilt(stage))
+    queuePrewarm('scenery:'+stage,true,function(){buildStageScenery(stage)});
+  queuePrewarm('compile:'+stage,true,function(){compileStagePrewarm(stage)});
+}
+function queueTransitionPrewarm(){
+  if(!transitionBuilt)
+    queuePrewarm('scenery:transition',true,function(){buildTransitionSpace()});
+  queuePrewarm('compile:transition',true,function(){
+    compileGroup(transitionGroup,G.phase==='transition');
+  });
+}
+/* Chuẩn bị mọi thứ sắp cần: Tiên Môn, màn kế tiếp và boss màn hiện tại */
+function queueAllPrewarm(){
+  /* WebGL phần mềm (môi trường kiểm tra) dựng/biên dịch rất chậm nên bỏ
+     qua dựng trước; điện thoại thật dùng GPU vẫn được chuẩn bị đầy đủ. */
+  if(GFX.software)return;
+  queueTransitionPrewarm();
+  var next=G.nextStage||(G.stage<5?G.stage+1:0);
+  if(next)queueStagePrewarm(next);
+  queueStagePrewarm(G.stage);
+}
 function applyStageVisuals(stage){
   var def=stageDef(stage);
-  if(stage===2)buildSakuraForest(); /* dựng rừng khi lần đầu vào màn 2 */
-  if(stage>=3)buildStageOverlay(stage); /* dựng cảnh map mới khi lần đầu vào */
+  buildStageScenery(stage);
   sakuraGroup.visible=stage===2;
   [3,4,5].forEach(function(st){stageGroups[st].visible=stage===st});
+  transitionGroup.visible=false;
+  applyStageLight(stage);
   scene.fog.color.set(def.fog);
   scene.fog.near=def.fogNear;scene.fog.far=def.fogFar;
   skyMat.uniforms.top.value.copy(linColor(def.sky[0]));
@@ -3714,24 +4365,271 @@ function applyStageVisuals(stage){
   }
   updateStartCard();
 }
-/* Chuyển sang màn kế tiếp: giữ nguyên cấp độ, kinh nghiệm, vàng,
-   trang bị và đan dược — chỉ hồi đầy máu/linh lực và tặng thêm đan. */
-function enterStage(next,prevBossName){
-  var def=stageDef(next);
-  G.stage=next;G.phase='hunt';G.stageKills=0;G.boss=null;
-  G.hp=G.maxHp;G.mp=G.maxMp;G.potions+=3;
+/* Không gian chuyển màn dùng màu của màn kế tiếp để người chơi biết
+   mình sắp đi đâu, nhưng vẫn là một đài riêng trên mây, không có quái. */
+function applyTransitionVisuals(){
+  buildTransitionSpace(); /* dựng lười lần đầu vào Tiên Môn để nhẹ tải trang */
+  var def=stageDef(G.nextStage||G.stage);
+  sakuraGroup.visible=false;
+  [3,4,5].forEach(function(st){stageGroups[st].visible=false});
+  transitionGroup.visible=true;
+  stageLight.intensity=0; /* vẫn giữ đèn trong cảnh, chỉ tắt sáng */
+  scene.fog.color.set(0x20344a);scene.fog.near=72;scene.fog.far=345;
+  skyMat.uniforms.top.value.copy(linColor(0x1d2a5e));
+  skyMat.uniforms.mid.value.copy(linColor(def.sky[1]));
+  skyMat.uniforms.bot.value.copy(linColor(def.sky[2]));
+  skyMat.uniforms.haze.value.copy(linColor(def.sky[3]));
+  sun.color.set(def.sun);sun.intensity=Math.max(2.45,def.sunI-.25);
+  hemi.color.set(def.hemi);hemi.groundColor.set(0x24443e);hemi.intensity=.72;
+  rim.color.set(def.rim);
+  sunSprite.material.color.set(def.sunSprite);
+  if(waterMesh)waterMesh.material.color.set(def.water);
+  if(groundMesh)groundMesh.material.color.set(def.ground);
+  petals.material.size=.36;petals.material.opacity=.92;
+  petals.material.color.set(def.accentLight);
+  petalActive=190;petalGeo.setDrawRange(0,petalActive);
+  for(var q=0;q<PETALS;q++){
+    petalPos[q*3]=TRANSITION.x+rand(-34,34);
+    petalPos[q*3+1]=TRANSITION.y+rand(1,15);
+    petalPos[q*3+2]=TRANSITION.z+rand(-34,34);
+  }
+  petalGeo.attributes.position.needsUpdate=true;
+  if(fireflyMat)fireflyMat.color.set(def.accentLight);
+  clouds.forEach(function(c){c.material.color.set(def.cloud)});
+  mists.forEach(function(m){m.material.color.set(def.mist)});
+  if(transitionFx.portalDisc)transitionFx.portalDisc.material.color.set(def.accent);
+  if(transitionFx.portalGlow)transitionFx.portalGlow.material.color.set(def.accent);
+  if(transitionFx.boundary)transitionFx.boundary.material.color.set(def.accent);
+  if(G.nextStage){
+    drawTransitionSign('MÀN '+G.nextStage+' · '+def.name.toUpperCase(),
+      'Boss: '+def.bossName+' · Giữ nguyên Lv.'+G.level,def.accentCss);
+  }else{
+    drawTransitionSign('CỬU THIÊN TIÊN ĐÀI',
+      'Năm màn đã yên bình · Lv.'+G.level+' được lưu lại','#ffd97a');
+  }
+  var qt=document.getElementById('questTitle');
+  if(qt){
+    qt.textContent=G.nextStage?'Không Gian Chuyển Màn':'Cửu Thiên Tiên Đài';
+    qt.style.color=def.accentCss;
+  }
+  updateStartCard();
+}
+function setupTransition(reward){
+  G.phase='transition';G.transitionT=0;G.boss=null;G.over=false;
+  G.won=G.stage===5&&G.clearedStage>=5;
   clearEnemies();
+  G.px=TRANSITION.spawnX;G.pz=TRANSITION.spawnZ;G.py=TRANSITION.y;
+  G.vy=0;G.grounded=true;G.flying=false;G.face=Math.PI;G.yaw=0;G.pitch=.34;
+  G.combo=0;G.comboT=0;G.orbitT=0;G.pendingStrikes.length=0;
+  orbitGroup.visible=false;slamRing.visible=false;
+  P.mount.visible=false;P.mountGlow.visible=false;
+  if(reward){
+    G.hp=G.maxHp;G.mp=G.maxMp;G.potions+=3;G.transitionReward=true;
+  }
+  applyTransitionVisuals();
+  camInit=false;
+  updateHUD();
+  queueAllPrewarm(); /* dựng sẵn màn kế trong lúc chuẩn bị ở Tiên Môn */
+}
+function showTransitionFade(big,sub){
+  var fade=document.getElementById('transitionFade');
+  if(!fade)return;
+  document.getElementById('transitionFadeBig').textContent=big;
+  document.getElementById('transitionFadeSub').textContent=sub;
+  var bar=document.getElementById('transitionBarFill');
+  if(bar)bar.style.width='4%';
+  fade.classList.add('show');
+}
+function hideTransitionFade(){
+  var fade=document.getElementById('transitionFade');
+  if(fade)fade.classList.remove('show');
+}
+/* Bộ nạp chuyển màn: chia việc nặng thành từng bước nhỏ chạy trong các
+   khung hình riêng dưới màn hình mờ, mỗi khung tối đa ~11ms việc. Trước
+   đây toàn bộ việc dựng cảnh + thả quái + biên dịch shader dồn vào một
+   khung hình duy nhất sau 520ms chờ, nên điện thoại đứng hình rõ rệt.
+   Sau bước cuối còn chờ hai khung hình vẽ thật (vẫn dưới màn hình mờ)
+   để shader/texture/bóng đổ của cảnh mới sẵn sàng trước khi mở màn,
+   tránh giật ở những khung hình đầu tiên. */
+var stageLoadToken=0;
+function cancelStageLoad(){stageLoadToken++}
+function runStageLoad(steps,minMs,onDone){
+  var token=++stageLoadToken,t0=performance.now(),i=0;
+  var subEl=document.getElementById('transitionFadeSub');
+  var barEl=document.getElementById('transitionBarFill');
+  function frame(){
+    if(token!==stageLoadToken)return;
+    var sliceStart=performance.now();
+    while(i<steps.length){
+      var step=steps[i++];
+      if(step.label&&subEl)
+        subEl.textContent=step.label+'… '+Math.round(i/steps.length*100)+'%';
+      if(barEl)barEl.style.width=Math.round(4+i/steps.length*96)+'%';
+      try{step.fn()}catch(e){
+        errBox.style.display='block';
+        errBox.textContent='Lỗi game: '+(e&&e.message?e.message:e);
+      }
+      if(performance.now()-sliceStart>11)break;
+    }
+    if(i<steps.length){requestAnimationFrame(frame);return}
+    var wait=Math.max(0,minMs-(performance.now()-t0));
+    setTimeout(function(){
+      if(token!==stageLoadToken)return;
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          if(token===stageLoadToken)onDone();
+        });
+      });
+    },wait);
+  }
+  requestAnimationFrame(frame);
+}
+function compileVisibleScene(){
+  try{renderer.compile(scene,camera)}catch(e){}
+}
+function enterTransition(){
+  if(G.phase!=='cleared'||G.transitionEntering)return;
+  /* Thu hết vàng/đan boss rơi trước khi rời bản đồ chiến đấu, gộp một lần
+     thay vì cộng từng món kèm lưu game và ép tính lại bố cục mỗi món. */
+  collectAllDropsSilent();
+  closeShop();closeBag();
+  G.transitionEntering=true;
+  var nextDef=G.nextStage?stageDef(G.nextStage):null;
+  showTransitionFade('Tiên Môn Mở Ra',nextDef
+    ?'Đang vào không gian chuyển màn trước Màn '+G.nextStage+' · '+nextDef.name+'…'
+    :'Đang bước lên Cửu Thiên Tiên Đài…');
+  runStageLoad([
+    {label:'Dựng không gian Tiên Môn',fn:function(){buildTransitionSpace()}},
+    {label:'Mở cổng Tiên Môn',fn:function(){
+      if(G.phase==='cleared')setupTransition(!G.transitionReward);
+    }},
+    {label:'Chuẩn bị cảnh vật',fn:compileVisibleScene}
+  ],reduced?140:620,function(){
+    G.transitionEntering=false;
+    if(G.phase!=='transition'){hideTransitionFade();return}
+    SFX.stage();G.shake=reduced?0:.28;
+    burst(G.px,G.py+2,G.pz,nextDef?nextDef.accent:0xffd97a,80,6,8,1.3);
+    burst(G.px,G.py+2,G.pz,0xffe9a8,45,5,7,1.1);
+    spawnRing(G.px,G.py,G.pz,0x54e0c8,7,.8);
+    toast(nextDef?'Không Gian Chuyển Màn':'Cửu Thiên Tiên Đài',
+      nextDef
+        ?'Đã trấn áp '+G.lastBossName+' · Mở túi đồ (I), xem nhân vật (C), mua đồ (B), rồi bước qua Tiên Môn để vào Màn '+G.nextStage+' · '+nextDef.name+' · Giữ nguyên Lv.'+G.level+' · +3 Hồi Huyết Đan'
+        :'Cả năm boss đã bị trấn áp · Cấp độ Lv.'+G.level+', vàng và trang bị được lưu lại. Sang có thể ở lại ngắm biển mây, mở túi đồ hoặc xem nhân vật.',
+      6800,nextDef?nextDef.toastCls:'heaven');
+    hideTransitionFade();
+    updateHUD();saveProgress(true);
+    GFX.govT=Math.max(GFX.govT,1.0); /* đo lại khung hình ở cảnh mới sớm */
+    queueAllPrewarm(); /* chuẩn bị màn kế trong lúc người chơi ở Tiên Môn */
+  });
+}
+function transitionTarget(){
+  if(G.phase!=='transition'||G.transitionEntering)return null;
+  var portalDist=dist2D(G.px,G.pz,TRANSITION.portalX,TRANSITION.portalZ);
+  if(portalDist<6.8){
+    return G.nextStage
+      ?{id:'portal',label:'Tiên Môn · Chạm để qua Màn '+G.nextStage+' · '+stageDef(G.nextStage).name}
+      :{id:'complete',label:'Cửu Thiên Tiên Đài · Chạm để xem chi tiết nhân vật'};
+  }
+  for(var i=0;i<TRANSITION_STATIONS.length;i++){
+    var st=TRANSITION_STATIONS[i];
+    if(dist2D(G.px,G.pz,st.x,st.z)<4.4)
+      return {id:st.id,label:st.label+' · Chạm để mở'};
+  }
+  return null;
+}
+function activateTransitionTarget(target){
+  if(!target)return;
+  initAudio();
+  if(target.id==='portal')leaveTransitionToNextStage();
+  else if(target.id==='bag')openBag('bag');
+  else if(target.id==='char'||target.id==='complete')openBag('char');
+  else if(target.id==='shop')openShop();
+}
+function updateTransition(dt){
+  if(!transitionGroup.visible)return;
+  transitionFx.rings.forEach(function(r){r.g.rotation.y+=dt*r.speed});
+  transitionFx.crystals.forEach(function(c){
+    c.m.position.y=c.baseY+Math.sin(G.time*1.15+c.phase)*.22;
+    c.m.rotation.y+=dt*c.spin;
+  });
+  transitionFx.stationIcons.forEach(function(icon){
+    icon.g.position.y=icon.baseY+Math.sin(G.time*1.8+icon.phase)*.16;
+    icon.g.rotation.y+=dt*.55;
+  });
+  if(transitionFx.portalDisc){
+    transitionFx.portalDisc.rotation.z-=dt*(reduced?.18:.72);
+    transitionFx.portalDisc.material.opacity=.78+Math.sin(G.time*3.2)*.12;
+  }
+  if(transitionFx.portalRing){
+    var s=1+Math.sin(G.time*2.7)*.025;
+    transitionFx.portalRing.scale.set(s,s,1);
+    transitionFx.portalRing.rotation.z+=dt*.35;
+  }
+  if(transitionFx.portalGlow)
+    transitionFx.portalGlow.material.opacity=.42+Math.sin(G.time*2.4)*.12;
+  if(transitionFx.boundary)
+    transitionFx.boundary.material.opacity=.045+Math.sin(G.time*1.7)*.02;
+  if(transitionFx.motes)transitionFx.motes.rotation.y+=dt*.018;
+}
+/* Rời Tiên Môn sang màn kế tiếp: giữ nguyên cấp độ, kinh nghiệm, vàng,
+   trang bị và đan dược. Phần thưởng +3 đan đã nhận ở không gian chuyển
+   màn nên không cộng lại lần nữa. */
+/* Tách vào màn thành hai nửa: begin đặt trạng thái/cảnh, finish chào màn
+   mới. Ở giữa, việc thả quái có thể chạy từng bước dưới màn hình mờ. */
+function beginEnterStage(next,fromTransition){
+  G.stage=next;G.phase='hunt';G.stageKills=0;G.boss=null;
+  G.nextStage=0;G.transitionT=0;G.transitionReward=false;G.over=false;G.won=false;
+  G.px=0;G.pz=16;G.py=terrainH(0,16);G.vy=0;G.grounded=true;
+  G.flying=false;G.face=Math.PI;G.yaw=0;G.pitch=.34;
+  G.hp=G.maxHp;G.mp=G.maxMp;
+  if(!fromTransition)G.potions+=3;
+  clearEnemies();clearDrops();
+  populatedStage=0; /* quái được thả dần, chưa đủ cho tới khi nạp xong */
+  P.mount.visible=false;P.mountGlow.visible=false;
   applyStageVisuals(next);
-  populateStage(next);
+  camInit=false;
+}
+function finishEnterStage(next,fromTransition){
+  var def=stageDef(next);
+  populatedStage=next;
   SFX.stage();G.shake=reduced?0:.35;
   burst(G.px,G.py+2,G.pz,def.accent,80,6,8,1.3);
   burst(G.px,G.py+2,G.pz,0xffe9a8,45,5,7,1.1);
   toast('Màn '+next+' · '+def.name,
-    (prevBossName?prevBossName+' đã bị đánh bại! ':'')+def.intro+
-    ' — tiêu diệt '+def.need+' '+def.label+' để dụ '+def.bossName+
-    ' xuất hiện · Giữ nguyên Lv.'+G.level+' · +3 Hồi Huyết Đan',
+    def.intro+' — tiêu diệt '+def.need+' '+def.label+' để dụ '+def.bossName+
+    ' xuất hiện · Giữ nguyên Lv.'+G.level+
+    (fromTransition?' · Đã chuẩn bị xong ở Tiên Môn':' · +3 Hồi Huyết Đan'),
     5600,def.toastCls);
   updateHUD();saveProgress(true);
+  GFX.govT=Math.max(GFX.govT,1.0);
+  queueAllPrewarm();
+}
+function enterStage(next,prevBossName,fromTransition){
+  beginEnterStage(next,fromTransition);
+  populateStage(next);
+  finishEnterStage(next,fromTransition);
+}
+function leaveTransitionToNextStage(){
+  if(G.phase!=='transition'||!G.nextStage||G.transitionEntering)return;
+  var next=G.nextStage,def=stageDef(next);
+  closeShop();closeBag();
+  G.transitionEntering=true;
+  showTransitionFade('Qua Tiên Môn','Đang tới Màn '+next+' · '+def.name+' · Giữ nguyên Lv.'+G.level+'…');
+  var steps=[
+    {label:'Dựng cảnh '+def.name,fn:function(){buildStageScenery(next)}},
+    {label:'Bước qua Tiên Môn',fn:function(){
+      if(G.phase==='transition'&&G.nextStage===next)
+        beginEnterStage(next,true);
+    }}
+  ].concat(populateStageSteps(next)).concat([
+    {label:'Chuẩn bị cảnh vật',fn:compileVisibleScene}
+  ]);
+  runStageLoad(steps,reduced?140:620,function(){
+    G.transitionEntering=false;
+    if(G.phase!=='hunt'||G.stage!==next){hideTransitionFade();return}
+    finishEnterStage(next,true);
+    hideTransitionFade();
+  });
 }
 function spawnStageBoss(quiet){
   var def=currentStageDef(),lm=def.landmark;
@@ -3774,26 +4672,42 @@ function toast(big,sub,ms,cls){
   clearTimeout(toastTimer);
   toastTimer=setTimeout(function(){t.style.opacity=0},ms||2600);
 }
+var startCardKey='';
 function updateStartCard(){
   var tag=$('startTag');if(!tag)return;
+  /* Không dựng lại HTML thẻ bắt đầu khi nội dung không đổi */
+  var key=[G.phase,G.stage,G.nextStage,G.level,G.kills,G.started].join('|');
+  if(key===startCardKey)return;
+  startCardKey=key;
   var def=currentStageDef();
-  if(G.stage===5&&G.phase==='done'){
+  if(G.phase==='transition'&&G.nextStage){
+    var nextDef=stageDef(G.nextStage);
+    tag.innerHTML='Sang đang ở <b style="color:#8ff2dc">không gian chuyển màn Tiên Môn</b> '+
+      'sau khi trấn áp <b style="color:'+def.accentCss+'">'+def.bossName+'</b>. '+
+      'Mở túi đồ, xem nhân vật, ghé Bách Bảo Các rồi bước qua cổng để vào '+
+      '<b style="color:'+nextDef.accentCss+'">Màn '+G.nextStage+' · '+nextDef.name+
+      '</b>. Cấp độ <b style="color:#ffd97a">Lv.'+G.level+'</b> được giữ nguyên.';
+    if(!G.started)$('btnStart').textContent='Vào Không Gian Chuyển Màn · Lv.'+G.level;
+  }else if(G.phase==='transition'||(G.stage===5&&G.phase==='done')){
     tag.innerHTML='<b style="color:#ffe9a8">Cửu Thiên Huyền Nữ</b> đã nhường bước, '+
       'cả 5 màn đều yên bình. Sang đang ở <b style="color:#ffd97a">Lv.'+G.level+
-      '</b> — vào ngắm biển mây, hoặc bấm ↻ để chơi lại từ màn 1, cấp độ vẫn giữ nguyên.';
-    if(!G.started)$('btnStart').textContent='Vào Cửu Thiên Vân Hải · Lv.'+G.level;
+      '</b> tại Cửu Thiên Tiên Đài — vào ngắm biển mây, mở túi đồ và xem nhân vật. '+
+      'Game không tự quay về màn 1 hay Lv.1.';
+    if(!G.started)$('btnStart').textContent='Vào Cửu Thiên Tiên Đài · Lv.'+G.level;
   }else if(G.stage>=2){
     tag.innerHTML='<b style="color:'+def.accentCss+'">'+def.bossName+'</b> đang chiếm '+
       '<b style="color:'+def.accentCss+'">'+def.name+'</b>. '+def.intro+
       '. Tiêu diệt <b style="color:#ffd97a">'+def.need+' '+def.label+
       '</b> để dụ nó xuất hiện tại '+def.landmark.name+
-      '! Cấp độ <b style="color:#ffd97a">Lv.'+G.level+'</b> được giữ nguyên.';
+      '! Thắng boss sẽ vào không gian chuyển màn, cấp độ <b style="color:#ffd97a">Lv.'+
+      G.level+'</b> được giữ nguyên.';
     if(!G.started)$('btnStart').textContent='Vào '+def.name+' · Lv.'+G.level;
   }else{
     tag.innerHTML='Hành trình 5 màn: <b style="color:#ffd97a">Thanh Vân Sơn → '+
       'Rừng Anh Đào → Tuyết Vực Hàn Sơn → Hoả Diệm Dung Cốc → Cửu Thiên Vân Hải</b>. '+
       'Tiêu diệt <b style="color:#ffd97a">8 yêu thú</b> để dụ Cổ Thạch Ma Vương '+
-      'xuất hiện và trấn áp nó. Cấp độ, vàng và trang bị được lưu lại qua từng màn.';
+      'xuất hiện và trấn áp nó. Thắng boss sẽ vào không gian chuyển màn Tiên Môn; '+
+      'cấp độ, vàng, túi đồ và trang bị được lưu lại qua từng màn.';
     if(!G.started)
       $('btnStart').textContent=(G.level>1||G.kills>0||G.phase!=='hunt')
         ?'Tiếp Tục · Lv.'+G.level:'Vào Tiên Cảnh';
@@ -3897,6 +4811,16 @@ function updateHUD(){
       ?'Trấn áp Cổ Thạch Ma Vương!'
       :'Đánh bại '+qDef.bossName+' tại '+qDef.landmark.name+'!');
     hudText('questProg',G.boss&&!G.boss.dead?'Máu boss: '+Math.max(0,Math.ceil(G.boss.hp))+' / '+G.boss.maxHp:'');
+  }else if(G.phase==='cleared'){
+    hudText('questText',qDef.bossName+' đã bị trấn áp — Tiên Môn đang mở');
+    hudText('questProg','Đang nhặt vàng và đan dược…');
+  }else if(G.phase==='transition'&&G.nextStage){
+    var nextDef=stageDef(G.nextStage);
+    hudText('questText','Chuẩn bị ở Tiên Môn rồi bước qua cổng');
+    hudText('questProg','Màn tiếp theo: '+G.nextStage+' · '+nextDef.name+' · Lv.'+G.level);
+  }else if(G.phase==='transition'){
+    hudText('questText','Cả năm màn đã yên bình');
+    hudText('questProg','Hoàn thành ✓ · Lv.'+G.level);
   }else{
     hudText('questText',qDef.done);
     hudText('questProg','Hoàn thành ✓');
@@ -3923,6 +4847,38 @@ var mm=$('minimap'),mmCtx=mm.getContext('2d');
 function drawMinimap(){
   var S=mm.width,C=S/2,scale=C/105;
   mmCtx.clearRect(0,0,S,S);
+  if(G.phase==='transition'){
+    var tDef=stageDef(G.nextStage||G.stage);
+    var tGrad=mmCtx.createRadialGradient(C,C,6,C,C,C);
+    tGrad.addColorStop(0,'rgba(23,92,86,.96)');
+    tGrad.addColorStop(1,'rgba(10,24,42,.97)');
+    mmCtx.fillStyle=tGrad;mmCtx.beginPath();mmCtx.arc(C,C,C-1,0,6.3);mmCtx.fill();
+    mmCtx.strokeStyle=tDef.accentCss;mmCtx.lineWidth=2;
+    mmCtx.beginPath();mmCtx.arc(C,C,C-3,0,6.3);mmCtx.stroke();
+    mmCtx.strokeStyle='rgba(255,217,122,.55)';mmCtx.lineWidth=1.2;
+    [24,39,53].forEach(function(r){
+      mmCtx.beginPath();mmCtx.arc(C,C,r,0,6.3);mmCtx.stroke();
+    });
+    function tDot(x,z,color,r){
+      var mx=C+(x-TRANSITION.x)*3.15,mz=C+(z-TRANSITION.z)*3.15;
+      mmCtx.fillStyle=color;mmCtx.beginPath();mmCtx.arc(mx,mz,r,0,6.3);mmCtx.fill();
+    }
+    tDot(TRANSITION.portalX,TRANSITION.portalZ,tDef.accentCss,6.5);
+    tDot(TRANSITION.portalX,TRANSITION.portalZ,'#ffffff',2.6);
+    TRANSITION_STATIONS.forEach(function(st){
+      tDot(st.x,st.z,st.id==='shop'?'#ffd94d':st.id==='char'?'#ffe9a8':'#8ff2dc',4.2);
+    });
+    var tFx=-Math.sin(G.yaw),tFz=-Math.cos(G.yaw);
+    var tPx=C+(G.px-TRANSITION.x)*3.15,tPz=C+(G.pz-TRANSITION.z)*3.15;
+    mmCtx.save();mmCtx.translate(tPx,tPz);mmCtx.rotate(Math.atan2(tFz,tFx));
+    mmCtx.fillStyle='#ffffff';mmCtx.strokeStyle='rgba(0,0,0,.65)';mmCtx.lineWidth=1;
+    mmCtx.beginPath();mmCtx.moveTo(7,0);mmCtx.lineTo(-4.5,-4.2);
+    mmCtx.lineTo(-2.4,0);mmCtx.lineTo(-4.5,4.2);mmCtx.closePath();
+    mmCtx.fill();mmCtx.stroke();mmCtx.restore();
+    mmCtx.fillStyle='#ffe9b0';mmCtx.font='bold 11px sans-serif';mmCtx.textAlign='center';
+    mmCtx.fillText('門',C,15);
+    return;
+  }
   var grad=mmCtx.createRadialGradient(C,C,6,C,C,C);
   var mDef=currentStageDef();
   grad.addColorStop(0,mDef.minimap[0]);grad.addColorStop(1,mDef.minimap[1]);
@@ -3981,7 +4937,7 @@ function damageEnemy(e,amount,crit,kb){
   if(e.dead||enemies.indexOf(e)<0)return; /* quái của màn trước sau khi chuyển cảnh */
   e.hp-=amount;e.aggro=true;e.flash=1;
   if(G.started&&!G.over){
-    G.combo++;G.comboT=3.5;
+    G.combo++;G.comboT=3.5;G.maxCombo=Math.max(G.maxCombo,G.combo);
     if(G.combo===10||G.combo===25||G.combo===50||G.combo===100)
       floatText(G.px,G.py+3.8,G.pz,'Liên kích x'+G.combo+'!','crit');
   }
@@ -4008,18 +4964,35 @@ function killEnemy(e){
   floatText(e.x,e.y+e.hover+2.6,e.z,'+'+e.exp+' EXP','exp');
   gainExp(e.exp);
   spawnDrops(e);
-  if(e.boss&&G.stage<5){
-    /* Thắng boss: mở map kế tiếp ngay, cấp độ giữ nguyên */
-    slamRing.visible=false;
-    enterStage(G.stage+1,e.name);
-    return;
-  }
   if(e.boss){
-    G.phase='done';slamRing.visible=false;
+    /* Thắng boss: không nhảy thẳng sang màn kế và không quay về màn 1.
+       Ở lại vài giây nhặt thưởng, rồi vào không gian chuyển màn Tiên Môn. */
+    G.bossKills++;
+    G.clearedStage=Math.max(G.clearedStage,G.stage);
+    G.lastBossName=e.name;
+    G.nextStage=G.stage<5?G.stage+1:0;
+    G.phase='cleared';G.transitionT=2.7;G.transitionReward=false;
+    G.boss=null;slamRing.visible=false;
+    queueAllPrewarm(); /* chuẩn bị Tiên Môn + màn kế trong lúc nhặt thưởng */
+    /* Quái hộ vệ còn lại tan biến để người chơi nhặt thưởng an toàn;
+       xác boss vẫn ở lại trong lúc Tiên Môn mở. */
+    enemies.slice().forEach(function(o){
+      if(o!==e&&!o.dead){
+        burst(o.x,o.y+o.hover+1.1,o.z,def.accentLight,20,3.6,4,.75);
+        releaseBeast(o);
+        enemies.splice(enemies.indexOf(o),1);
+      }
+    });
+    eProjectiles.forEach(function(p){scene.remove(p.g)});
+    eProjectiles.length=0;
     SFX.win();
-    setTimeout(function(){endGame(true)},1400);
-    toast(def.bossName+' Đã Bị Đánh Bại!',
-      def.done+' · Lv.'+G.level+' được lưu lại',4200,def.toastCls);
+    spawnPillar(G.px,G.py,G.pz,0x54e0c8,2.8,11,1.5);
+    spawnRing(G.px,G.py,G.pz,0xffe9a8,8,.9);
+    toast(def.bossName+' Đã Bị Trấn Áp!',
+      G.nextStage
+        ?'Tiên Môn đang mở — nhặt vàng và đan dược, rồi vào không gian chuyển màn trước Màn '+G.nextStage+' · '+stageDef(G.nextStage).name+' · Giữ nguyên Lv.'+G.level
+        :'Tiên Môn đang mở — bước lên Cửu Thiên Tiên Đài · Lv.'+G.level+' được lưu lại, không quay về màn 1',
+      5200,def.toastCls);
   }else{
     G.kills++;
     if(G.phase==='hunt'){
@@ -4055,7 +5028,7 @@ function gainExp(n){
   if(leveled&&G.started)saveProgress(true);
 }
 function hurtPlayer(amount){
-  if(G.over||!G.started)return;
+  if(G.over||!G.started||G.phase==='cleared'||G.phase==='transition')return;
   G.hp-=amount;G.lastHurt=G.time;G.shake=Math.max(G.shake,reduced?0:.28);
   floatText(G.px,G.py+3.1,G.pz,'-'+Math.round(amount),'hurt');
   burst(G.px,G.py+1.7,G.pz,0xff7a6a,12,2.6,2.6,.5,{size:.32});
@@ -4066,7 +5039,8 @@ function hurtPlayer(amount){
   updateHUD();
 }
 function doAttack(){
-  if(!G.started||G.over||G.shopOpen||G.atkCd>0)return;
+  if(!G.started||G.over||G.shopOpen||G.bagOpen||G.transitionEntering||
+     G.phase==='cleared'||G.phase==='transition'||G.atkCd>0)return;
   G.atkCd=.38;G.atkAnim=1;G.atkCombo=(G.atkCombo+1)%3;
   faceNearest(7);
   SFX.swing();
@@ -4094,7 +5068,8 @@ function doAttack(){
   if(hitAny)G.mp=clamp(G.mp+3,0,G.maxMp);
 }
 function castSkill(n){
-  if(!G.started||G.over||G.shopOpen)return;
+  if(!G.started||G.over||G.shopOpen||G.bagOpen||G.transitionEntering||
+     G.phase==='cleared'||G.phase==='transition')return;
   var key='s'+n,s=slots[key];
   if(G.cd[key]>0)return;
   if(G.mp<s.mp){toast('Thiếu linh lực!','','1100');floatText(G.px,G.py+3.3,G.pz,'Thiếu linh lực','hurt');return}
@@ -4137,7 +5112,8 @@ function castSkill(n){
   updateHUD();
 }
 function toggleFly(){
-  if(!G.started||G.over||G.shopOpen)return;
+  if(!G.started||G.over||G.shopOpen||G.bagOpen||G.transitionEntering||
+     G.phase==='cleared'||G.phase==='transition')return;
   if(!G.flying&&G.mp<8){toast('Thiếu linh lực để ngự kiếm!','','1200');return}
   G.flying=!G.flying;SFX.fly();
   P.mount.visible=G.flying;P.mountGlow.visible=G.flying;
@@ -4150,13 +5126,14 @@ function toggleFly(){
   updateHUD();
 }
 function doJump(){
-  if(!G.started||G.over||G.shopOpen||G.flying||!G.grounded)return;
+  if(!G.started||G.over||G.shopOpen||G.bagOpen||G.transitionEntering||G.flying||!G.grounded)return;
   G.vy=8.6;G.grounded=false;SFX.jump();
 }
-function usePotion(){
-  if(!G.started||G.over||G.shopOpen||G.cd.pot>0)return;
-  if(G.potions<=0){toast('Hết Hồi Huyết Đan!','Đánh quái rơi thêm, hoặc bấm B mua ở Bách Bảo Các',1900);return}
-  if(G.hp>=G.maxHp)return;
+function usePotion(fromBag){
+  if(!G.started||G.over||G.shopOpen||(G.bagOpen&&!fromBag)||
+     G.transitionEntering||G.cd.pot>0)return false;
+  if(G.potions<=0){toast('Hết Hồi Huyết Đan!','Đánh quái rơi thêm, hoặc bấm B mua ở Bách Bảo Các',1900);return false}
+  if(G.hp>=G.maxHp)return false;
   G.potions--;G.cd.pot=2;
   var heal=G.maxHp*.45;G.hp=clamp(G.hp+heal,0,G.maxHp);
   SFX.potion();
@@ -4166,6 +5143,7 @@ function usePotion(){
   spawnRing(G.px,G.py,G.pz,0x9df0a8,2.6,.6);
   spawnPillar(G.px,G.py,G.pz,0x7fe89a,1.35,4.5,.7);
   updateHUD();saveProgress();
+  return true;
 }
 
 /* ================= Rơi đồ: vàng, đan dược, linh thạch =================
@@ -4264,6 +5242,31 @@ function clearDrops(){
   drops.forEach(function(d){scene.remove(d.g);d.glow.material.dispose()});
   drops.length=0;goldFloatAcc=0;
 }
+/* Thu toàn bộ đồ rơi còn lại trong một lần gộp: dùng khi rời bản đồ sau
+   boss. Cách cũ cộng từng món kèm âm thanh, hiệu ứng, cập nhật HUD, lưu
+   game và ép tính lại bố cục cho mỗi món — một chùm việc nặng đúng lúc
+   bắt đầu chuyển màn. */
+function collectAllDropsSilent(){
+  if(!drops.length)return;
+  var gold=0,hp=0,mp=0;
+  drops.forEach(function(d){
+    scene.remove(d.g);d.glow.material.dispose();
+    if(d.kind==='gold'||d.kind==='gem')gold+=d.value;
+    else if(d.kind==='hp')hp++;
+    else mp++;
+  });
+  drops.length=0;goldFloatAcc=0;
+  G.gold+=gold;G.goldTotal+=gold;G.goldShown=G.gold;
+  G.potions+=hp;G.mpPotions+=mp;
+  if(gold>0){
+    SFX.coin(6);
+    floatText(G.px,G.py+3.5,G.pz,'+'+gold+' vàng','gold');
+    burst(G.px,G.py+1.7,G.pz,0xffd97a,16,2.2,3,.6,{size:.32,grav:1.5});
+  }
+  if(hp>0)floatText(G.px,G.py+3.1,G.pz,'+'+hp+' Hồi Huyết Đan','heal');
+  if(mp>0)floatText(G.px,G.py+2.8,G.pz,'+'+mp+' Linh Lực Đan','gem');
+  updateHUD();
+}
 function updateDrops(dt){
   coinStreakT-=dt;if(coinStreakT<=0)coinStreak=0;
   if(goldFloatAcc>0){
@@ -4279,7 +5282,7 @@ function updateDrops(dt){
     var dist=Math.hypot(dx,dz);
     var groundY=terrainH(d.x,d.z)+.55;
     if(!d.magnet&&G.started&&!G.over&&d.age>.5&&
-       (dist<magnetR()||d.age>7))d.magnet=true;
+       (dist<magnetR()||d.age>7||G.phase==='cleared'))d.magnet=true;
     if(d.magnet){
       var ty=G.py+1.6,tdy=ty-d.y;
       var td=Math.sqrt(dx*dx+dz*dz+tdy*tdy)||1;
@@ -4421,8 +5424,9 @@ function buyItem(item){
   renderShop();updateHUD();saveProgress(true);
 }
 function openShop(){
-  if(!G.started||G.over)return;
+  if(!G.started||G.over||G.transitionEntering)return;
   initAudio();
+  closeBag();
   G.shopOpen=true;atkHeld=false;
   $('shopCard').style.display='block';
   shopMsg('');
@@ -4433,10 +5437,10 @@ function closeShop(){
   $('shopCard').style.display='none';
 }
 function toggleShop(){if(G.shopOpen)closeShop();else openShop()}
-function useMpPotion(){
-  if(!G.started||G.over||G.shopOpen)return;
-  if(G.mpPotions<=0){toast('Hết Linh Lực Đan!','Bấm B mở Bách Bảo Các mua thêm',1700);return}
-  if(G.mp>=G.maxMp)return;
+function useMpPotion(fromBag){
+  if(!G.started||G.over||G.shopOpen||(G.bagOpen&&!fromBag)||G.transitionEntering)return false;
+  if(G.mpPotions<=0){toast('Hết Linh Lực Đan!','Bấm B mở Bách Bảo Các mua thêm',1700);return false}
+  if(G.mp>=G.maxMp)return false;
   G.mpPotions--;G.mp=G.maxMp;
   SFX.potion();
   floatText(G.px,G.py+3.3,G.pz,'Linh lực đầy!','gem');
@@ -4444,10 +5448,238 @@ function useMpPotion(){
     {size:.34,grav:1.8,swirl:7,swirlR:1.25});
   spawnRing(G.px,G.py,G.pz,0x8fd0ff,2.6,.6);
   updateHUD();saveProgress();
+  return true;
+}
+
+/* ================= Túi đồ + chi tiết nhân vật =================
+   Túi đồ dùng đúng dữ liệu thật của game: vàng, đan dược và sáu trang
+   bị nâng cấp. Nhân vật hiển thị chỉ số suy ra từ cấp độ + trang bị,
+   hành trình năm màn và kỹ năng, không tạo thêm hệ thống rời rạc. */
+var bagSelectedId='pot';
+function shopItemById(id){
+  for(var i=0;i<SHOP_ITEMS.length;i++)if(SHOP_ITEMS[i].id===id)return SHOP_ITEMS[i];
+  return null;
+}
+function equipRarity(lv,max){
+  if(lv<=0)return {cls:'r0',name:'Chưa nâng cấp'};
+  if(lv>=max)return {cls:'r4',name:'Kim phẩm · mãn cấp'};
+  if(lv>=7)return {cls:'r3',name:'Tử phẩm'};
+  if(lv>=4)return {cls:'r2',name:'Lam phẩm'};
+  return {cls:'r1',name:'Lục phẩm'};
+}
+function bagItems(){
+  var items=[
+    {id:'gold',name:'Vàng',type:'Tiền tệ',rarity:{cls:'r4',name:'Quý phẩm'},
+     icon:'<circle cx="12" cy="12" r="9"/><rect x="9.4" y="9.4" width="5.2" height="5.2"/>',
+     qty:function(){return G.gold},
+     desc:'Vàng nhặt từ yêu thú, quái Tinh Anh, linh thạch và boss. Dùng tại Bách Bảo Các để mua đan dược, Tu Vi Đan và nâng cấp trang bị.',
+     effect:function(){return 'Hiện có <b>'+G.gold+' vàng</b> · Tổng đã nhặt <b>'+G.goldTotal+' vàng</b>'},
+     actionLabel:'Mở Bách Bảo Các',action:function(){openShop()}},
+    {id:'pot',name:'Hồi Huyết Đan',type:'Đan dược hồi máu',rarity:{cls:'r1',name:'Lục phẩm'},
+     qty:function(){return G.potions},
+     desc:'Uống để hồi 45% máu tối đa. Có thể mua ở Bách Bảo Các hoặc nhặt khi đánh quái rơi đồ.',
+     effect:function(){return 'Hồi <b>'+Math.round(G.maxHp*.45)+' máu</b> · Máu hiện tại <b>'+Math.ceil(G.hp)+' / '+G.maxHp+'</b>'},
+     actionLabel:'Uống Hồi Huyết Đan',
+     action:function(){
+       if(G.hp>=G.maxHp)return 'Máu đã đầy, chưa cần uống đan.';
+       if(G.cd.pot>0)return 'Đan đang hồi, chờ thêm '+G.cd.pot.toFixed(1)+' giây.';
+       return usePotion(true)?'Đã uống Hồi Huyết Đan.':'Chưa uống được đan.';
+     }},
+    {id:'mppot',name:'Linh Lực Đan',type:'Đan dược linh lực',rarity:{cls:'r2',name:'Lam phẩm'},
+     qty:function(){return G.mpPotions},
+     desc:'Uống để hồi đầy linh lực ngay lập tức, dùng khi cần tung Kiếm Khí, Vạn Kiếm hoặc Thiên Lôi liên tục.',
+     effect:function(){return 'Hồi đầy <b>'+G.maxMp+' linh lực</b> · Hiện tại <b>'+Math.floor(G.mp)+' / '+G.maxMp+'</b>'},
+     actionLabel:'Uống Linh Lực Đan',
+     action:function(){
+       if(G.mp>=G.maxMp)return 'Linh lực đã đầy, chưa cần uống đan.';
+       return useMpPotion(true)?'Đã uống Linh Lực Đan.':'Chưa uống được đan.';
+     }}
+  ];
+  ['sword','armor','amulet','boots','crit','magnet'].forEach(function(id){
+    var shop=shopItemById(id),lv=G.equip[id],rarity=equipRarity(lv,shop.max);
+    var effects={
+      sword:'Sát thương hiện tại <b>+'+Math.round((dmgMul()-1)*100)+'%</b> · Kiếm cấp '+lv+' đóng góp <b>+'+(lv*12)+'%</b>',
+      armor:'Máu tối đa <b>'+G.maxHp+'</b> · Giáp đóng góp <b>+'+(lv*35)+' máu</b> và hồi máu nhanh hơn',
+      amulet:'Linh lực tối đa <b>'+G.maxMp+'</b> · Ngọc bội đóng góp <b>+'+(lv*18)+' linh lực</b>',
+      boots:'Tốc độ thường <b>'+(7.2*(1+lv*.05)).toFixed(1)+' m/s</b> · Ngự kiếm <b>'+(13.5*(1+lv*.05)).toFixed(1)+' m/s</b>',
+      crit:'Chí mạng đánh thường <b>'+Math.round(critChance(.18)*100)+'%</b> · Bùa đóng góp <b>+'+(lv*3.5).toFixed(1)+'%</b>',
+      magnet:'Bán kính hút đồ <b>'+magnetR().toFixed(1)+'m</b> · Túi đóng góp <b>+'+(lv*1.8).toFixed(1)+'m</b>'
+    };
+    items.push({
+      id:id,name:shop.name,type:'Trang bị đang mang',rarity:rarity,equip:id,
+      qty:function(){return G.equip[id]},
+      qtyLabel:function(){return 'Lv.'+G.equip[id]},
+      desc:shop.desc,
+      effect:function(){return effects[id]},
+      actionLabel:lv>=shop.max?'Đã mãn cấp':'Nâng cấp tại Bách Bảo Các',
+      action:function(){openShop()}
+    });
+  });
+  items.forEach(function(item){
+    if(!item.icon){
+      var shop=shopItemById(item.id);
+      item.icon=shop?shop.icon:'<circle cx="12" cy="12" r="8"/>';
+    }
+  });
+  return items;
+}
+function bagMsg(text,isErr){
+  var m=$('bagMsg');if(!m)return;
+  m.textContent=text||'';m.className=isErr?'err':'';
+}
+function renderBag(){
+  var items=bagItems();
+  var selected=null;
+  items.forEach(function(item){if(item.id===bagSelectedId)selected=item});
+  if(!selected){selected=items[1];bagSelectedId=selected.id}
+  $('bagGoldAmt').textContent=G.gold;
+  $('bagSummary').innerHTML=
+    '<span>Nhân vật <b>Lv.'+G.level+'</b></span>'+
+    '<span>Vàng <b>'+G.gold+'</b></span>'+
+    '<span>Hồi Huyết Đan <b>'+G.potions+'</b></span>'+
+    '<span>Linh Lực Đan <b>'+G.mpPotions+'</b></span>'+
+    '<span>Trang bị <b>'+items.filter(function(i){return i.equip&&i.qty()>0}).length+' / 6</b> đã nâng cấp</span>'+
+    '<span>'+(G.phase==='transition'
+      ?(G.nextStage?'Đang ở <b>Tiên Môn</b> · Màn tiếp theo <b>'+G.nextStage+'</b>':'Đang ở <b>Cửu Thiên Tiên Đài</b>')
+      :'Đang ở <b>Màn '+G.stage+' · '+currentStageDef().name+'</b>')+'</span>';
+  var grid=$('bagGrid');grid.innerHTML='';
+  items.forEach(function(item){
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='bagSlot '+item.rarity.cls+(item.id===bagSelectedId?' selected':'');
+    btn.setAttribute('aria-label',item.name+', '+(item.qtyLabel?item.qtyLabel():'số lượng '+item.qty()));
+    btn.innerHTML='<span class="qty">'+(item.qtyLabel?item.qtyLabel():item.qty())+'</span>'+
+      '<svg viewBox="0 0 24 24">'+item.icon+'</svg>'+
+      '<span class="nm">'+item.name+'</span>';
+    btn.addEventListener('click',function(){
+      bagSelectedId=item.id;bagMsg('');renderBag();
+    });
+    grid.appendChild(btn);
+  });
+  for(var e=items.length;e<20;e++){
+    var empty=document.createElement('div');
+    empty.className='bagSlot empty';empty.setAttribute('aria-hidden','true');
+    grid.appendChild(empty);
+  }
+  var qtyText=selected.equip
+    ?'Cấp '+selected.qty()+' / '+shopItemById(selected.id).max
+    :'Số lượng: '+selected.qty();
+  $('bagDetail').innerHTML=
+    '<div class="dIco"><svg viewBox="0 0 24 24">'+selected.icon+'</svg></div>'+
+    '<h3>'+selected.name+'</h3>'+
+    '<div class="meta">'+selected.type+' · '+selected.rarity.name+' · '+qtyText+'</div>'+
+    '<p>'+selected.desc+'</p>'+
+    '<div class="effect">'+selected.effect()+'</div>'+
+    '<button id="bagAction" type="button">'+selected.actionLabel+'</button>';
+  var actionBtn=$('bagAction');
+  if(selected.equip&&selected.qty()>=shopItemById(selected.id).max)
+    actionBtn.disabled=true;
+  actionBtn.addEventListener('click',function(){
+    var result=selected.action();
+    if(typeof result==='string')bagMsg(result,/chưa|đầy|hồi/i.test(result));
+    if(G.bagOpen)renderBag();
+    updateHUD();
+  });
+}
+function statBox(k,v,s){
+  return '<div class="statBox"><div class="k">'+k+'</div><div class="v">'+v+
+    '</div><div class="s">'+s+'</div></div>';
+}
+function renderCharacter(){
+  var name=(AUTH.user||'Sang');
+  var expPct=clamp(G.exp/G.expNext*100,0,100);
+  var stageText=G.phase==='transition'
+    ?(G.nextStage?'Không gian chuyển màn · sắp vào Màn '+G.nextStage:'Cửu Thiên Tiên Đài')
+    :'Màn '+G.stage+' · '+currentStageDef().name;
+  $('charProfile').innerHTML=
+    '<div class="charAvatar">俠</div>'+
+    '<h3></h3><div class="cls">Thanh Vân Kiếm Khách · Môn phái Thanh Vân</div>'+
+    '<div style="font-family:Georgia,serif;font-size:22px;color:#ffd97a;font-weight:900">Lv.'+G.level+'</div>'+
+    '<div class="charBar">Kinh nghiệm '+G.exp+' / '+G.expNext+
+      '<div class="bar xp" style="height:8px"><i style="background:linear-gradient(90deg,#d4a24a,#ffe9a8);transform:scaleX('+(expPct/100)+')"></i></div></div>'+
+    '<div class="charBar">Máu '+Math.ceil(G.hp)+' / '+G.maxHp+
+      '<div class="bar"><i style="background:linear-gradient(180deg,#8fe388,#3d9e4d);transform:scaleX('+clamp(G.hp/G.maxHp,0,1)+')"></i></div></div>'+
+    '<div class="charBar">Linh lực '+Math.floor(G.mp)+' / '+G.maxMp+
+      '<div class="bar mp"><i style="background:linear-gradient(180deg,#8fd0ff,#3a7bd5);transform:scaleX('+clamp(G.mp/G.maxMp,0,1)+')"></i></div></div>'+
+    '<div class="charBar" style="text-align:center;color:#ffe9a8;font-weight:800">'+stageText+'</div>';
+  $('charProfile').querySelector('h3').textContent=name;
+  var basicMin=Math.round(17*dmgMul()),basicMax=Math.round(24*dmgMul());
+  $('charStats').innerHTML=
+    statBox('Sát thương đánh thường',basicMin+'–'+basicMax,'Mỗi đòn · hệ số +'+Math.round((dmgMul()-1)*100)+'%')+
+    statBox('Tỉ lệ chí mạng',Math.round(critChance(.18)*100)+'%','Đòn chí mạng gây 180% sát thương')+
+    statBox('Máu / Linh lực',G.maxHp+' / '+G.maxMp,'Hiện tại '+Math.ceil(G.hp)+' máu · '+Math.floor(G.mp)+' linh lực')+
+    statBox('Tốc độ di chuyển',(7.2*(1+G.equip.boots*.05)).toFixed(1)+' m/s','Chạy nhanh '+(10.5*(1+G.equip.boots*.05)).toFixed(1)+' · Ngự kiếm '+(13.5*(1+G.equip.boots*.05)).toFixed(1)+' m/s')+
+    statBox('Hồi phục',(4.2+G.equip.amulet*.9).toFixed(1)+' linh lực/s','Hồi '+(1.6+G.equip.armor*.3).toFixed(1)+' máu/s sau 5 giây không bị đánh')+
+    statBox('Bán kính hút đồ',magnetR().toFixed(1)+'m','Vàng và đan dược tự bay về người')+
+    statBox('Yêu thú đã diệt',G.kills,'Boss đã trấn áp: '+G.bossKills+' lần · Hành trình '+G.clearedStage+' / 5 màn')+
+    statBox('Vàng',G.gold,'Tổng đã nhặt: '+G.goldTotal+' vàng')+
+    statBox('Liên kích cao nhất','x'+G.maxCombo,'Liên kích càng cao, vàng rơi càng nhiều');
+  var journey='';
+  for(var st=1;st<=5;st++){
+    var def=stageDef(st),cls='',status='Chưa mở';
+    if(st<=G.clearedStage){cls='cleared';status='Đã trấn áp ✓'}
+    if(G.phase==='transition'&&st===G.nextStage){cls='next';status='Màn tiếp theo'}
+    else if(G.phase!=='transition'&&st===G.stage){cls='current';status=G.phase==='boss'?'Đang đánh boss':'Đang chơi'}
+    journey+='<div class="journeyStep '+cls+'"><div class="n">'+st+'</div>'+
+      '<div class="nm">'+def.name+'</div><div class="st">'+status+'</div></div>';
+  }
+  $('charJourney').innerHTML=journey;
+  var equipHtml='';
+  bagItems().filter(function(i){return i.equip}).forEach(function(item){
+    var shop=shopItemById(item.id);
+    equipHtml+='<button class="equipRow" type="button" data-bag-item="'+item.id+'">'+
+      '<svg viewBox="0 0 24 24">'+item.icon+'</svg><span><span class="nm">'+item.name+
+      '</span><br><span class="ds">'+item.rarity.name+' · '+shop.desc+'</span></span>'+
+      '<span class="lv">Lv.'+item.qty()+'/'+shop.max+'</span></button>';
+  });
+  $('charEquip').innerHTML=equipHtml;
+  $('charEquip').querySelectorAll('[data-bag-item]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      bagSelectedId=btn.getAttribute('data-bag-item');
+      switchBagTab('bag');
+    });
+  });
+  $('charSkills').innerHTML=
+    statBox('Kiếm Khí',Math.round(32*dmgMul())+'–'+Math.round(42*dmgMul()),'12 linh lực · hồi 3 giây · phím 1')+
+    statBox('Vạn Kiếm Quy Tông',Math.round(15*dmgMul())+'–'+Math.round(21*dmgMul())+' / đợt','25 linh lực · hồi 8 giây · phím 2')+
+    statBox('Thiên Lôi',Math.round(52*dmgMul())+'–'+Math.round(68*dmgMul()),'40 linh lực · hồi 14 giây · phím 3');
+}
+function switchBagTab(tab){
+  G.bagTab=tab==='char'?'char':'bag';
+  $('tabBag').classList.toggle('active',G.bagTab==='bag');
+  $('tabChar').classList.toggle('active',G.bagTab==='char');
+  $('tabBag').setAttribute('aria-selected',G.bagTab==='bag'?'true':'false');
+  $('tabChar').setAttribute('aria-selected',G.bagTab==='char'?'true':'false');
+  $('bagPane').hidden=G.bagTab!=='bag';
+  $('charPane').hidden=G.bagTab!=='char';
+  $('bagTitle').textContent=G.bagTab==='bag'?'Túi Đồ':'Chi Tiết Nhân Vật';
+  $('bagSub').textContent=G.bagTab==='bag'
+    ?'Đan dược, vàng và trang bị đang mang theo'
+    :'Cấp độ, chỉ số, trang bị và hành trình năm màn';
+  $('bagGoldAmt').textContent=G.gold;
+  if(G.bagTab==='bag')renderBag();else renderCharacter();
+}
+function openBag(tab){
+  if(!G.started||G.over||G.transitionEntering)return;
+  initAudio();closeShop();
+  G.bagOpen=true;atkHeld=false;
+  $('bagCard').style.display='block';
+  bagMsg('');
+  switchBagTab(tab||G.bagTab||'bag');
+}
+function closeBag(){
+  G.bagOpen=false;
+  var card=document.getElementById('bagCard');
+  if(card)card.style.display='none';
+}
+function toggleBag(tab){
+  if(G.bagOpen&&(!tab||tab===G.bagTab))closeBag();
+  else openBag(tab||'bag');
 }
 
 function endGame(won){
   if(G.over)return;
+  closeShop();closeBag();
   G.over=true;G.won=won;
   var def=currentStageDef();
   $('endSeal').textContent=won?'勝':'敗';
@@ -4456,9 +5688,9 @@ function endGame(won){
     $('endText').innerHTML='Cả năm boss đã bị trấn áp: Cổ Thạch Ma Vương, '+
       'Anh Đào Hoa Hậu, Hàn Băng Ma Vương, Viêm Diệm Ma Vương và '+
       'Cửu Thiên Huyền Nữ. Sang đạt <b style="color:#ffd97a">Lv.'+G.level+'</b>, '+
-      'tiêu diệt '+(G.kills+5)+' yêu thú, nhặt được <b style="color:#ffd97a">'+
+      'tiêu diệt '+G.kills+' yêu thú, nhặt được <b style="color:#ffd97a">'+
       G.goldTotal+' vàng</b>. Năm vùng đất yên bình trở lại — '+
-      'cấp độ và trang bị được lưu lại, chơi lại vẫn giữ nguyên Lv.'+G.level+'!';
+      'cấp độ, túi đồ và trang bị được lưu lại tại Cửu Thiên Tiên Đài, không quay về màn 1 hay Lv.1!';
   }else{
     $('endText').innerHTML='Sang đã gục ngã ở <b style="color:'+def.accentCss+'">'+
       def.name+'</b> tại <b style="color:#ffd97a">Lv.'+G.level+'</b> sau khi diệt '+
@@ -4466,21 +5698,25 @@ function endGame(won){
       '. Đừng nản — vào lại '+def.name+', cấp độ Lv.'+G.level+' vẫn được giữ nguyên!';
   }
   $('btnAgain').textContent=won
-    ?'Chơi Lại Từ Màn 1 · Giữ Lv.'+G.level
+    ?'Vào Cửu Thiên Tiên Đài · Giữ Lv.'+G.level
     :'Vào Lại '+def.name+' · Giữ Lv.'+G.level;
   $('endCard').style.display='block';
   if(!won)SFX.die();
   updateHUD();saveProgress(true);
+  queueAllPrewarm();
 }
 /* Bắt đầu lại một màn mà KHÔNG reset cấp độ: cấp độ, kinh nghiệm,
    máu/linh lực tối đa, vàng, trang bị và đan dược đều giữ nguyên. */
 function restartStage(stage,replay){
   var def=stageDef(stage);
+  cancelStageLoad(); /* huỷ bộ nạp chuyển màn nếu đang chạy dở */
   clearEnemies();
   G.stage=stage;G.stageKills=0;G.phase='hunt';G.over=false;G.won=false;
-  G.px=0;G.pz=16;G.py=terrainH(0,16);G.vy=0;G.flying=false;G.face=Math.PI;G.yaw=0;G.pitch=.34;
+  G.nextStage=0;G.transitionT=0;G.transitionReward=false;G.transitionEntering=false;
+  hideTransitionFade();
+  G.px=0;G.pz=16;G.py=terrainH(0,16);G.vy=0;G.grounded=true;G.flying=false;G.face=Math.PI;G.yaw=0;G.pitch=.34;
   G.hp=G.maxHp;G.mp=G.maxMp;G.potions=Math.max(G.potions,3);
-  G.combo=0;G.comboT=0;clearDrops();closeShop();
+  G.combo=0;G.comboT=0;clearDrops();closeShop();closeBag();
   G.cd={s1:0,s2:0,s3:0,pot:0};G.orbitT=0;orbitGroup.visible=false;slamRing.visible=false;
   P.mount.visible=false;P.mountGlow.visible=false;
   $('endCard').style.display='none';$('vignette').style.opacity=0;
@@ -4507,16 +5743,20 @@ var LS={
 var AUTH={token:LS.get('thanhvan_token'),user:LS.get('thanhvan_user'),api:true,busy:false};
 var lastServerSave=0,saveDirty=false,lastSaveAt=0;
 function collectSave(){
-  return {version:5,level:G.level,exp:G.exp,expNext:G.expNext,
+  return {version:6,level:G.level,exp:G.exp,expNext:G.expNext,
     maxHp:G.maxHp,maxMp:G.maxMp,hp:Math.round(G.hp),mp:Math.round(G.mp),
-    kills:G.kills,potions:G.potions,mpPotions:G.mpPotions,
+    kills:G.kills,bossKills:G.bossKills,maxCombo:G.maxCombo,
+    potions:G.potions,mpPotions:G.mpPotions,
     gold:G.gold,goldTotal:G.goldTotal,equip:G.equip,phase:G.phase,
-    stage:G.stage,stageKills:G.stageKills,
+    stage:G.stage,stageKills:G.stageKills,nextStage:G.nextStage,
+    clearedStage:G.clearedStage,lastBossName:G.lastBossName,
+    transitionReward:!!G.transitionReward,
     px:Math.round(G.px*10)/10,pz:Math.round(G.pz*10)/10,
     face:G.face,yaw:G.yaw,savedAt:Date.now()};
 }
 function applySave(d){
   if(!d||typeof d!=='object')return false;
+  cancelStageLoad();
   function num(v,lo,hi,def){v=Number(v);return isFinite(v)?clamp(v,lo,hi):def}
   /* Cấp độ luôn lấy từ bản lưu, không bao giờ tự quay về Lv.1 */
   G.level=Math.round(num(d.level,1,999,1));
@@ -4527,6 +5767,8 @@ function applySave(d){
   G.hp=num(d.hp,0,G.maxHp,G.maxHp);if(G.hp<=0)G.hp=G.maxHp;
   G.mp=num(d.mp,0,G.maxMp,G.maxMp);
   G.kills=Math.round(num(d.kills,0,1e6,0));
+  G.bossKills=Math.round(num(d.bossKills,0,9999,0));
+  G.maxCombo=Math.round(num(d.maxCombo,0,1e6,0));
   G.potions=Math.round(num(d.potions,0,9999,5));
   G.mpPotions=Math.round(num(d.mpPotions,0,9999,2));
   G.gold=Math.round(num(d.gold,0,1e9,60));G.goldShown=G.gold;
@@ -4540,35 +5782,65 @@ function applySave(d){
   G.maxHp=Math.max(G.maxHp,220+(G.level-1)*22+G.equip.armor*35);
   G.maxMp=Math.max(G.maxMp,100+(G.level-1)*10+G.equip.amulet*18);
   G.hp=clamp(G.hp,1,G.maxHp);G.mp=clamp(G.mp,0,G.maxMp);
-  clearDrops();
+  clearDrops();closeShop();closeBag();hideTransitionFade();
   G.stage=Math.round(num(d.stage,1,5,1));
-  G.phase=(d.phase==='boss'||d.phase==='done')?d.phase:'hunt';
-  /* Bản lưu cũ đã thắng boss của một màn (phase done) thì mở màn kế
-     tiếp: thắng màn 1 -> màn 2, thắng màn 2 (bản cũ) -> màn 3 mới... */
+  G.phase=['boss','done','cleared','transition'].indexOf(d.phase)>=0?d.phase:'hunt';
+  G.clearedStage=Math.round(num(d.clearedStage,0,5,0));
+  G.nextStage=Math.round(num(d.nextStage,0,5,0));
+  G.lastBossName=typeof d.lastBossName==='string'?d.lastBossName.slice(0,80):'';
+  G.transitionReward=!!d.transitionReward;
+  G.transitionT=0;G.transitionEntering=false;G.over=false;G.won=false;
+  /* Bản lưu cũ phase done và bản lưu vừa thắng boss phase cleared đều
+     vào không gian chuyển màn, không nhảy thẳng màn kế hay quay màn 1. */
   var migrated=false;
-  if(G.phase==='done'&&G.stage<5){
-    G.stage+=1;G.phase='hunt';migrated=true;
+  if(G.phase==='done'||G.phase==='cleared'){
+    migrated=true;
+    G.transitionReward=false;
+    G.clearedStage=Math.max(G.clearedStage,G.stage);
+    G.bossKills=Math.max(G.bossKills,G.clearedStage);
+    G.nextStage=G.stage<5?G.stage+1:0;
+    if(!G.lastBossName)G.lastBossName=currentStageDef().bossName;
+    G.phase='transition';
+  }else if(G.phase==='transition'){
+    G.clearedStage=Math.max(G.clearedStage,G.stage);
+    G.bossKills=Math.max(G.bossKills,G.clearedStage);
+    G.nextStage=G.stage<5?G.stage+1:0;
+    if(!G.lastBossName)G.lastBossName=currentStageDef().bossName;
+  }else{
+    G.nextStage=0;G.transitionReward=false;
+    /* Suy ra các màn đã thắng từ bản lưu cũ chưa có clearedStage. */
+    if(G.clearedStage===0&&G.stage>1)G.clearedStage=G.stage-1;
+    G.bossKills=Math.max(G.bossKills,G.clearedStage);
   }
   var def=currentStageDef();
-  G.stageKills=migrated?0:Math.round(num(d.stageKills,0,def.need,
+  G.stageKills=Math.round(num(d.stageKills,0,def.need,
     G.stage===1?Math.min(G.kills,def.need):0));
-  if(G.phase==='boss')G.stageKills=def.need;
-  G.px=num(d.px,-94,94,0);G.pz=num(d.pz,-94,94,16);
-  if(migrated){G.px=0;G.pz=16;G.hp=G.maxHp;G.mp=G.maxMp;G.potions+=3}
-  G.py=terrainH(G.px,G.pz);G.vy=0;G.flying=false;
-  G.face=num(d.face,-100,100,Math.PI);G.yaw=num(d.yaw,-100,100,0);
+  if(G.phase==='boss'||G.phase==='transition')G.stageKills=def.need;
   lastSaveAt=Number(d.savedAt)||0;
-  applyStageVisuals(G.stage);
-  if(populatedStage!==G.stage){
-    clearEnemies();populateStage(G.stage);
-  }
-  if(G.phase==='boss'){
-    if(!G.boss)spawnStageBoss(true);
-  }else if(G.boss){
-    clearEnemies();populateStage(G.stage);
+  if(G.phase==='transition'){
+    /* Phần thưởng +3 đan chỉ cộng khi thật sự vào game ở Tiên Môn,
+       tránh cộng trùng khi bản lưu local và máy chủ cùng được tải. */
+    setupTransition(false);
+    populatedStage=0;
+  }else{
+    G.px=num(d.px,-94,94,0);G.pz=num(d.pz,-94,94,16);
+    G.py=terrainH(G.px,G.pz);G.vy=0;G.grounded=true;G.flying=false;
+    G.face=num(d.face,-100,100,Math.PI);G.yaw=num(d.yaw,-100,100,0);
+    P.mount.visible=false;P.mountGlow.visible=false;
+    applyStageVisuals(G.stage);
+    if(populatedStage!==G.stage){
+      clearEnemies();populateStage(G.stage);
+    }
+    if(G.phase==='boss'){
+      if(!G.boss)spawnStageBoss(true);
+    }else if(G.boss){
+      clearEnemies();populateStage(G.stage);
+    }
   }
   updateStartCard();
   updateHUD();
+  if(migrated)LS.set('thanhvan_save',JSON.stringify(collectSave()));
+  queueAllPrewarm(); /* chuẩn bị Tiên Môn + màn kế ngay từ menu */
   return true;
 }
 function api(path,method,body,keepalive){
@@ -4640,8 +5912,11 @@ function onAuthSuccess(data,verb){
     applySave(data.save);
     LS.set('thanhvan_save',JSON.stringify(data.save));
     authMsg(verb+' thành công! Đã tải tiến trình cũ: Lv.'+G.level+
-      ', diệt '+G.kills+' yêu thú, đang ở Màn '+G.stage+' · '+
-      currentStageDef().name+'.');
+      ', diệt '+G.kills+' yêu thú, '+(G.phase==='transition'
+        ?(G.nextStage
+          ?'đang ở không gian chuyển màn Tiên Môn, màn tiếp theo là Màn '+G.nextStage+' · '+stageDef(G.nextStage).name+'.'
+          :'đang ở Cửu Thiên Tiên Đài sau khi hoàn thành cả 5 màn.')
+        :'đang ở Màn '+G.stage+' · '+currentStageDef().name+'.'));
   }else{
     authMsg(verb+' thành công! Tiến trình hiện tại sẽ được lưu cho tài khoản này.');
     saveProgress(true);
@@ -4759,7 +6034,14 @@ window.addEventListener('keydown',function(e){
   if(e.code==='KeyH')usePotion();
   if(e.code==='KeyG')useMpPotion();
   if(e.code==='KeyB'&&G.started)toggleShop();
-  if(e.code==='Escape'&&G.shopOpen)closeShop();
+  if(e.code==='KeyI'&&G.started)toggleBag('bag');
+  if(e.code==='KeyC'&&G.started)toggleBag('char');
+  if(e.code==='Enter'&&G.started&&G.phase==='transition'&&!G.shopOpen&&!G.bagOpen)
+    activateTransitionTarget(transitionTarget());
+  if(e.code==='Escape'){
+    if(G.bagOpen)closeBag();
+    else if(G.shopOpen)closeShop();
+  }
   if(e.code==='Space')doJump();
 });
 window.addEventListener('keyup',function(e){keys[e.code]=false});
@@ -4842,11 +6124,19 @@ $('btnShop').addEventListener('click',function(){toggleShop()});
 $('goldRow').addEventListener('click',function(){toggleShop()});
 $('btnShopClose').addEventListener('click',function(){closeShop()});
 $('shopPrompt').addEventListener('click',function(){openShop()});
+$('btnBag').addEventListener('click',function(){toggleBag('bag')});
+$('avatar').addEventListener('click',function(){if(G.started)openBag('char')});
+$('btnBagClose').addEventListener('click',function(){closeBag()});
+$('tabBag').addEventListener('click',function(){switchBagTab('bag')});
+$('tabChar').addEventListener('click',function(){switchBagTab('char')});
+$('hubPrompt').addEventListener('click',function(){
+  activateTransitionTarget(transitionTarget());
+});
 $('btnSound').addEventListener('click',function(){
   soundOn=!soundOn;this.textContent=soundOn?'♪':'✕';this.style.opacity=soundOn?1:.55;initAudio();
 });
 $('btnHelp').addEventListener('click',function(){
-  closeShop();
+  closeShop();closeBag();
   document.body.classList.add('menu');
   $('startCard').style.display='block';
   updateStartCard();
@@ -4936,26 +6226,45 @@ $('btnQuality').addEventListener('click',function(){
   applyQuality(order[(order.indexOf(GFX.mode)+1)%3],true);
 });
 function startGame(){
-  initAudio();closeShop();document.body.classList.remove('menu');
+  initAudio();closeShop();closeBag();document.body.classList.remove('menu');
+  queueAllPrewarm();
   $('startCard').style.display='none';
   if(!G.started){
     G.started=true;
     var def=currentStageDef();
-    toast('Màn '+G.stage+' · '+def.name,
-      G.phase==='boss'
-        ?def.bossName+' đang ngự tại '+def.landmark.name+' — theo cột sáng trên bản đồ nhỏ!'
-        :G.phase==='done'
-          ?def.done+' · Lv.'+G.level+' được giữ nguyên'
+    if(G.phase==='transition'){
+      var nextDef=G.nextStage?stageDef(G.nextStage):null;
+      var rewardText='';
+      if(!G.transitionReward){
+        G.hp=G.maxHp;G.mp=G.maxMp;G.potions+=3;G.transitionReward=true;
+        rewardText=' · +3 Hồi Huyết Đan';
+        saveProgress(true);
+      }
+      toast(nextDef?'Không Gian Chuyển Màn':'Cửu Thiên Tiên Đài',
+        nextDef
+          ?'Mở túi đồ (I), xem nhân vật (C), mua đồ (B), rồi bước qua Tiên Môn để vào Màn '+G.nextStage+' · '+nextDef.name+' · Giữ nguyên Lv.'+G.level+rewardText
+          :'Cả năm màn đã yên bình · Lv.'+G.level+', túi đồ và trang bị được lưu lại'+rewardText,
+        5200,nextDef?nextDef.toastCls:'heaven');
+    }else{
+      toast('Màn '+G.stage+' · '+def.name,
+        G.phase==='boss'
+          ?def.bossName+' đang ngự tại '+def.landmark.name+' — theo cột sáng trên bản đồ nhỏ!'
           :def.intro+' — tiêu diệt '+def.need+' '+def.label+
-            (G.stage===1?' · đánh quái rơi vàng, bấm B mở shop':''),
-      3800,def.toastCls);
+            (G.stage===1?' · đánh quái rơi vàng, bấm B mở shop, I mở túi đồ':''),
+        3800,def.toastCls);
+    }
   }
   updateHUD();
 }
 $('btnStart').addEventListener('click',startGame);
 $('btnAgain').addEventListener('click',function(){
   initAudio();
-  if(G.won)resetGame();else retryStage();
+  if(G.won){
+    G.over=false;G.clearedStage=5;G.bossKills=Math.max(G.bossKills,5);
+    G.nextStage=0;G.lastBossName='Cửu Thiên Huyền Nữ';
+    $('endCard').style.display='none';
+    setupTransition(false);saveProgress(true);
+  }else retryStage();
 });
 if(document.body.classList.contains('touch')){
   $('ctrlGrid').innerHTML=
@@ -4967,6 +6276,8 @@ if(document.body.classList.contains('touch')){
     '<div><b>Nhảy</b> Nhảy lên</div>'+
     '<div><b>Nút thuốc trái</b> Hồi Huyết Đan / Linh Lực Đan</div>'+
     '<div><b>Giỏ hàng góc phải</b> Shop Bách Bảo Các — đánh quái rơi vàng, nhặt để mua đồ</div>'+
+    '<div><b>Túi góc phải</b> Túi đồ và chi tiết nhân vật</div>'+
+    '<div><b>Tiên Môn</b> Thắng boss sẽ vào không gian chuyển màn, chuẩn bị rồi chạm cổng để qua màn kế</div>'+
     '<div><b>✦ Góc phải</b> Chất lượng đồ hoạ</div>';
 }
 window.addEventListener('resize',function(){
@@ -4977,7 +6288,7 @@ window.addEventListener('resize',function(){
 /* ================= Update loops ================= */
 function updatePlayer(dt){
   var ix=0,iz=0;
-  if(G.started&&!G.over){
+  if(G.started&&!G.over&&!G.transitionEntering){
     if(keys.KeyW||keys.ArrowUp)iz+=1;
     if(keys.KeyS||keys.ArrowDown)iz-=1;
     if(keys.KeyD||keys.ArrowRight)ix+=1;
@@ -4989,7 +6300,8 @@ function updatePlayer(dt){
   }
   var mag=Math.min(1,Math.hypot(ix,iz));
   G.moveMag=lerp(G.moveMag,mag,1-Math.pow(.0001,dt));
-  var inWater=dist2D(G.px,G.pz,POND.x,POND.z)<POND.r&&!G.flying;
+  var inTransition=G.phase==='transition';
+  var inWater=!inTransition&&dist2D(G.px,G.pz,POND.x,POND.z)<POND.r&&!G.flying;
   var speed=(G.flying?13.5:(keys.ShiftLeft||keys.ShiftRight)?10.5:7.2)*(1+G.equip.boots*.05);
   if(inWater)speed=4.2;
   if(mag>.08){
@@ -5006,11 +6318,18 @@ function updatePlayer(dt){
     if(G.flying&&Math.random()<dt*40)
       burst(G.px-Math.sin(G.face)*1.6,G.py+.1,G.pz-Math.cos(G.face)*1.6,0x7fe8d8,2,.4,.4,.55);
   }
-  /* Bounds + pagoda collision */
-  var dc=Math.hypot(G.px,G.pz);
-  if(dc>94){G.px*=94/dc;G.pz*=94/dc}
-  var groundY=terrainH(G.px,G.pz);
-  if(!G.flying||G.py<groundY+5){
+  /* Bounds + pagoda collision. Ở Tiên Môn, vòng sáng quanh đài là
+     giới hạn của không gian chuyển màn. */
+  if(inTransition){
+    var tdx=G.px-TRANSITION.x,tdz=G.pz-TRANSITION.z;
+    var tdc=Math.hypot(tdx,tdz);
+    if(tdc>15.7){G.px=TRANSITION.x+tdx/tdc*15.7;G.pz=TRANSITION.z+tdz/tdc*15.7}
+  }else{
+    var dc=Math.hypot(G.px,G.pz);
+    if(dc>94){G.px*=94/dc;G.pz*=94/dc}
+  }
+  var groundY=inTransition?TRANSITION.y:terrainH(G.px,G.pz);
+  if(!inTransition&&(!G.flying||G.py<groundY+5)){
     var pd=dist2D(G.px,G.pz,0,-34);
     if(pd<8.6&&pd>.01){G.px+=(G.px-0)/pd*(8.6-pd);G.pz+=(G.pz+34)/pd*(8.6-pd)}
   }
@@ -5406,12 +6725,18 @@ function updateEnemies(dt){
       b.eliteRing.rotation.y+=dt*2.4;
       b.eliteRing.position.y=.16+Math.sin(G.time*3+e.phase)*.05;
     }
-    /* Hit flash (giữ ánh vàng nền của quái Tinh Anh) */
+    /* Hit flash (giữ ánh vàng nền của quái Tinh Anh và màu phát sáng gốc) */
     if(e.flash>0){
       e.flash=Math.max(0,e.flash-dt*6);
       var eb=e.elite?.30:0,eg=e.elite?.19:0,er=e.elite?.02:0;
-      b.mats.forEach(function(m){if(m.emissive)
-        m.emissive.setRGB(eb+e.flash*.75,eg+e.flash*.12,er+e.flash*.08)});
+      b.mats.forEach(function(m,i){
+        if(!m.emissive)return;
+        tmpColor.setHex(b.baseEmissive?b.baseEmissive[i]:0);
+        m.emissive.setRGB(
+          Math.max(tmpColor.r,eb)+e.flash*.75,
+          Math.max(tmpColor.g,eg)+e.flash*.12,
+          Math.max(tmpColor.b,er)+e.flash*.08);
+      });
     }
     b.blob.visible=true;
     b.blob.position.set(e.x,e.y+.05,e.z);
@@ -5543,18 +6868,23 @@ function updateEffects(dt){
   updateParticles(dt);
   /* Hạt bay quanh người chơi theo màn: cánh hoa, tuyết rơi,
      tàn lửa bay lên (màn 4), tiên quang lững lờ (màn 5) */
-  var pDef=currentStageDef().particle;
-  var gust=G.stage===2||G.stage===3
+  var pDef=G.phase==='transition'
+    ?{fall:.55,sway:1.7,rise:false}
+    :currentStageDef().particle;
+  var gust=G.phase!=='transition'&&(G.stage===2||G.stage===3)
     ?Math.max(0,Math.sin(G.time*.45))*2.2:0;
   for(var q=0;q<petalActive;q++){
     petalPos[q*3]+=Math.sin(G.time*1.3+petalSeed[q])*dt*pDef.sway+dt*(.8+gust);
     petalPos[q*3+1]+=(pDef.rise?1:-1)*dt*pDef.fall*(0.75+0.25*Math.sin(petalSeed[q]*3));
     petalPos[q*3+2]+=Math.cos(G.time*1.1+petalSeed[q])*dt*(pDef.sway*.8);
-    var groundY=terrainH(petalPos[q*3],petalPos[q*3+2]);
+    var groundY=G.phase==='transition'?TRANSITION.y:
+      terrainH(petalPos[q*3],petalPos[q*3+2]);
     if(pDef.rise
         ?petalPos[q*3+1]>G.py+17
         :petalPos[q*3+1]<groundY+.2){
-      petalPos[q*3]=G.px+rand(-55,55);petalPos[q*3+2]=G.pz+rand(-55,55);
+      var spread=G.phase==='transition'?34:55;
+      petalPos[q*3]=G.px+rand(-spread,spread);
+      petalPos[q*3+2]=G.pz+rand(-spread,spread);
       petalPos[q*3+1]=pDef.rise
         ?terrainH(petalPos[q*3],petalPos[q*3+2])+rand(.4,2.5)
         :G.py+rand(7,16);
@@ -5576,6 +6906,7 @@ function updateEffects(dt){
   fallMats.forEach(function(ft){ft.offset.y-=dt*.5});
 }
 function updateAmbient(dt){
+  updateTransition(dt);
   islands.forEach(function(isl){
     isl.g.position.y=isl.baseY+Math.sin(G.time*.4+isl.phase)*(reduced?.25:.9);
     isl.g.rotation.y+=dt*.012;
@@ -5633,8 +6964,13 @@ function updateCamera(dt){
   if(!G.started){
     /* Slow cinematic orbit behind start card */
     camInit=false;
-    camera.position.set(7.5+Math.sin(G.time*.12)*1.8,terrainH(0,16)+5.4,30.5);
-    camera.lookAt(0,terrainH(0,0)+2.4,-8);
+    if(G.phase==='transition'){
+      camera.position.set(7.5+Math.sin(G.time*.12)*1.8,TRANSITION.y+5.6,TRANSITION.z+18);
+      camera.lookAt(0,TRANSITION.y+3.2,TRANSITION.portalZ+4);
+    }else{
+      camera.position.set(7.5+Math.sin(G.time*.12)*1.8,terrainH(0,16)+5.4,30.5);
+      camera.lookAt(0,terrainH(0,0)+2.4,-8);
+    }
     if(Math.abs(fovCur-55)>.01){fovCur=55;camera.fov=55;camera.updateProjectionMatrix()}
     return;
   }
@@ -5642,7 +6978,8 @@ function updateCamera(dt){
   var fx=-Math.sin(G.yaw),fz=-Math.cos(G.yaw);
   var back=Math.cos(G.pitch)*G.camDist,up=Math.sin(G.pitch)*G.camDist;
   var cx=G.px-fx*back,cz=G.pz-fz*back;
-  var cy=Math.max(G.py+2.1+up,terrainH(cx,cz)+1.3);
+  var camFloor=G.phase==='transition'?TRANSITION.y+1.15:terrainH(cx,cz)+1.3;
+  var cy=Math.max(G.py+2.1+up,camFloor);
   var lx=G.px+fx*2.4,ly=G.py+2.3,lz=G.pz+fz*2.4;
   var jumpD=(cx-camPosV.x)*(cx-camPosV.x)+(cz-camPosV.z)*(cz-camPosV.z);
   if(!camInit||jumpD>676){ /* dịch chuyển xa (chơi lại, chuyển màn): nhảy thẳng */
@@ -5656,7 +6993,9 @@ function updateCamera(dt){
     camLookV.y=lerp(camLookV.y,ly,kl);
     camLookV.z=lerp(camLookV.z,lz,kl);
   }
-  camPosV.y=Math.max(camPosV.y,terrainH(camPosV.x,camPosV.z)+1.1);
+  camPosV.y=Math.max(camPosV.y,G.phase==='transition'
+    ?TRANSITION.y+1.1
+    :terrainH(camPosV.x,camPosV.z)+1.1);
   camera.position.copy(camPosV);
   if(G.shake>0){
     G.shake=Math.max(0,G.shake-dt*1.7);
@@ -5686,7 +7025,7 @@ function frame(now){
     G.time+=dt;
     /* Chia bước phụ tối đa 1/30 giây: máy yếu chạy 20fps vẫn giữ đúng
        tốc độ game và va chạm ổn định thay vì chậm dần theo khung hình */
-    if(!G.shopOpen){
+    if(!G.shopOpen&&!G.bagOpen){
       var steps=Math.min(3,Math.max(1,Math.ceil(dt/.0334)));
       var sdt=dt/steps;
       for(var si=0;si<steps;si++){
@@ -5695,13 +7034,34 @@ function frame(now){
       }
       if(G.comboT>0){G.comboT-=dt;if(G.comboT<=0)G.combo=0}
       updateDrops(dt);
+      /* Vừa thắng boss: chờ nhặt thưởng rồi mở không gian chuyển màn. */
+      if(G.phase==='cleared'&&G.started&&!G.over&&!G.transitionEntering){
+        G.transitionT-=dt;
+        if(G.transitionT<=0)enterTransition();
+      }
+      /* Bước hẳn vào tâm Tiên Môn là qua màn kế tiếp. */
+      if(G.phase==='transition'&&G.nextStage&&G.started&&!G.over&&
+         !G.transitionEntering&&
+         dist2D(G.px,G.pz,TRANSITION.portalX,TRANSITION.portalZ)<1.75)
+        leaveTransitionToNextStage();
     }
-    /* Gợi ý mua đồ khi đứng gần quầy Bách Bảo Các */
-    var nearShop=G.started&&!G.over&&!G.shopOpen&&
+    /* Gợi ý mua đồ khi đứng gần quầy Bách Bảo Các trên bản đồ chiến đấu */
+    var nearShop=G.started&&!G.over&&!G.shopOpen&&!G.bagOpen&&
+      G.phase!=='transition'&&
       dist2D(G.px,G.pz,SHOP_POS.x,SHOP_POS.z)<7;
     if(hudCache.nearShop!==nearShop){
       hudCache.nearShop=nearShop;
       $('shopPrompt').style.display=nearShop?'flex':'none';
+    }
+    /* Gợi ý tương tác trong không gian chuyển màn: cổng và ba đài chuẩn bị */
+    var hubTarget=(G.started&&!G.over&&!G.shopOpen&&!G.bagOpen)
+      ?transitionTarget():null;
+    var hubLabel=hubTarget?hubTarget.label:'';
+    if(hudCache.hubLabel!==hubLabel){
+      hudCache.hubLabel=hubLabel;
+      var hubPrompt=$('hubPrompt');
+      hubPrompt.textContent=hubLabel;
+      hubPrompt.style.display=hubTarget?'flex':'none';
     }
     updateEffects(dt);
     updateAmbient(dt);
@@ -5717,6 +7077,10 @@ function frame(now){
 }
 updateHUD();drawMinimap();
 requestAnimationFrame(frame);
+/* Dựng trước Tiên Môn + màn kế trong lúc người chơi còn ở menu bắt đầu.
+   Chờ một nhịp để môi trường ánh sáng (PMREM) kịp sẵn sàng trước khi
+   biên dịch shader, tránh biên dịch hai lần. */
+setTimeout(queueAllPrewarm,700);
 })();
 </script>
 </body>

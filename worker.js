@@ -96,9 +96,10 @@ function sanitizeSave(d) {
     v = Number(v);
     return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : def;
   };
-  const phase = ['hunt', 'boss', 'done'].includes(d.phase) ? d.phase : 'hunt';
+  const phase = ['hunt', 'boss', 'done', 'cleared', 'transition'].includes(d.phase)
+    ? d.phase : 'hunt';
   return {
-    version: Math.round(num(d.version, 1, 99, 5)),
+    version: Math.round(num(d.version, 1, 99, 6)),
     level: Math.round(num(d.level, 1, 999, 1)),
     exp: Math.round(num(d.exp, 0, 1e9, 0)),
     expNext: Math.round(num(d.expNext, 1, 1e9, 70)),
@@ -107,6 +108,8 @@ function sanitizeSave(d) {
     hp: num(d.hp, 0, 1e6, 220),
     mp: num(d.mp, 0, 1e6, 100),
     kills: Math.round(num(d.kills, 0, 1e6, 0)),
+    bossKills: Math.round(num(d.bossKills, 0, 9999, 0)),
+    maxCombo: Math.round(num(d.maxCombo, 0, 1e6, 0)),
     potions: Math.round(num(d.potions, 0, 9999, 5)),
     mpPotions: Math.round(num(d.mpPotions, 0, 9999, 2)),
     gold: Math.round(num(d.gold, 0, 1e9, 60)),
@@ -125,6 +128,11 @@ function sanitizeSave(d) {
     phase,
     stage: Math.round(num(d.stage, 1, 5, 1)),
     stageKills: Math.round(num(d.stageKills, 0, 99, 0)),
+    nextStage: Math.round(num(d.nextStage, 0, 5, 0)),
+    clearedStage: Math.round(num(d.clearedStage, 0, 5, 0)),
+    lastBossName: typeof d.lastBossName === 'string'
+      ? d.lastBossName.slice(0, 80) : '',
+    transitionReward: !!d.transitionReward,
     px: num(d.px, -94, 94, 0),
     pz: num(d.pz, -94, 94, 16),
     face: num(d.face, -100, 100, Math.PI),
