@@ -66,6 +66,11 @@
   .slot:active{transform:scale(.93)}
   .slot.noMp{filter:grayscale(.8) brightness(.65)}
   .slot.active{border-color:#ffe9a8;box-shadow:0 0 12px rgba(255,217,122,.65)}
+  .slot.autoSlot .cnt{color:#9db3a8;font-size:8.5px;letter-spacing:.04em}
+  .slot.autoSlot.active{background:radial-gradient(circle at 50% 30%,rgba(84,224,200,.72),rgba(8,42,42,.95) 78%);box-shadow:0 0 16px rgba(84,224,200,.72),inset 0 0 14px rgba(255,233,168,.28)}
+  .slot.autoSlot.active .cnt{color:#a8e6b0}
+  .slot.autoSlot.paused{border-color:rgba(255,217,122,.85);box-shadow:0 0 10px rgba(255,217,122,.38)}
+  .slot:focus-visible,#btnAutoTouch:focus-visible{outline:2px solid #8ff2dc;outline-offset:2px}
   /* ---------- Touch controls ---------- */
   #joystick{position:fixed;left:18px;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:21;width:124px;height:124px;border-radius:50%;border:1.5px solid rgba(255,233,176,.4);background:radial-gradient(circle,rgba(10,30,32,.25),rgba(10,30,32,.55));display:none;touch-action:none}
   #stick{position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 38% 32%,rgba(255,240,200,.95),rgba(180,140,70,.9));box-shadow:0 4px 14px rgba(0,0,0,.5)}
@@ -84,6 +89,15 @@
   #btnFly{right:158px;bottom:130px;width:54px;height:54px}
   body.touch #joystick,body.touch #touchBtns{display:block}
   body.touch #skillbar{display:none}
+  #btnAutoTouch{position:fixed;right:16px;bottom:calc(232px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:22;display:none;align-items:center;gap:7px;min-width:104px;min-height:48px;padding:7px 10px 7px 12px;border-radius:999px;border:1.5px solid rgba(255,233,176,.58);background:linear-gradient(160deg,rgba(10,38,40,.92),rgba(6,22,24,.9));color:#ffe9b0;font-family:inherit;font-weight:900;font-size:13px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.48)}
+  #btnAutoTouch svg{width:23px;height:23px;flex:none;fill:none;stroke:#ffe9b0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  #btnAutoTouch small{margin-left:auto;padding:3px 6px;border-radius:999px;background:rgba(0,0,0,.42);color:#9db3a8;font-size:9px;font-weight:900;letter-spacing:.05em}
+  #btnAutoTouch.active{border-color:#8ff2dc;background:linear-gradient(160deg,rgba(20,102,92,.96),rgba(8,42,42,.94));box-shadow:0 8px 26px rgba(0,0,0,.5),0 0 18px rgba(84,224,200,.55)}
+  #btnAutoTouch.active small{background:#d4a24a;color:#2a1c05}
+  #btnAutoTouch.paused{border-color:#ffd97a;box-shadow:0 8px 24px rgba(0,0,0,.48),0 0 13px rgba(255,217,122,.42)}
+  #btnAutoTouch:active{transform:scale(.95)}
+  body.touch #btnAutoTouch{display:flex}
+  body.menu #btnAutoTouch{display:none!important}
   /* ---------- Overlays ---------- */
   #vignette{position:fixed;inset:0;z-index:15;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,rgba(190,20,20,.55) 100%);opacity:0;transition:opacity .12s}
   #dmgLayer{position:fixed;inset:0;z-index:16;pointer-events:none;overflow:hidden}
@@ -186,7 +200,7 @@
   #shopMsg.err{color:#ff9d9d}
   #shopFoot{font-size:11.5px;color:#8fae9f;text-align:center;margin-top:2px}
   #shopPrompt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:22;display:none;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,217,122,.7);background:rgba(10,30,28,.92);color:#ffe9b0;font-family:inherit;font-weight:800;font-size:13.5px;cursor:pointer;box-shadow:0 8px 26px rgba(0,0,0,.55)}
-  body.touch #shopPrompt{bottom:calc(232px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.touch #shopPrompt{bottom:calc(294px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   /* ---------- Túi đồ + chi tiết nhân vật ---------- */
   [hidden]{display:none!important}
   #avatar{cursor:pointer}
@@ -257,7 +271,7 @@
   .skillList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   /* ---------- Không gian chuyển màn ---------- */
   #hubPrompt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:23;display:none;align-items:center;justify-content:center;gap:8px;max-width:94vw;padding:11px 18px;border-radius:999px;border:1px solid rgba(143,242,220,.82);background:rgba(8,34,38,.94);color:#eafff8;font-family:inherit;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.58),0 0 22px rgba(84,224,200,.25);text-align:center}
-  body.touch #hubPrompt{bottom:calc(232px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.touch #hubPrompt{bottom:calc(294px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   #transitionFade{position:fixed;inset:0;z-index:48;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 42%,rgba(38,92,92,.92),rgba(4,12,24,.98) 68%);opacity:0;pointer-events:none;transition:opacity .4s ease;text-align:center}
   #transitionFade.show{opacity:1;pointer-events:auto}
   #transitionFade .seal{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:12px;background:#14665c;color:#fff;font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:31px;box-shadow:0 0 34px rgba(84,224,200,.45)}
@@ -356,6 +370,7 @@
   <button class="slot" id="slotFly" aria-label="Ngự kiếm phi hành"><span class="key">F</span><svg viewBox="0 0 24 24"><path d="M2.5 17.5 L21.5 6.5 M14 9.5 L17.5 12.5 M5 14.5 C7 18 10 19.5 13.5 19 M8 11.5 C9 14.5 11.5 16 14.5 15.8"/></svg><span class="nm">Ngự Kiếm</span><i class="cd"></i></button>
   <button class="slot" id="slotPot" aria-label="Uống thuốc hồi máu"><span class="key">H</span><span class="cnt" id="potCnt">5</span><svg viewBox="0 0 24 24"><path d="M10 3 H14 M11 3 V8 C8 9.5 6.5 12 6.5 15 a5.5 5.5 0 0 0 11 0 C17.5 12 16 9.5 13 8 V3 M9.5 15 H14.5 M12 12.5 V17.5"/></svg><span class="nm">Hồi Huyết</span><i class="cd"></i></button>
   <button class="slot" id="slotMp" aria-label="Uống Linh Lực Đan"><span class="key">G</span><span class="cnt" id="mpCnt">2</span><svg viewBox="0 0 24 24" style="stroke:#8fd0ff"><path d="M12 3 C12 3 6 10.5 6 15 a6 6 0 0 0 12 0 C18 10.5 12 3 12 3 Z M9.5 15.5 a2.8 2.8 0 0 0 2.5 3"/></svg><span class="nm">Linh Đan</span><i class="cd"></i></button>
+  <button class="slot autoSlot" id="slotAuto" type="button" aria-label="Bật tự động đánh quái gần nhất" aria-pressed="false" title="Tự động đánh quái gần nhất (T)"><span class="key">T</span><span class="cnt" id="autoState">TẮT</span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.2"/><path d="M12 2.5 V6 M12 18 V21.5 M2.5 12 H6 M18 12 H21.5 M8.8 15.2 L15.2 8.8 M15.2 8.8 L15.6 12 M15.2 8.8 L12 8.4"/></svg><span class="nm">Tự Đánh</span><i class="cd"></i></button>
 </div>
 
 <div id="joystick"><div id="stick"></div></div>
@@ -367,6 +382,7 @@
   <button class="tBtn" id="btnS1" aria-label="Kiếm Khí"><svg viewBox="0 0 24 24"><path d="M20 4 C11 6 6 11 4 20 C13 18 18 13 20 4 Z"/></svg><small>Kiếm Khí</small><i class="cd"></i></button>
   <button class="tBtn" id="btnAtk" aria-label="Đánh"><svg viewBox="0 0 24 24"><path d="M4 20 L16.5 7.5 M16.5 7.5 L20 4 L19.4 8.6 L15.4 9.4 M13 11 L16 14"/></svg><small>Đánh</small></button>
 </div>
+<button id="btnAutoTouch" type="button" aria-label="Bật tự động đánh quái gần nhất" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.2"/><path d="M12 2.5 V6 M12 18 V21.5 M2.5 12 H6 M18 12 H21.5 M8.8 15.2 L15.2 8.8 M15.2 8.8 L15.6 12 M15.2 8.8 L12 8.4"/></svg><span>Tự Đánh</span><small id="autoTouchState">TẮT</small></button>
 
 <div id="touchPots">
   <button class="potBtn" id="btnPotT" aria-label="Uống thuốc hồi máu"><span class="cnt" id="potCntT">5</span><svg viewBox="0 0 24 24"><path d="M10 3 H14 M11 3 V8 C8 9.5 6.5 12 6.5 15 a5.5 5.5 0 0 0 11 0 C17.5 12 16 9.5 13 8 V3 M9.5 15 H14.5 M12 12.5 V17.5"/></svg><small>Hồi Huyết</small></button>
@@ -381,11 +397,12 @@
 <div class="card" id="startCard">
   <div class="seal">仙</div>
   <h1>Thanh Vân Tiên Cảnh</h1>
-  <p class="tag" id="startTag">Hành trình 8 màn: <b style="color:#ffd97a">Thanh Vân Sơn → Rừng Anh Đào → Tuyết Vực Hàn Sơn → Hoả Diệm Dung Cốc → Cửu Thiên Vân Hải → U Minh Quỷ Vực → Long Cung Thuỷ Phủ → Thái Hư Tinh Hải</b>. Mỗi màn sau phải diệt nhiều quái hơn màn trước (10 → 45) mới dụ được boss; cấp độ, vàng và trang bị được lưu lại, không quay về Lv.1.</p>
+  <p class="tag" id="startTag">Hành trình 8 màn: <b style="color:#ffd97a">Thanh Vân Sơn → Rừng Anh Đào → Tuyết Vực Hàn Sơn → Hoả Diệm Dung Cốc → Cửu Thiên Vân Hải → U Minh Quỷ Vực → Long Cung Thuỷ Phủ → Thái Hư Tinh Hải</b>. Mỗi màn là một bản đồ riêng với địa hình, nhà cửa, sông hồ, cầu và công trình khác nhau; mỗi màn sau phải diệt nhiều quái hơn màn trước (10 → 45) mới dụ được boss; cấp độ, vàng và trang bị được lưu lại, không quay về Lv.1.</p>
   <div class="ctrlGrid" id="ctrlGrid">
     <div><b>W A S D</b> Di chuyển</div>
     <div><b>Kéo chuột</b> Xoay camera · lăn chuột zoom</div>
     <div><b>J / Click</b> Đánh thường</div>
+    <div><b>T</b> Tự động chạy tới và đánh quái gần nhất</div>
     <div><b>1 · 2 · 3</b> Kiếm Khí · Vạn Kiếm · Thiên Lôi</div>
     <div><b>F</b> Ngự kiếm phi hành</div>
     <div><b>Space</b> Nhảy &nbsp; <b style="min-width:0">Shift</b> Chạy nhanh</div>
@@ -1051,6 +1068,15 @@ function addWind(mat,amp,flatNormal){
 }
 /* Shared animated scenery refs */
 var waterMesh=null,foamRings=[],lilies=[],fallMats=[],banners=[],mists=[],fireflyData=null,fireflyMat=null,groundMesh=null;
+/* Cảnh nền của màn 1 được gom thành từng nhóm để ẩn hẳn ở các màn khác:
+   làng/tháp/ao/cây xanh không còn xuất hiện trong tuyết vực, dung cốc,
+   long cung hay tinh hải. Quầy shop là dịch vụ chung nên vẫn hiện, nhưng
+   được dời tới vị trí riêng của từng bản đồ. */
+var baseNatureGroup=new THREE.Group(),baseVillageGroup=new THREE.Group(),
+    baseWaterGroup=new THREE.Group(),baseIslandGroup=new THREE.Group(),
+    farMountainGroup=new THREE.Group(),shopGroup=null,birdsGroup=new THREE.Group();
+scene.add(baseNatureGroup);scene.add(baseVillageGroup);scene.add(baseWaterGroup);
+scene.add(baseIslandGroup);scene.add(farMountainGroup);scene.add(birdsGroup);
 function blobShadow(size,opacity){
   var m=new THREE.Mesh(new THREE.PlaneGeometry(size,size),
     new THREE.MeshBasicMaterial({map:TEX.blob,transparent:true,opacity:opacity,
@@ -1149,80 +1175,551 @@ var sunSprite=new THREE.Sprite(new THREE.SpriteMaterial({map:spriteTex,color:0xf
 sunSprite.scale.set(105,105,1);sunSprite.material.opacity=.7;
 sunSprite.position.copy(sunDir).multiplyScalar(400);scene.add(sunSprite);
 
-/* ================= Terrain ================= */
+/* ================= Bản đồ riêng cho từng màn =================
+   Mỗi màn có địa hình, đường mòn, sông/hồ, cầu, ruộng và bố cục công
+   trình riêng. Mặt đất dùng chung một lưới hình học nhưng được nặn lại
+   và tô màu lại theo màn dưới màn hình chuyển màn; cảnh của từng màn
+   dựng lười một lần, gộp hình học/instanced và chỉ hiện nhóm hiện tại
+   nên không thêm đèn hay tăng đáng kể số lượt vẽ trên điện thoại. */
 var POND={x:38,z:30,r:13};
-function terrainH(x,z){
-  var d=Math.sqrt(x*x+z*z);
-  var h=0.55*Math.sin(x*0.055)*Math.cos(z*0.05)+0.35*Math.sin(x*0.13+1.7)*Math.sin(z*0.11);
-  var edge=smoothstep(58,105,d);
-  h+=edge*edge*26+edge*3.2*Math.sin(Math.atan2(z,x)*7+1.3);
-  h+=smoothstep(30,80,-z)*2.2; /* rise to the north */
-  var pd=dist2D(x,z,POND.x,POND.z);
-  h-=2.5*Math.exp(-(pd*pd)/(2*9.5*9.5));
-  var flat=smoothstep(26,10,dist2D(x,z,0,-6)); /* village clearing */
-  h=lerp(h,h*0.22,flat);
+var MAP_STAGE=1,terrainMeshStage=0;
+var MAP_COLLIDERS={1:[{x:0,z:-34,r:8.6}],2:[],3:[],4:[],5:[],6:[],7:[],8:[]};
+var MAP_GROUPS={},MAP_BUILT={},MAP_ANIMATED=[];
+var MAP_LAYOUTS={
+ 1:{spawn:{x:0,z:16,y:.2,face:Math.PI,yaw:0},
+    shop:{x:7.6,z:13.2,y:.2,rot:-.62},
+    landmark:{x:0,z:-34,y:1.1,r:8.6},
+    ground:'grass',edge:{type:'hills',amp:26},
+    palette:{low:0x4c8a38,high:0x7ab657,dry:0xa9a558,rock:0x767e88,
+      path:0xc3a878,shore:0xd9c08a,bed:0x8a7a52,fieldA:0x86b84e,
+      fieldB:0xd8c46a,plaza:0xb8a888},
+    water:{color:0x1d7fae,opacity:.84,emissive:0x0a3a52,slow:4.2,splash:0xbfe6f5},
+    paths:[
+      {w:4.8,pts:[[0,26],[0,10],[0,-8],[0,-25]]},
+      {w:3.3,pts:[[0,12],[-12,8],[-18,-3],[-15,-18],[-6,-27]]},
+      {w:3.3,pts:[[1,8],[14,2],[24,12],[31,23]]},
+      {w:3.1,pts:[[0,18],[-2,31],[-2,41],[-8,54],[-22,58]]},
+      {w:2.8,pts:[[8,13],[18,24],[25,34],[38,43]]}],
+    channels:[{w:5.6,depth:.75,pts:[[28,27,.14],[14,34,.08],[-2,41,.02],[-24,38,-.04],[-52,49,-.1]]}],
+    lakes:[{x:38,z:30,r:13,y:.12,depth:1.5}],
+    bridges:[{x:-2,z:41,rot:0,len:12,w:4.4,h:.85,baseY:.25}],
+    fields:[
+      {x:-28,z:28,w:22,d:13,rot:.12},{x:24,z:-22,w:20,d:13,rot:-.18},
+      {x:-31,z:-24,w:18,d:12,rot:.25},{x:52,z:8,w:18,d:12,rot:.35}],
+    flat:[{x:0,z:16,r:13,y:.2},{x:7.6,z:13.2,r:8,y:.2},{x:0,z:-34,r:13,y:1.1}]},
+ 2:{spawn:{x:-18,z:34,y:.5,face:2.55,yaw:-.55},
+    shop:{x:-9,z:27,y:.5,rot:.55},
+    landmark:{x:-44,z:-50,y:1.4,r:2.7},
+    ground:'grass',edge:{type:'hills',amp:22},base:.25,
+    noise:{amp:.62,freq:.052,seed:1.7},
+    palette:{low:0x5f9450,high:0xa8c47a,dry:0xd8b8a0,rock:0x8a7a72,
+      path:0xd8b898,shore:0xe8d0b0,bed:0x7a8a68,fieldA:0x9ac86a,
+      fieldB:0xe8d47a,plaza:0xd8c0a8},
+    water:{color:0x4da8c8,opacity:.82,emissive:0x144a66,slow:4.2,splash:0xffd3e4},
+    hills:[[48,-20,36,5.2],[54,44,32,3.4],[-52,-54,30,4.2],[-62,18,30,3.2]],
+    ridges:[[-78,-30,-58,42,13,2.6],[30,-72,72,-34,15,3.2]],
+    plateaus:[{x:-14,z:32,r:25,soft:9,y:.55},{x:-44,z:-50,r:19,soft:7,y:1.4},
+      {x:42,z:48,r:24,soft:8,y:.45}],
+    paths:[
+      {w:3.8,pts:[[-18,34,.55],[-8,20,.45],[2,6,.35],[-8,-12,.55],[-25,-31,.9],[-38,-43,1.25]]},
+      {w:3.2,pts:[[-14,31,.55],[6,34,.45],[25,41,.45],[39,47,.45]]},
+      {w:2.9,pts:[[-10,27,.55],[-25,12,.5],[-38,-8,.7],[-43,-34,1.1]]},
+      {w:2.8,pts:[[2,6,.35],[20,-8,.7],[38,-24,1.2],[55,-38,1.6]]}],
+    channels:[{w:6.4,depth:1.05,pts:[[-72,-60,1.15],[-40,-30,.75],[-10,-9,.45],[16,13,.25],[47,34,.12],[78,58,.02]]}],
+    lakes:[{x:44,z:49,r:16,y:.12,depth:1.25}],
+    bridges:[{x:3,z:3,rot:-.72,len:13,w:4.5,h:.95,baseY:.42},
+             {x:31,z:43,rot:1.05,len:10,w:3.8,h:.7,baseY:.42}],
+    fields:[
+      {x:34,z:22,w:24,d:13,rot:.28,y:.75},{x:52,z:28,w:20,d:11,rot:.28,y:1.05},
+      {x:-34,z:42,w:20,d:12,rot:-.15,y:.55},{x:24,z:-34,w:22,d:12,rot:-.32,y:1.25}],
+    flat:[{x:-18,z:34,r:12,y:.55},{x:-9,z:27,r:8,y:.55},{x:-44,z:-50,r:15,y:1.4}]},
+ 3:{spawn:{x:28,z:42,y:2,face:2.85,yaw:-.28},
+    shop:{x:20,z:35,y:2,rot:.45},
+    landmark:{x:48,z:-44,y:3.4,r:3.2},
+    ground:'rock',edge:{type:'rim',amp:30},base:1.15,
+    noise:{amp:.72,freq:.047,seed:4.1},
+    palette:{low:0xdcecf4,high:0xffffff,dry:0xb8d4e4,rock:0x6a8296,
+      path:0xa8c4d4,shore:0xeaf6fb,bed:0x9fc8dc,fieldA:0xcfe4ee,
+      fieldB:0xffffff,plaza:0xb9cdd8},
+    water:{color:0xcfeaf8,opacity:.72,emissive:0x2a6a94,slow:0,splash:0xdff4ff},
+    hills:[[54,-50,36,7],[-58,-44,34,6],[64,28,30,4.2],[-66,48,30,4.6]],
+    ridges:[[-76,-66,-34,-30,14,4.4],[18,-78,70,-58,15,4.8],[-72,64,-30,76,14,3.6]],
+    plateaus:[{x:27,z:41,r:27,soft:9,y:2},{x:48,z:-44,r:21,soft:7,y:3.4},
+      {x:-42,z:18,r:25,soft:8,y:.7}],
+    paths:[
+      {w:3.8,pts:[[28,42,2],[34,18,2.15],[40,-8,2.55],[44,-28,3.05],[46,-39,3.35]]},
+      {w:3.3,pts:[[24,39,2],[8,28,1.55],[-6,9,1.05],[-24,14,.8],[-38,17,.7]]},
+      {w:2.9,pts:[[20,35,2],[2,48,1.45],[-22,58,1.2],[-48,55,1.35]]},
+      {w:2.8,pts:[[40,-8,2.55],[20,-28,2.1],[-2,-44,2.3],[-28,-52,2.8]]}],
+    channels:[{w:7,depth:1.35,pts:[[12,-80,1.8],[1,-43,1.25],[-11,-8,.85],[-5,28,.55],[-27,63,.35]]}],
+    lakes:[{x:-43,z:18,r:20,y:.22,depth:1.15}],
+    bridges:[{x:-7,z:8,rot:1.35,len:14,w:4.6,h:1,baseY:1.05}],
+    fields:[
+      {x:8,z:58,w:24,d:13,rot:.12,y:1.45},{x:58,z:12,w:20,d:12,rot:-.3,y:2.3},
+      {x:-18,z:-30,w:22,d:12,rot:.22,y:1.9}],
+    flat:[{x:28,z:42,r:13,y:2},{x:20,z:35,r:8,y:2},{x:48,z:-44,r:15,y:3.4}]},
+ 4:{spawn:{x:34,z:44,y:1.5,face:2.75,yaw:-.38},
+    shop:{x:26,z:37,y:1.5,rot:.5},
+    landmark:{x:-52,z:30,y:2.4,r:3.2},
+    ground:'rock',edge:{type:'rim',amp:34},base:.55,
+    noise:{amp:.78,freq:.055,seed:7.3},
+    palette:{low:0x5a4034,high:0x9a6a4c,dry:0xc48a52,rock:0x3d2d2a,
+      path:0x8a6a52,shore:0x6e4530,bed:0x3a1e16,fieldA:0x7a5638,
+      fieldB:0xb87a3a,plaza:0x776052},
+    water:{color:0xff6a1e,opacity:.94,emissive:0xd83a00,slow:4.6,splash:0xffa04d},
+    hills:[[-60,28,32,8.5],[2,-64,34,7.2],[66,-44,30,5.4],[-66,-42,30,6]],
+    ridges:[[-78,58,-38,72,14,4.8],[44,70,78,38,14,4.2],[-30,-78,34,-72,15,5]],
+    plateaus:[{x:33,z:43,r:27,soft:9,y:1.5},{x:-52,z:30,r:21,soft:7,y:2.4},
+      {x:0,z:-58,r:24,soft:8,y:2.2}],
+    paths:[
+      {w:3.9,pts:[[34,44,1.5],[20,28,1.25],[8,12,1.05],[-16,18,1.35],[-36,25,1.9],[-46,29,2.3]]},
+      {w:3.2,pts:[[28,40,1.5],[20,12,1.15],[12,-16,1.35],[5,-38,1.8],[1,-52,2.15]]},
+      {w:3,pts:[[36,42,1.5],[48,22,1.25],[48,-6,.95],[44,-28,.8]]},
+      {w:2.8,pts:[[-16,18,1.35],[-28,-8,1.15],[-42,-34,1.7]]}],
+    channels:[{w:7.2,depth:1.25,pts:[[-66,22,1.65],[-36,11,1.05],[-9,17,.72],[18,4,.5],[48,-18,.32],[76,-43,.18]]}],
+    lakes:[{x:45,z:-36,r:18,y:.28,depth:1.2}],
+    bridges:[{x:7,z:11,rot:.95,len:15,w:4.8,h:1.05,baseY:1.02}],
+    fields:[
+      {x:52,z:48,w:22,d:13,rot:-.2,y:1.35},{x:-24,z:52,w:24,d:13,rot:.18,y:1.15},
+      {x:-34,z:-28,w:22,d:12,rot:-.28,y:1.45}],
+    flat:[{x:34,z:44,r:13,y:1.5},{x:26,z:37,r:8,y:1.5},{x:-52,z:30,r:15,y:2.4}]},
+ 5:{spawn:{x:-34,z:38,y:3,face:2.25,yaw:-.9},
+    shop:{x:-25,z:31,y:3,rot:.75},
+    landmark:{x:54,z:8,y:4.4,r:3.2},
+    ground:'grass',edge:{type:'cloud',drop:7},base:-.8,
+    noise:{amp:.45,freq:.045,seed:2.6},
+    palette:{low:0x8fc49a,high:0xd8efc8,dry:0xf0dfae,rock:0x9ab8aa,
+      path:0xe8dcc0,shore:0xffffff,bed:0xbfe6dc,fieldA:0x9ad8a8,
+      fieldB:0xf2df8a,plaza:0xe4d8bc},
+    water:{color:0x7fe8dc,opacity:.78,emissive:0x1a8a7a,slow:5.2,splash:0xd8fff4},
+    hills:[[-58,-34,28,2.8],[62,48,28,2.4]],
+    plateaus:[{x:-34,z:38,r:30,soft:9,y:3},{x:8,z:8,r:27,soft:8,y:3.6},
+      {x:54,z:8,r:29,soft:8,y:4.4},{x:-6,z:-44,r:25,soft:8,y:4},
+      {x:43,z:49,r:23,soft:8,y:3.2},{x:-58,z:-12,r:21,soft:7,y:3.4}],
+    paths:[
+      {w:3.9,pts:[[-34,38,3],[-16,25,3.25],[4,14,3.55],[27,10,3.95],[45,8,4.35]]},
+      {w:3.2,pts:[[-28,34,3],[-18,8,3.35],[-9,-18,3.75],[-6,-38,4]]},
+      {w:3,pts:[[8,8,3.6],[20,28,3.35],[36,44,3.2]]},
+      {w:2.8,pts:[[-34,38,3],[-48,18,3.2],[-56,-4,3.4]]}],
+    channels:[{w:9,depth:2.4,pts:[[-70,58,.1],[-38,8,.2],[-8,-28,.35],[24,-58,.5]]},
+              {w:8,depth:2.2,pts:[[18,66,.15],[24,28,.25],[34,-8,.4],[48,-52,.55]]}],
+    lakes:[{x:0,z:-18,r:15,y:2.55,depth:1.05}],
+    bridges:[{x:-7,z:19,rot:1.05,len:16,w:4.8,h:1.1,baseY:3.28},
+             {x:31,z:10,rot:1.48,len:16,w:4.8,h:1.1,baseY:3.95},
+             {x:25,z:34,rot:-.72,len:14,w:4.4,h:.95,baseY:3.28}],
+    fields:[
+      {x:-48,z:52,w:20,d:12,rot:.2,y:3.05},{x:14,z:-2,w:20,d:11,rot:-.25,y:3.65},
+      {x:58,z:30,w:19,d:11,rot:.3,y:4.05}],
+    flat:[{x:-34,z:38,r:13,y:3},{x:-25,z:31,r:8,y:3},{x:54,z:8,r:15,y:4.4}]},
+ 6:{spawn:{x:30,z:46,y:1.1,face:2.8,yaw:-.34},
+    shop:{x:22,z:39,y:1.1,rot:.48},
+    landmark:{x:-48,z:-40,y:2,r:3.2},
+    ground:'rock',edge:{type:'rim',amp:28},base:.05,
+    noise:{amp:.7,freq:.05,seed:9.4},
+    palette:{low:0x4a4260,high:0x776c92,dry:0x8a7a72,rock:0x332c46,
+      path:0x6e6282,shore:0x5c5474,bed:0x241e36,fieldA:0x554a68,
+      fieldB:0x746078,plaza:0x655a76},
+    water:{color:0x2a4a72,opacity:.88,emissive:0x1a2a66,slow:4.1,splash:0x8affc8},
+    hills:[[-60,-46,32,6.4],[62,-48,30,5.2],[-68,42,28,4.6]],
+    ridges:[[-80,-18,-58,48,14,4.2],[28,-80,76,-48,15,4.6]],
+    plateaus:[{x:30,z:45,r:28,soft:9,y:1.1},{x:-48,z:-40,r:22,soft:7,y:2},
+      {x:47,z:8,r:25,soft:8,y:.75},{x:-52,z:34,r:22,soft:8,y:1.35}],
+    paths:[
+      {w:3.9,pts:[[30,46,1.1],[16,28,.85],[-2,9,.65],[-24,-15,1.05],[-39,-32,1.7]]},
+      {w:3.2,pts:[[25,42,1.1],[38,26,.85],[46,12,.75]]},
+      {w:3,pts:[[22,39,1.1],[2,52,.85],[-28,50,1.05],[-48,38,1.3]]},
+      {w:2.8,pts:[[-2,9,.65],[-18,-28,1.15],[-34,-52,1.75]]}],
+    channels:[{w:7,depth:1.25,pts:[[68,-58,.85],[42,-28,.55],[14,-2,.32],[-16,24,.18],[-48,58,.05]]}],
+    lakes:[{x:48,z:7,r:18,y:.18,depth:1.1}],
+    bridges:[{x:-2,z:9,rot:-.82,len:15,w:4.7,h:1,baseY:.68}],
+    fields:[
+      {x:58,z:42,w:21,d:12,rot:-.22,y:.95},{x:-34,z:58,w:23,d:12,rot:.16,y:1.05},
+      {x:18,z:-38,w:22,d:12,rot:.28,y:1.25}],
+    flat:[{x:30,z:46,r:13,y:1.1},{x:22,z:39,r:8,y:1.1},{x:-48,z:-40,r:15,y:2}]},
+ 7:{spawn:{x:-38,z:42,y:1.7,face:2.2,yaw:-.95},
+    shop:{x:-29,z:35,y:1.7,rot:.8},
+    landmark:{x:50,z:38,y:2.7,r:3.2},
+    ground:'sand',edge:{type:'sea',drop:5},base:-1.75,
+    noise:{amp:.38,freq:.05,seed:5.8},
+    palette:{low:0xd8c49a,high:0x8fc49a,dry:0xe8d8ae,rock:0x7a9a96,
+      path:0xe4d2a8,shore:0xf2e2ba,bed:0x9ab8a0,fieldA:0xa8d8b0,
+      fieldB:0xf2e2a0,plaza:0xdcc8a4},
+    water:{color:0x0d8ab0,opacity:.86,emissive:0x064a66,slow:4,splash:0xa8fff2},
+    hills:[[-58,-20,24,1.8],[4,18,24,1.6],[58,-24,24,1.7]],
+    plateaus:[{x:-38,z:42,r:29,soft:8,y:1.7},{x:0,z:16,r:28,soft:8,y:2},
+      {x:50,z:38,r:30,soft:8,y:2.7},{x:-6,z:-44,r:26,soft:8,y:2.2},
+      {x:40,z:-20,r:23,soft:7,y:1.85},{x:-54,z:-18,r:21,soft:7,y:1.55}],
+    paths:[
+      {w:3.9,pts:[[-38,42,1.7],[-20,31,1.8],[-2,19,2],[22,27,2.3],[42,36,2.65]]},
+      {w:3.2,pts:[[-2,16,2],[-4,-8,1.9],[-6,-34,2.15]]},
+      {w:3,pts:[[0,16,2],[20,-2,1.85],[38,-17,1.85]]},
+      {w:2.8,pts:[[-38,42,1.7],[-50,18,1.55],[-54,-8,1.55]]}],
+    channels:[{w:10,depth:1.6,pts:[[-72,64,-.05],[-34,8,-.02],[2,-34,.02],[34,-72,.05]]},
+              {w:9,depth:1.5,pts:[[16,72,-.02],[18,34,0],[24,-8,.03],[34,-58,.05]]}],
+    lakes:[{x:2,z:15,r:11,y:.72,depth:.9}],
+    bridges:[{x:-17,z:28,rot:1.08,len:17,w:4.9,h:1.05,baseY:1.78},
+             {x:24,z:28,rot:1.25,len:17,w:4.9,h:1.05,baseY:2.28},
+             {x:-5,z:-14,rot:.08,len:16,w:4.6,h:1,baseY:1.92}],
+    fields:[
+      {x:-52,z:54,w:19,d:11,rot:.2,y:1.65},{x:12,z:34,w:19,d:11,rot:-.25,y:2.05},
+      {x:62,z:18,w:18,d:11,rot:.3,y:2.35}],
+    flat:[{x:-38,z:42,r:13,y:1.7},{x:-29,z:35,r:8,y:1.7},{x:50,z:38,r:15,y:2.7}]},
+ 8:{spawn:{x:-36,z:40,y:1.9,face:2.65,yaw:-.5},
+    shop:{x:-27,z:33,y:1.9,rot:.62},
+    landmark:{x:-54,z:6,y:3,r:3.2},
+    ground:'rock',edge:{type:'void',drop:8},base:-.9,
+    noise:{amp:.52,freq:.048,seed:12.2},
+    palette:{low:0x4a3a72,high:0x8a76b8,dry:0xb88ac4,rock:0x342a56,
+      path:0x8a76a8,shore:0xc8b8e4,bed:0x2a1e4e,fieldA:0x6a5496,
+      fieldB:0xa86ab8,plaza:0x77649c},
+    water:{color:0x7a4ae0,opacity:.8,emissive:0x4a1e9a,slow:5,splash:0xffb8ec},
+    hills:[[-62,-34,28,3.6],[64,52,28,3]],
+    plateaus:[{x:-36,z:40,r:29,soft:8,y:1.9},{x:-54,z:6,r:25,soft:7,y:3},
+      {x:4,z:8,r:28,soft:8,y:2.6},{x:52,z:-18,r:29,soft:8,y:3.2},
+      {x:-2,z:-52,r:26,soft:8,y:3.4},{x:44,z:42,r:23,soft:7,y:2.4}],
+    paths:[
+      {w:3.9,pts:[[-36,40,1.9],[-46,24,2.35],[-52,13,2.85]]},
+      {w:3.4,pts:[[-32,37,1.9],[-14,24,2.2],[4,10,2.6],[28,-4,2.9],[44,-14,3.15]]},
+      {w:3.1,pts:[[4,8,2.6],[2,-20,2.95],[-2,-44,3.35]]},
+      {w:3,pts:[[8,14,2.55],[26,30,2.45],[41,40,2.4]]}],
+    channels:[{w:8.5,depth:2.5,pts:[[-72,66,.1],[-34,12,.25],[-4,-34,.45],[18,-76,.6]]},
+              {w:8,depth:2.3,pts:[[20,70,.15],[24,28,.3],[34,-16,.5],[48,-62,.65]]}],
+    lakes:[{x:8,z:-18,r:16,y:1.75,depth:1.05}],
+    bridges:[{x:-15,z:23,rot:1.12,len:16,w:4.8,h:1.05,baseY:2.18},
+             {x:29,z:-3,rot:1.22,len:16,w:4.8,h:1.05,baseY:2.88},
+             {x:25,z:29,rot:-.78,len:14,w:4.5,h:.95,baseY:2.45}],
+    fields:[
+      {x:-52,z:54,w:19,d:11,rot:.18,y:1.9},{x:16,z:28,w:19,d:11,rot:-.28,y:2.55},
+      {x:62,z:8,w:18,d:11,rot:.3,y:3.05}],
+    flat:[{x:-36,z:40,r:13,y:1.9},{x:-27,z:33,r:8,y:1.9},{x:-54,z:6,r:15,y:3}]}
+};
+function mapLayout(stage){
+  var n=Math.round(Number(stage)||1);
+  return MAP_LAYOUTS[clamp(n,1,8)]||MAP_LAYOUTS[1];
+}
+function segInfo(x,z,ax,az,bx,bz){
+  var vx=bx-ax,vz=bz-az,len2=vx*vx+vz*vz||.001;
+  var t=clamp(((x-ax)*vx+(z-az)*vz)/len2,0,1);
+  var px=ax+vx*t,pz=az+vz*t;
+  return {d:Math.hypot(x-px,z-pz),t:t};
+}
+var MAP_INFO={d:Infinity,y:0};
+function polylineInfo(pts,x,z,pad){
+  var best=Infinity,bestY=0;
+  pad=pad||0;
+  for(var i=0;i<pts.length-1;i++){
+    var a=pts[i],b=pts[i+1];
+    if(x<Math.min(a[0],b[0])-pad||x>Math.max(a[0],b[0])+pad||
+       z<Math.min(a[1],b[1])-pad||z>Math.max(a[1],b[1])+pad)continue;
+    var info=segInfo(x,z,a[0],a[1],b[0],b[1]);
+    if(info.d<best){
+      best=info.d;
+      var ay=a.length>2?a[2]:0,by=b.length>2?b[2]:ay;
+      bestY=lerp(ay,by,info.t);
+    }
+  }
+  MAP_INFO.d=best;MAP_INFO.y=bestY;
+  return MAP_INFO;
+}
+function rectLocal(f,x,z){
+  var dx=x-f.x,dz=z-f.z,rot=f.rot||0;
+  var c=Math.cos(rot),s=Math.sin(rot);
+  return {x:dx*c-dz*s,z:dx*s+dz*c};
+}
+function terrainRawH(stage,x,z){
+  var L=mapLayout(stage),d=Math.hypot(x,z);
+  if(stage===1){
+    var h1=.55*Math.sin(x*.055)*Math.cos(z*.05)+
+      .35*Math.sin(x*.13+1.7)*Math.sin(z*.11);
+    var edge1=smoothstep(58,105,d);
+    h1+=edge1*edge1*26+edge1*3.2*Math.sin(Math.atan2(z,x)*7+1.3);
+    h1+=smoothstep(30,80,-z)*2.2;
+    var pd=dist2D(x,z,POND.x,POND.z);
+    h1-=2.5*Math.exp(-(pd*pd)/(2*9.5*9.5));
+    var flat1=smoothstep(26,10,dist2D(x,z,0,-6));
+    return lerp(h1,h1*.22,flat1);
+  }
+  var nz=L.noise||{amp:.6,freq:.05,seed:stage};
+  var h=(L.base||0)+nz.amp*(
+    Math.sin(x*nz.freq+nz.seed)*Math.cos(z*nz.freq*.91-nz.seed)+
+    .55*Math.sin(x*nz.freq*2.3-nz.seed)*Math.sin(z*nz.freq*1.7+nz.seed));
+  var edge=L.edge||{type:'hills',amp:24};
+  if(edge.type==='sea'||edge.type==='cloud'||edge.type==='void')
+    h-=(edge.drop||6)*smoothstep(64,104,d);
+  else
+    h+=(edge.amp||24)*Math.pow(smoothstep(58,105,d),2)*
+      (1+.16*Math.sin(Math.atan2(z,x)*7+nz.seed));
+  (L.hills||[]).forEach(function(hill){
+    var hd=dist2D(x,z,hill[0],hill[1]),hr=hill[2]*.58;
+    if(hd<hill[2]*1.7)h+=hill[3]*Math.exp(-(hd*hd)/(2*hr*hr));
+  });
+  (L.ridges||[]).forEach(function(r){
+    var info=segInfo(x,z,r[0],r[1],r[2],r[3]);
+    if(info.d<r[4]*2.4)h+=r[5]*Math.exp(-Math.pow(info.d/r[4],2));
+  });
+  (L.plateaus||[]).forEach(function(p){
+    var pd2=dist2D(x,z,p.x,p.z);
+    if(pd2<p.r){
+      var m=1-smoothstep(p.r-p.soft,p.r,pd2);
+      h=lerp(h,p.y,m*.93);
+    }
+  });
+  (L.paths||[]).forEach(function(path){
+    if(path.pts[0].length<3)return;
+    var info=polylineInfo(path.pts,x,z,path.w*2);
+    if(info.d<path.w*1.8){
+      var m=1-smoothstep(path.w*.55,path.w*1.8,info.d);
+      h=lerp(h,info.y,m*.82);
+    }
+  });
+  (L.fields||[]).forEach(function(f){
+    if(f.y==null)return;
+    var lp=rectLocal(f,x,z);
+    var outside=Math.max(Math.abs(lp.x)-f.w/2,Math.abs(lp.z)-f.d/2);
+    if(outside<5){
+      var m=1-smoothstep(0,5,outside);
+      h=lerp(h,f.y,m*.9);
+    }
+  });
+  (L.channels||[]).forEach(function(ch){
+    var info=polylineInfo(ch.pts,x,z,ch.w*2.2);
+    if(info.d<ch.w*1.25){
+      var m=1-smoothstep(ch.w*.42,ch.w*1.08,info.d);
+      h=lerp(h,info.y-(ch.depth||1),m*.95);
+      var bank=(info.d-ch.w*.82)/(ch.w*.38);
+      h+=.28*Math.exp(-bank*bank);
+    }
+  });
+  (L.lakes||[]).forEach(function(lake){
+    var ld=dist2D(x,z,lake.x,lake.z);
+    if(ld<lake.r*1.12){
+      var m=1-smoothstep(lake.r*.72,lake.r,ld);
+      h=lerp(h,lake.y-(lake.depth||1.1),m*.95);
+    }
+  });
+  (L.flat||[]).forEach(function(f){
+    var fd=dist2D(x,z,f.x,f.z);
+    if(fd<f.r){
+      var m=1-smoothstep(f.r*.58,f.r,fd);
+      h=lerp(h,f.y,m*.94);
+    }
+  });
   return h;
 }
+function bridgeDeckH(stage,x,z){
+  var L=mapLayout(stage),best=-Infinity;
+  (L.bridges||[]).forEach(function(b){
+    var dx=x-b.x,dz=z-b.z,c=Math.cos(b.rot),s=Math.sin(b.rot);
+    var lx=dx*c-dz*s,lz=dx*s+dz*c;
+    if(Math.abs(lx)<=b.w/2&&Math.abs(lz)<=b.len/2){
+      var t=lz/(b.len/2);
+      best=Math.max(best,b.baseY+.28+(b.h||.9)*(1-t*t));
+    }
+  });
+  return best;
+}
+function terrainH(x,z){
+  var h=terrainRawH(MAP_STAGE,x,z);
+  var deck=bridgeDeckH(MAP_STAGE,x,z);
+  return deck>h?deck:h;
+}
+function terrainStageH(stage,x,z){return terrainRawH(stage,x,z)}
+var MAP_WATER={slow:0,splash:0xbfe6f5,y:0};
+function mapWaterAt(stage,x,z){
+  var L=mapLayout(stage);
+  MAP_WATER.slow=0;MAP_WATER.splash=L.water.splash;MAP_WATER.y=0;
+  if(!L.water.slow)return MAP_WATER;
+  var raw=terrainRawH(stage,x,z),deck=bridgeDeckH(stage,x,z);
+  if(deck>raw+.35)return MAP_WATER;
+  if(stage===7&&raw<.24){
+    MAP_WATER.slow=L.water.slow;MAP_WATER.y=.02;return MAP_WATER;
+  }
+  var i,lake,ch,info;
+  for(i=0;i<(L.lakes||[]).length;i++){
+    lake=L.lakes[i];
+    if(dist2D(x,z,lake.x,lake.z)<lake.r&&raw<lake.y+.55){
+      MAP_WATER.slow=L.water.slow;MAP_WATER.y=lake.y;return MAP_WATER;
+    }
+  }
+  for(i=0;i<(L.channels||[]).length;i++){
+    ch=L.channels[i];info=polylineInfo(ch.pts,x,z,ch.w);
+    if(info.d<ch.w/2&&raw<info.y+.55){
+      MAP_WATER.slow=L.water.slow;MAP_WATER.y=info.y;return MAP_WATER;
+    }
+  }
+  return MAP_WATER;
+}
+function mapPointBlocked(stage,x,z,pad,scenery){
+  var L=mapLayout(stage);pad=pad||0;
+  if(Math.hypot(x,z)>92)return true;
+  if(dist2D(x,z,L.spawn.x,L.spawn.z)<11+pad)return true;
+  if(dist2D(x,z,L.shop.x,L.shop.z)<8+pad)return true;
+  if(dist2D(x,z,L.landmark.x,L.landmark.z)<13+pad)return true;
+  var colliders=MAP_COLLIDERS[stage]||[];
+  for(var i=0;i<colliders.length;i++)
+    if(dist2D(x,z,colliders[i].x,colliders[i].z)<colliders[i].r+pad)return true;
+  for(i=0;i<(L.lakes||[]).length;i++)
+    if(dist2D(x,z,L.lakes[i].x,L.lakes[i].z)<L.lakes[i].r+pad)return true;
+  for(i=0;i<(L.channels||[]).length;i++){
+    var ch=L.channels[i];
+    if(polylineInfo(ch.pts,x,z,ch.w/2+pad).d<ch.w/2+pad)return true;
+  }
+  if(stage===7&&terrainRawH(stage,x,z)<.35)return true;
+  if(scenery){
+    for(i=0;i<(L.paths||[]).length;i++){
+      var path=L.paths[i];
+      if(polylineInfo(path.pts,x,z,path.w/2+pad).d<path.w/2+pad)return true;
+    }
+    for(i=0;i<(L.fields||[]).length;i++){
+      var f=L.fields[i],lp=rectLocal(f,x,z);
+      if(Math.abs(lp.x)<f.w/2+pad&&Math.abs(lp.z)<f.d/2+pad)return true;
+    }
+    for(i=0;i<(L.bridges||[]).length;i++){
+      var b=L.bridges[i],dx=x-b.x,dz=z-b.z;
+      var c=Math.cos(b.rot),s=Math.sin(b.rot);
+      if(Math.abs(dx*c-dz*s)<b.w/2+pad&&Math.abs(dx*s+dz*c)<b.len/2+pad)return true;
+    }
+  }
+  return false;
+}
+function resolveMapColliders(obj,radius){
+  var L=mapLayout(MAP_STAGE);
+  var list=(MAP_COLLIDERS[MAP_STAGE]||[]).concat([
+    {x:L.shop.x,z:L.shop.z,r:2.35},
+    {x:L.landmark.x,z:L.landmark.z,r:L.landmark.r||3.2}]);
+  for(var i=0;i<list.length;i++){
+    var c=list[i],dx=obj.x-c.x,dz=obj.z-c.z;
+    var d=Math.hypot(dx,dz),min=c.r+radius;
+    if(d<min){
+      if(d<.01){dx=0;dz=1;d=1}
+      obj.x=c.x+dx/d*min;obj.z=c.z+dz/d*min;
+    }
+  }
+}
+var COLLIDE_POS={x:0,z:0};
+function resolvePlayerColliders(){
+  COLLIDE_POS.x=G.px;COLLIDE_POS.z=G.pz;
+  resolveMapColliders(COLLIDE_POS,.55);
+  G.px=COLLIDE_POS.x;G.pz=COLLIDE_POS.z;
+}
+function hash2(x,z){var s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function vnoise(x,z){
+  var xi=Math.floor(x),zi=Math.floor(z),xf=x-xi,zf=z-zi;
+  var u=xf*xf*(3-2*xf),v=zf*zf*(3-2*zf);
+  return lerp(lerp(hash2(xi,zi),hash2(xi+1,zi),u),
+              lerp(hash2(xi,zi+1),hash2(xi+1,zi+1),u),v);
+}
+function mapPalette(stage){
+  var L=mapLayout(stage);
+  if(!L._colors){
+    L._colors={};
+    Object.keys(L.palette).forEach(function(k){
+      L._colors[k]=new THREE.Color(L.palette[k]);
+    });
+  }
+  return L._colors;
+}
+function terrainColor(stage,x,z,h,slope,out){
+  var L=mapLayout(stage),pal=mapPalette(stage);
+  var n=vnoise(x*.07+stage*3,z*.07)*.65+vnoise(x*.34,z*.34)*.35;
+  out.copy(pal.low).lerp(pal.high,n);
+  var dry=vnoise(x*.028+11+stage,z*.028+5);
+  if(dry>.58)out.lerp(pal.dry,smoothstep(.58,.78,dry)*.5);
+  if(slope>.42)out.lerp(pal.rock,smoothstep(.42,1.05,slope)*.88);
+  if(h>9)out.lerp(pal.rock,smoothstep(9,17,h)*.8);
+  if(stage===3&&h>5)out.lerp(pal.high,smoothstep(5,11,h)*.75);
+  if(stage===7&&h<.35)out.lerp(pal.shore,smoothstep(.35,-.4,h)*.82);
+  if(stage===5&&h<1.2)out.lerp(pal.shore,smoothstep(1.2,-.8,h)*.78);
+  if(stage===8&&h<.4)out.lerp(pal.bed,smoothstep(.4,-1.2,h)*.82);
+  (L.fields||[]).forEach(function(f,fi){
+    var lp=rectLocal(f,x,z);
+    var outside=Math.max(Math.abs(lp.x)-f.w/2,Math.abs(lp.z)-f.d/2);
+    if(outside<2.2){
+      var row=.5+.5*Math.sin(lp.x*2.4+fi);
+      var fc=pal.fieldA.clone().lerp(pal.fieldB,row*.55);
+      out.lerp(fc,(1-smoothstep(0,2.2,outside))*.88);
+    }
+  });
+  (L.flat||[]).forEach(function(f){
+    var fd=dist2D(x,z,f.x,f.z);
+    if(fd<f.r)out.lerp(pal.plaza,(1-smoothstep(f.r*.55,f.r,fd))*.42);
+  });
+  (L.channels||[]).forEach(function(ch){
+    var info=polylineInfo(ch.pts,x,z,ch.w*1.5);
+    if(info.d<ch.w*1.15){
+      out.lerp(pal.shore,(1-smoothstep(ch.w*.55,ch.w*1.15,info.d))*.72);
+      if(info.d<ch.w*.58)out.lerp(pal.bed,.78);
+    }
+  });
+  (L.lakes||[]).forEach(function(lake){
+    var ld=dist2D(x,z,lake.x,lake.z);
+    if(ld<lake.r+6){
+      out.lerp(pal.shore,smoothstep(lake.r+6,lake.r,ld)*.72);
+      if(ld<lake.r)out.lerp(pal.bed,smoothstep(lake.r,lake.r*.55,ld)*.78);
+    }
+  });
+  (L.paths||[]).forEach(function(path){
+    var info=polylineInfo(path.pts,x,z,path.w);
+    if(info.d<path.w*.72)
+      out.lerp(pal.path,(1-smoothstep(path.w*.38,path.w*.72,info.d))*.86);
+  });
+  return out;
+}
+function updateTerrainMesh(stage,force){
+  MAP_STAGE=stage;
+  if(!groundMesh||(!force&&terrainMeshStage===stage))return;
+  terrainMeshStage=stage;
+  var geo=groundMesh.geometry,pos=geo.attributes.position;
+  var colAttr=geo.attributes.color,tmp=new THREE.Color();
+  for(var i=0;i<pos.count;i++){
+    var x=pos.getX(i),z=pos.getZ(i),h=terrainRawH(stage,x,z);
+    pos.setY(i,h);
+    var e=1.35;
+    var slope=Math.max(Math.abs(terrainRawH(stage,x+e,z)-h),
+      Math.abs(terrainRawH(stage,x,z+e)-h))/e;
+    terrainColor(stage,x,z,h,slope,tmp);
+    colAttr.setXYZ(i,tmp.r,tmp.g,tmp.b);
+  }
+  pos.needsUpdate=true;colAttr.needsUpdate=true;
+  geo.computeVertexNormals();geo.computeBoundingSphere();
+  var L=mapLayout(stage);
+  var tex=L.ground==='rock'?rockTex(42,42):
+    L.ground==='sand'?rockTex(30,30):TEX.grassDetail;
+  if(groundMesh.material.map!==tex){
+    groundMesh.material.map=tex;groundMesh.material.bumpMap=tex;
+    groundMesh.material.needsUpdate=true;
+  }
+  groundMesh.material.color.set(0xffffff);
+  groundMesh.material.bumpScale=L.ground==='grass'?.5:.28;
+  shadowDirty=true;
+}
+function setTerrainStage(stage){updateTerrainMesh(stage,false)}
 (function buildTerrain(){
   var size=320,seg=GFX.software?84:118;
   var geo=new THREE.PlaneGeometry(size,size,seg,seg);
   geo.rotateX(-Math.PI/2);
   var pos=geo.attributes.position;
-  var colors=new Float32Array(pos.count*3);
-  var cGrass=new THREE.Color(0x4c8a38),cGrass2=new THREE.Color(0x7ab657),
-      cDry=new THREE.Color(0xa9a558),cSand=new THREE.Color(0xd9c08a),
-      cBed=new THREE.Color(0x8a7a52),cRock=new THREE.Color(0x767e88),
-      cSnow=new THREE.Color(0xeef4f8),cPath=new THREE.Color(0xc3a878),tmp=new THREE.Color();
-  function hash2(x,z){var s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
-  function vnoise(x,z){
-    var xi=Math.floor(x),zi=Math.floor(z),xf=x-xi,zf=z-zi;
-    var u=xf*xf*(3-2*xf),v=zf*zf*(3-2*zf);
-    return lerp(lerp(hash2(xi,zi),hash2(xi+1,zi),u),
-                lerp(hash2(xi,zi+1),hash2(xi+1,zi+1),u),v);
-  }
-  for(var i=0;i<pos.count;i++){
-    var x=pos.getX(i),z=pos.getZ(i),h=terrainH(x,z);
-    pos.setY(i,h);
-    var n=vnoise(x*.07+3,z*.07)*.65+vnoise(x*.34,z*.34)*.35;
-    tmp.copy(cGrass).lerp(cGrass2,n);
-    var dry=vnoise(x*.028+11,z*.028+5);
-    if(dry>.58)tmp.lerp(cDry,smoothstep(.58,.78,dry)*.55);
-    var e=1.3;
-    var slope=Math.max(Math.abs(terrainH(x+e,z)-h),Math.abs(terrainH(x,z+e)-h))/e;
-    if(slope>.42)tmp.lerp(cRock,smoothstep(.42,1.05,slope)*.9);
-    var pd=dist2D(x,z,POND.x,POND.z);
-    if(pd<POND.r+7){
-      tmp.lerp(cSand,smoothstep(0.7,-0.2,h)*smoothstep(POND.r+7,POND.r+1,pd));
-      if(h<0.05)tmp.lerp(cBed,smoothstep(0.05,-1.4,h)*.8);
-    }
-    if(Math.abs(x)<2.7&&z>-40&&z<22)
-      tmp.lerp(cPath,(0.55+vnoise(x*1.4,z*1.4)*.3)*smoothstep(2.7,1.3,Math.abs(x)));
-    if(h>9)tmp.lerp(cRock,smoothstep(9,17,h)*.85);
-    if(h>20&&slope<1.1)tmp.lerp(cSnow,smoothstep(20,28,h)*smoothstep(1.1,.45,slope));
-    colors[i*3]=tmp.r;colors[i*3+1]=tmp.g;colors[i*3+2]=tmp.b;
-  }
-  geo.setAttribute('color',new THREE.BufferAttribute(colors,3));
-  geo.computeVertexNormals();
+  geo.setAttribute('color',new THREE.BufferAttribute(
+    new Float32Array(pos.count*3),3));
   var ground=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({
     vertexColors:true,map:TEX.grassDetail,bumpMap:TEX.grassDetail,bumpScale:.5,
     roughness:.96,metalness:0}));
   ground.receiveShadow=true;scene.add(ground);groundMesh=ground;
-  /* Water: reflective physical surface with animated ripple bump */
+  updateTerrainMesh(1,true);
+  /* Ao sen của màn 1; các màn khác có mặt nước riêng trong nhóm bản đồ. */
   waterMesh=new THREE.Mesh(new THREE.CircleGeometry(POND.r+1.6,48),
     new THREE.MeshPhysicalMaterial({color:0x1d7fae,transparent:true,opacity:.84,
       roughness:.06,metalness:0,clearcoat:.9,clearcoatRoughness:.14,
       bumpMap:TEX.waterBump,bumpScale:1.4,envMapIntensity:1.5}));
   waterMesh.rotation.x=-Math.PI/2;waterMesh.position.set(POND.x,0.12,POND.z);
-  waterMesh.receiveShadow=true;scene.add(waterMesh);
-  /* Foam rings at the shoreline */
+  waterMesh.receiveShadow=true;baseWaterGroup.add(waterMesh);
   [0,1].forEach(function(k){
     var foam=new THREE.Mesh(new THREE.RingGeometry(POND.r-1.5+k*.8,POND.r-.2+k*.8,48),
       new THREE.MeshBasicMaterial({color:0xf4fbff,transparent:true,opacity:.14,
         depthWrite:false,side:THREE.DoubleSide}));
     foam.rotation.x=-Math.PI/2;foam.position.set(POND.x,.17+k*.012,POND.z);
-    foam.renderOrder=2;foam.userData.phase=k*2.4;scene.add(foam);foamRings.push(foam);
+    foam.renderOrder=2;foam.userData.phase=k*2.4;baseWaterGroup.add(foam);foamRings.push(foam);
   });
-  /* Lily pads + lotus flowers */
   var padMats=[0x3e7d3a,0x4d8f42,0x35703a].map(function(c){
     return new THREE.MeshStandardMaterial({color:c,roughness:.65,side:THREE.DoubleSide});
   });
@@ -1232,7 +1729,7 @@ function terrainH(x,z){
     var pad=new THREE.Mesh(new THREE.CircleGeometry(rand(.45,1.05),14,rand(0,3),5.5),
       pick(padMats));
     pad.rotation.x=-Math.PI/2;pad.rotation.z=rand(0,6.3);
-    pad.position.set(lx,.17,lz);pad.receiveShadow=true;scene.add(pad);
+    pad.position.set(lx,.17,lz);pad.receiveShadow=true;baseWaterGroup.add(pad);
     lilies.push({m:pad,phase:rand(0,6.3),baseY:.17});
     if(li%4===0){
       var lotus=new THREE.Group();lotus.position.set(lx+.4,.2,lz+.3);
@@ -1247,7 +1744,7 @@ function terrainH(x,z){
       var heart=new THREE.Mesh(new THREE.SphereGeometry(.11,10,8),
         new THREE.MeshStandardMaterial({color:0xffd94d,emissive:0xcc9900,emissiveIntensity:.35,roughness:.5}));
       heart.position.y=.16;lotus.add(heart);
-      scene.add(lotus);lilies.push({m:lotus,phase:rand(0,6.3),baseY:.2});
+      baseWaterGroup.add(lotus);lilies.push({m:lotus,phase:rand(0,6.3),baseY:.2});
     }
   }
 })();
@@ -1277,11 +1774,11 @@ function terrainH(x,z){
       }
       var m=new THREE.Mesh(displaced(w,h),mat);
       m.position.set(Math.cos(a)*r,h/2-7,Math.sin(a)*r);
-      m.rotation.y=rand(0,3);scene.add(m);
+      m.rotation.y=rand(0,3);farMountainGroup.add(m);
       if(snow){
         var s=new THREE.Mesh(displaced(w*.3,h*.27),snowMat);
         s.position.set(m.position.x,h-7-h*.135,m.position.z);
-        s.rotation.y=m.rotation.y;scene.add(s);
+        s.rotation.y=m.rotation.y;farMountainGroup.add(s);
       }
     }
   }
@@ -1322,7 +1819,7 @@ function scatter(n,minR,maxR,soft,spacing){
 function instanced(geo,mat,pts,place,shadow,parent){
   var im=new THREE.InstancedMesh(geo,mat,pts.length);
   pts.forEach(function(p,i){place(p);dummy.updateMatrix();im.setMatrixAt(i,dummy.matrix)});
-  im.castShadow=shadow!==false;im.receiveShadow=true;(parent||scene).add(im);return im;
+  im.castShadow=shadow!==false;im.receiveShadow=true;(parent||baseNatureGroup).add(im);return im;
 }
 (function vegetation(){
   var tmpC=new THREE.Color();
@@ -1623,7 +2120,7 @@ function roofTier(parent,y,w){
   return r;
 }
 (function pagoda(){
-  var g=new THREE.Group();var gy=terrainH(0,-34);g.position.set(0,gy,-34);scene.add(g);
+  var g=new THREE.Group();var gy=terrainH(0,-34);g.position.set(0,gy,-34);baseVillageGroup.add(g);
   box(15,1.2,15,MAT.stone,0,.6,0,g);
   box(11,.8,11,MAT.stone,0,1.55,0,g);
   var widths=[8.6,6.8,5.0],y=1.95;
@@ -1647,7 +2144,7 @@ function roofTier(parent,y,w){
   for(var i=0;i<4;i++)box(4.4,.32,1.1,MAT.stone,0,.16+i*.32,8.6-i*1.05,g);
 })();
 (function gate(){
-  var g=new THREE.Group();g.position.set(0,terrainH(0,10),10);scene.add(g);
+  var g=new THREE.Group();g.position.set(0,terrainH(0,10),10);baseVillageGroup.add(g);
   [-3.4,3.4].forEach(function(x){
     var p=new THREE.Mesh(new THREE.CylinderGeometry(.42,.5,7.4,10),MAT.red);
     p.position.set(x,3.7,0);p.castShadow=true;g.add(p);
@@ -1667,7 +2164,7 @@ function roofTier(parent,y,w){
 /* ================= Quầy shop Bách Bảo Các ================= */
 var SHOP_POS={x:7.6,z:13.2};
 (function shopStall(){
-  var g=new THREE.Group();
+  var g=new THREE.Group();shopGroup=g;
   g.position.set(SHOP_POS.x,terrainH(SHOP_POS.x,SHOP_POS.z),SHOP_POS.z);
   g.rotation.y=-.62; /* mặt quầy hướng ra đường đá và điểm xuất phát */
   scene.add(g);
@@ -1760,13 +2257,13 @@ var SHOP_POS={x:7.6,z:13.2};
     [-3.6,3.6].forEach(function(x){
       var y=terrainH(x,z);
       var pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.11,2.5,6),MAT.wood);
-      pole.position.set(x,y+1.25,z);pole.castShadow=true;scene.add(pole);
-      var lamp=box(.5,.62,.5,MAT.glow,x,y+2.75,z);lamp.castShadow=false;
+      pole.position.set(x,y+1.25,z);pole.castShadow=true;baseVillageGroup.add(pole);
+      var lamp=box(.5,.62,.5,MAT.glow,x,y+2.75,z,baseVillageGroup);lamp.castShadow=false;
       var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:spriteTex,color:0xffc978,
         transparent:true,opacity:.42,depthWrite:false,blending:THREE.AdditiveBlending}));
-      halo.scale.set(2.1,2.1,1);halo.position.set(x,y+2.75,z);scene.add(halo);
+      halo.scale.set(2.1,2.1,1);halo.position.set(x,y+2.75,z);baseVillageGroup.add(halo);
       var cap=new THREE.Mesh(new THREE.ConeGeometry(.55,.4,4),MAT.roof);
-      cap.position.set(x,y+3.25,z);cap.rotation.y=Math.PI/4;scene.add(cap);
+      cap.position.set(x,y+3.25,z);cap.rotation.y=Math.PI/4;baseVillageGroup.add(cap);
     });
   }
 })();
@@ -1778,19 +2275,19 @@ var SHOP_POS={x:7.6,z:13.2};
   slabs.forEach(function(p){p.y=terrainH(p.x,p.z)});
   instanced(new THREE.CylinderGeometry(.88,.98,.14,9),MAT.stone,slabs,function(p){
     dummy.position.set(p.x,p.y+.05,p.z);dummy.scale.set(p.s,1,p.s*.82);
-    dummy.rotation.set(0,p.rot,0)},false);
+    dummy.rotation.set(0,p.rot,0)},false,baseVillageGroup);
   /* Banners hanging from the gate beam */
   var gateY=terrainH(0,10);
   [-2.45,2.45].forEach(function(x,i){
     var geo=new THREE.PlaneGeometry(.95,2.7,1,6);geo.translate(0,-1.35,0);
     var b=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:TEX.banner,
       side:THREE.DoubleSide,roughness:.85}));
-    b.position.set(x,gateY+6.0,10.55);b.castShadow=true;scene.add(b);
+    b.position.set(x,gateY+6.0,10.55);b.castShadow=true;baseVillageGroup.add(b);
     banners.push({m:b,phase:i*1.9});
   });
   /* Stone lanterns flanking the path */
   [[-4.6,5],[4.6,5],[-4.6,-15],[4.6,-15]].forEach(function(c){
-    var y=terrainH(c[0],c[1]),g=new THREE.Group();g.position.set(c[0],y,c[1]);scene.add(g);
+    var y=terrainH(c[0],c[1]),g=new THREE.Group();g.position.set(c[0],y,c[1]);baseVillageGroup.add(g);
     box(.9,.35,.9,MAT.stone,0,.17,0,g);
     var pillar=new THREE.Mesh(new THREE.CylinderGeometry(.17,.22,1.15,8),MAT.stone);
     pillar.position.y=.92;pillar.castShadow=true;g.add(pillar);
@@ -1819,7 +2316,7 @@ var islands=[];
   var grassTopTex=TEX.grassDetail.clone();grassTopTex.repeat.set(3,3);grassTopTex.needsUpdate=true;
   var grassMat=new THREE.MeshStandardMaterial({color:0x6fae52,map:grassTopTex,roughness:.95});
   [[-58,38,-80,9],[64,45,-58,11],[-74,49,6,8],[36,55,-108,13]].forEach(function(cfg,idx){
-    var g=new THREE.Group();g.position.set(cfg[0],cfg[1],cfg[2]);scene.add(g);
+    var g=new THREE.Group();g.position.set(cfg[0],cfg[1],cfg[2]);baseIslandGroup.add(g);
     var r=cfg[3];
     var top=new THREE.Mesh(new THREE.CylinderGeometry(r,r*.8,1.7,11),
       [rockMat,grassMat,rockMat]);
@@ -1890,14 +2387,11 @@ function buildSakuraForest(){
   var pts=[],guard=0,target=GFX.software?15:26;
   while(pts.length<target&&guard++<9000){
     var a=rand(0,Math.PI*2),r=rand(20,90),x=Math.cos(a)*r,z=Math.sin(a)*r;
-    if(dist2D(x,z,POND.x,POND.z)<POND.r+3)continue;
+    if(mapPointBlocked(2,x,z,1.6,true))continue;
     var crowded=false;
     for(var ti=0;ti<pts.length;ti++)
       if(dist2D(x,z,pts[ti].x,pts[ti].z)<11.5){crowded=true;break}
     if(crowded)continue;
-    if(Math.abs(x)<5.5&&z>-44&&z<26)continue;          /* lối đi sơn môn */
-    if(dist2D(x,z,0,-34)<14)continue;                  /* tháp chùa */
-    if(dist2D(x,z,0,16)<11)continue;                   /* điểm xuất phát */
     if(dist2D(x,z,MOTHER.x,MOTHER.z)<17)continue;      /* sân Mẫu Thụ */
     if(terrainH(x,z)>10)continue;
     pts.push({x:x,z:z,y:terrainH(x,z),s:rand(.72,1.18),rot:rand(0,Math.PI*2)});
@@ -1977,7 +2471,7 @@ function buildSakuraForest(){
   });
   for(var ci2=0;ci2<(GFX.software?60:130);ci2++){
     var ca2=rand(0,Math.PI*2),cr=rand(6,88),cx=Math.cos(ca2)*cr,cz=Math.sin(ca2)*cr;
-    if(dist2D(cx,cz,POND.x,POND.z)<POND.r+1||terrainH(cx,cz)>10)continue;
+    if(mapPointBlocked(2,cx,cz,-2,true)||terrainH(cx,cz)>10)continue;
     carpets.push({x:cx,z:cz,y:terrainH(cx,cz),s:rand(1.2,3.2),rot:rand(0,6.3)});
   }
   for(var mi=0;mi<16;mi++){
@@ -1998,8 +2492,7 @@ function buildSakuraForest(){
   guard=0;
   while(bushes.length<(GFX.software?13:24)&&guard++<4000){
     var ba2=rand(0,Math.PI*2),br=rand(8,88),bx=Math.cos(ba2)*br,bz=Math.sin(ba2)*br;
-    if(dist2D(bx,bz,POND.x,POND.z)<POND.r+2||terrainH(bx,bz)>10)continue;
-    if(Math.abs(bx)<4&&bz>-44&&bz<26)continue;
+    if(mapPointBlocked(2,bx,bz,1,true)||terrainH(bx,bz)>10)continue;
     bushes.push({x:bx,z:bz,y:terrainH(bx,bz),s:rand(.6,1.3),rot:rand(0,6.3)});
   }
   var bushIm=instanced(new THREE.IcosahedronGeometry(.8,1),
@@ -2012,7 +2505,7 @@ function buildSakuraForest(){
   var dots=[];
   for(var di=0;di<(GFX.software?120:260);di++){
     var da=rand(0,Math.PI*2),dr=rand(4,86),dx=Math.cos(da)*dr,dz=Math.sin(da)*dr;
-    if(dist2D(dx,dz,POND.x,POND.z)<POND.r+.5||terrainH(dx,dz)>10)continue;
+    if(mapPointBlocked(2,dx,dz,-1,true)||terrainH(dx,dz)>10)continue;
     dots.push({x:dx,z:dz,y:terrainH(dx,dz),s:rand(.7,1.5),rot:rand(0,6.3)});
   }
   var dotIm=instanced(new THREE.IcosahedronGeometry(.16,1),
@@ -2132,7 +2625,7 @@ function buildSakuraForest(){
 var STAGE_DEFS={
   1:{name:'Thanh Vân Sơn',need:10,label:'yêu thú',
     hunt:'Tiêu diệt yêu thú quanh Thanh Vân Sơn',
-    intro:'Yêu thú đang quấy nhiễu Thanh Vân Sơn',
+    intro:'Làng sơn môn bên ao sen, suối, cầu đá, ruộng lúa và thác nước đang bị yêu thú quấy nhiễu',
     done:'Thanh Vân Sơn đã yên bình',
     bossName:'Cổ Thạch Ma Vương',bossType:'golem',
     types:['wolf','wolf','fox','wolf','fox','golem','wolf','fox','wolf','golem','fox','wolf'],
@@ -2148,7 +2641,7 @@ var STAGE_DEFS={
     summon:null,summonText:'',slam:{dist:11,cd:5.2,radius:7,dmg:30}},
   2:{name:'Rừng Anh Đào',need:14,label:'hoa yêu',
     hunt:'Tiêu diệt hoa yêu trong Rừng Anh Đào',
-    intro:'Hoa rơi đầy trời giữa rừng anh đào',
+    intro:'Làng hoa bên sông anh đào, cầu cong, trà quán và ruộng bậc thang chìm trong hoa rơi',
     done:'Rừng Anh Đào đã yên bình, hoa rơi trong nắng',
     bossName:'Anh Đào Hoa Hậu',bossType:'hoa',
     types:['hoa','buom','hoa','thu','buom','hoa','buom','thu','hoa','buom','hoa','thu'],
@@ -2165,7 +2658,7 @@ var STAGE_DEFS={
     slam:{dist:12.5,cd:5.6,radius:8.8,dmg:36}},
   3:{name:'Tuyết Vực Hàn Sơn',need:18,label:'hàn thú',
     hunt:'Tiêu diệt hàn thú giữa trời tuyết rơi',
-    intro:'Tuyết trắng phủ kín Hàn Sơn, băng tinh mọc khắp nơi',
+    intro:'Pháo đài tuyết bên hẻm núi, hồ đóng băng, nhà gỗ mái tuyết và thác băng',
     done:'Tuyết Vực Hàn Sơn đã yên bình, tuyết rơi lặng lẽ',
     bossName:'Hàn Băng Ma Vương',bossType:'hanbang',
     types:['tuyetlang','bangho','tuyetlang','hanbang','bangho','tuyetlang','bangho','hanbang','tuyetlang','bangho','tuyetlang','hanbang'],
@@ -2182,7 +2675,7 @@ var STAGE_DEFS={
     slam:{dist:13,cd:5.8,radius:9.2,dmg:44}},
   4:{name:'Hoả Diệm Dung Cốc',need:22,label:'hoả thú',
     hunt:'Tiêu diệt hoả thú quanh các hồ dung nham',
-    intro:'Dung nham sôi sục, tàn lửa bay đầy trời hoàng hôn',
+    intro:'Thị trấn thợ rèn trong miệng núi lửa, sông dung nham, cửa mỏ và xe chở quặng',
     done:'Hoả Diệm Dung Cốc đã nguội dần, tàn lửa thưa thớt',
     bossName:'Viêm Diệm Ma Vương',bossType:'dungnham',
     types:['hoalang','diemho','hoalang','dungnham','diemho','hoalang','diemho','dungnham','hoalang','diemho','hoalang','dungnham'],
@@ -2199,7 +2692,7 @@ var STAGE_DEFS={
     slam:{dist:13.5,cd:6.0,radius:9.6,dmg:56}},
   5:{name:'Cửu Thiên Vân Hải',need:27,label:'thiên binh và tiên nữ',
     hunt:'Vượt qua thiên binh và tiên nữ trên biển mây',
-    intro:'Biển mây vàng óng, cột ngọc và tiên quang khắp nơi',
+    intro:'Quần đảo trời nối bằng cầu vòm, cung điện mây, hồ tiên và bến thuyền bay',
     done:'Cửu Thiên Vân Hải mở rộng, tiên quang rực rỡ',
     bossName:'Cửu Thiên Huyền Nữ',bossType:'tiennu',
     types:['vandiep','tiennu','thienbinh','vandiep','tiennu','vandiep','thienbinh','tiennu','vandiep','tiennu','thienbinh','vandiep'],
@@ -2216,7 +2709,7 @@ var STAGE_DEFS={
     slam:{dist:14,cd:6.2,radius:10,dmg:68}},
   6:{name:'U Minh Quỷ Vực',need:32,label:'quỷ hồn',
     hunt:'Tiêu diệt quỷ hồn giữa sương tím U Minh',
-    intro:'Sương tím bao phủ Quỷ Vực, đèn quỷ chập chờn khắp nơi',
+    intro:'Thành trì ma bên sông đen, nghĩa địa, lăng mộ, hang quỷ và cầu xương',
     done:'U Minh Quỷ Vực đã lặng, sương tím tan dần',
     bossName:'U Minh Quỷ Vương',bossType:'diemla',
     types:['quylang','uhon','quylang','diemla','uhon','quylang','uhon','diemla','quylang','uhon','quylang','diemla'],
@@ -2233,7 +2726,7 @@ var STAGE_DEFS={
     slam:{dist:14.5,cd:6.4,radius:10.4,dmg:82}},
   7:{name:'Long Cung Thuỷ Phủ',need:38,label:'thuỷ tộc',
     hunt:'Tiêu diệt thuỷ tộc quanh Long Cung',
-    intro:'Long Cung chìm trong ánh ngọc bích, san hô và ngọc trai khắp nơi',
+    intro:'Quần đảo Long Cung với cảng, nhà sàn, thuyền, hải đăng và cung điện biển',
     done:'Long Cung Thuỷ Phủ đã yên, sóng ngọc lặng dần',
     bossName:'Đông Hải Long Vương',bossType:'longvuong',
     types:['giaolang','thuytien','giaolang','longvuong','thuytien','giaolang','thuytien','longvuong','giaolang','thuytien','giaolang','longvuong'],
@@ -2250,7 +2743,7 @@ var STAGE_DEFS={
     slam:{dist:15,cd:6.6,radius:10.8,dmg:98}},
   8:{name:'Thái Hư Tinh Hải',need:45,label:'tinh linh',
     hunt:'Tiêu diệt tinh linh giữa biển sao Thái Hư',
-    intro:'Biển sao vô tận, tinh thạch và hành tinh nhỏ lơ lửng khắp trời',
+    intro:'Đảo sao nối bằng cầu tinh thạch, đài thiên văn, hồ sao, rãnh hư không và hành tinh nhỏ',
     done:'Thái Hư Tinh Hải đã yên bình, sao trời rực rỡ',
     bossName:'Hỗn Độn Ma Thần',bossType:'hondong',
     types:['tinhlang','tinhlinh','tinhlang','hondong','tinhlinh','tinhlang','tinhlinh','hondong','tinhlang','tinhlinh','tinhlang','hondong'],
@@ -2289,23 +2782,21 @@ var stageGroups={},stageBeams={},stageBuilt={};
   scene.add(stageGroups[st]);
 });
 function stageScatter(n,lm,clear,spacing){
-  var pts=[],guard=0;
+  var stage=MAP_STAGE,pts=[],guard=0;
   while(pts.length<n&&guard++<n*90){
     var a=rand(0,Math.PI*2),r=rand(8,88),x=Math.cos(a)*r,z=Math.sin(a)*r;
-    if(dist2D(x,z,POND.x,POND.z)<POND.r+2.5)continue;
-    if(Math.abs(x)<5&&z>-44&&z<26)continue;
-    if(dist2D(x,z,0,-34)<13)continue;
-    if(dist2D(x,z,0,16)<12)continue;
-    if(dist2D(x,z,SHOP_POS.x,SHOP_POS.z)<9)continue;
+    if(mapPointBlocked(stage,x,z,1.3,true))continue;
     if(lm&&dist2D(x,z,lm.x,lm.z)<(clear||12))continue;
-    if(terrainH(x,z)>10.5)continue;
+    var y=terrainRawH(stage,x,z);
+    if(y>10.5)continue;
+    if((stage===5||stage===8)&&y<1.05)continue;
     if(spacing){
       var crowded=false;
       for(var ti=0;ti<pts.length;ti++)
         if(dist2D(x,z,pts[ti].x,pts[ti].z)<spacing){crowded=true;break}
       if(crowded)continue;
     }
-    pts.push({x:x,z:z,y:terrainH(x,z),s:rand(.7,1.3),h:rand(.7,1.9),
+    pts.push({x:x,z:z,y:y,s:rand(.7,1.3),h:rand(.7,1.9),
       rot:rand(0,Math.PI*2),pool:rand(1.6,4.2)});
   }
   return pts;
@@ -2382,19 +2873,7 @@ function buildStageOverlay(stage){
       new THREE.MeshStandardMaterial({color:0xf4fafd,roughness:.9}),pines,function(p){
       dummy.position.set(p.x,p.y+7.25*p.s,p.z);dummy.scale.setScalar(p.s);
       dummy.rotation.set(0,p.rot,0)},false,g);
-    /* Mặt hồ đóng băng */
-    var ice=new THREE.Mesh(new THREE.CircleGeometry(POND.r+1.3,44),
-      new THREE.MeshStandardMaterial({color:0xcfeaf8,transparent:true,opacity:.58,
-        roughness:.18,metalness:.08,depthWrite:false}));
-    ice.rotation.x=-Math.PI/2;ice.position.set(POND.x,.24,POND.z);
-    ice.renderOrder=2;g.add(ice);
-    [4.5,8,11.5].forEach(function(r){
-      var ring=new THREE.Mesh(new THREE.RingGeometry(r-.14,r+.14,44),
-        new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.42,
-          depthWrite:false,side:THREE.DoubleSide}));
-      ring.rotation.x=-Math.PI/2;ring.position.set(POND.x,.27,POND.z);
-      ring.renderOrder=3;g.add(ring);
-    });
+    /* Hồ băng riêng của màn 3 nằm trong nhóm bản đồ, không dùng ao màn 1. */
     /* Băng Tinh Đài */
     var iceMat=new THREE.MeshStandardMaterial({color:0x9fdcf5,emissive:0x2a7ab8,
       emissiveIntensity:.9,roughness:.2,metalness:.1,flatShading:true});
@@ -2745,6 +3224,1257 @@ function buildStageOverlay(stage){
   if(GFX.mode==='low')leafDetail.forEach(function(m){m.visible=false});
 }
 
+/* ================= Dựng công trình riêng cho từng bản đồ =================
+   Nhà, tường thành, cầu, cột, đá và cây của mỗi màn được gộp theo vật
+   liệu hoặc dùng InstancedMesh. Một bản đồ chỉ thêm vài chục lượt vẽ,
+   trong khi cảnh nền màn 1 bị ẩn ở màn 2-8, nên tổng tải không tăng. */
+var MAP_STYLES={
+ 1:{wall:0xf3e8d0,roof:0x33707c,wood:0x8a6844,stone:0x9aa2a6,accent:0xc04434,
+    glow:0xffc978,leaf:0x4d8f42,trunk:0x7a5a3c,rock:0x7d8894,crystal:0x37c8b4},
+ 2:{wall:0xfff0e4,roof:0x8a4a62,wood:0x9a6a52,stone:0xb8a49a,accent:0xd86a92,
+    glow:0xffc7da,leaf:0xf2a7c3,trunk:0x8a5f52,rock:0x9a8a84,crystal:0xff9ec4},
+ 3:{wall:0xe8eef2,roof:0x5a7a94,wood:0x6a5548,stone:0x8aa2b2,accent:0x3a7ab8,
+    glow:0xbfe6ff,leaf:0x2e5a66,trunk:0x5a4638,rock:0x7a94a8,crystal:0x9fdcf5},
+ 4:{wall:0x8a6a52,roof:0x4a3228,wood:0x5f4230,stone:0x6e5a4e,accent:0xd85a1e,
+    glow:0xffa04d,leaf:0x3a2a22,trunk:0x34241c,rock:0x4e3a32,crystal:0xff7a2e},
+ 5:{wall:0xfff6dc,roof:0x3a9a8a,wood:0xa8845c,stone:0xd8e2d2,accent:0xd8a83a,
+    glow:0xffe9a8,leaf:0x7ac49a,trunk:0x8a6a4c,rock:0xa8c4b2,crystal:0x9ff2e2},
+ 6:{wall:0x6e6282,roof:0x342c4e,wood:0x4a3e56,stone:0x5c5474,accent:0x8a5ac8,
+    glow:0x8affc8,leaf:0x3e3654,trunk:0x2e283e,rock:0x4a4262,crystal:0xb46bff},
+ 7:{wall:0xf2e8d2,roof:0x1a7a8a,wood:0x8a6a4c,stone:0x9ab8b0,accent:0xe86a7a,
+    glow:0xa8fff2,leaf:0x3a9a72,trunk:0x7a5c3e,rock:0x7a9a96,crystal:0x2ee6c8},
+ 8:{wall:0xc8bce4,roof:0x5a4396,wood:0x6a5496,stone:0x8a76b8,accent:0xd84ab8,
+    glow:0xffb8ec,leaf:0x8a6ac8,trunk:0x4a3a72,rock:0x5c4a8a,crystal:0xff6bd8}
+};
+var MAP_MATS={},MAP_WATER_MATS={};
+function mapMaterials(stage){
+  if(MAP_MATS[stage])return MAP_MATS[stage];
+  var s=MAP_STYLES[stage];
+  var mats={
+    wall:new THREE.MeshStandardMaterial({color:s.wall,map:MAT.cream.map,roughness:.9}),
+    roof:new THREE.MeshStandardMaterial({color:s.roof,map:MAT.roof.map,roughness:.58,flatShading:true}),
+    wood:new THREE.MeshStandardMaterial({color:s.wood,map:MAT.wood.map,roughness:.9}),
+    stone:new THREE.MeshStandardMaterial({color:s.stone,map:MAT.stone.map,roughness:1}),
+    rock:new THREE.MeshStandardMaterial({color:s.rock,map:rockTex(2,2),roughness:1,flatShading:true}),
+    accent:new THREE.MeshStandardMaterial({color:s.accent,map:MAT.wood.map,roughness:.62}),
+    dark:new THREE.MeshStandardMaterial({color:0x2a211c,roughness:.95}),
+    glow:new THREE.MeshStandardMaterial({color:s.glow,emissive:s.glow,emissiveIntensity:1.85,roughness:.5}),
+    gold:new THREE.MeshStandardMaterial({color:0xd9a94e,roughness:.32,metalness:.85}),
+    leaf:new THREE.MeshStandardMaterial({color:s.leaf,roughness:.94,flatShading:true}),
+    trunk:new THREE.MeshStandardMaterial({color:s.trunk,map:TEX.bark,roughness:1}),
+    crystal:new THREE.MeshStandardMaterial({color:s.crystal,emissive:s.crystal,
+      emissiveIntensity:1.15,roughness:.28,metalness:.08,flatShading:true}),
+    white:new THREE.MeshStandardMaterial({color:0xffffff,roughness:.82}),
+    sail:new THREE.MeshStandardMaterial({color:s.wall,side:THREE.DoubleSide,roughness:.88})
+  };
+  MAP_MATS[stage]=mats;return mats;
+}
+function mapWaterMaterial(stage){
+  if(MAP_WATER_MATS[stage])return MAP_WATER_MATS[stage];
+  var L=mapLayout(stage),bump=TEX.waterBump.clone();
+  bump.wrapS=bump.wrapT=THREE.RepeatWrapping;bump.repeat.set(7,7);
+  bump.needsUpdate=true;
+  var mat;
+  if(stage===3){
+    mat=new THREE.MeshStandardMaterial({color:L.water.color,transparent:true,
+      opacity:.68,roughness:.16,metalness:.08,emissive:L.water.emissive,
+      emissiveIntensity:.28,depthWrite:false});
+  }else if(stage===4){
+    mat=new THREE.MeshStandardMaterial({color:L.water.color,transparent:true,
+      opacity:L.water.opacity,roughness:.38,emissive:L.water.emissive,
+      emissiveIntensity:1.65,bumpMap:bump,bumpScale:1.1});
+  }else{
+    mat=new THREE.MeshPhysicalMaterial({color:L.water.color,transparent:true,
+      opacity:L.water.opacity,roughness:.07,metalness:0,clearcoat:.85,
+      clearcoatRoughness:.16,emissive:L.water.emissive,emissiveIntensity:.42,
+      bumpMap:bump,bumpScale:1.25,envMapIntensity:1.35});
+  }
+  mat.userData.bump=bump;
+  MAP_WATER_MATS[stage]=mat;return mat;
+}
+function addMapCollider(stage,x,z,r){
+  MAP_COLLIDERS[stage].push({x:x,z:z,r:r});
+}
+function prismGeo(w,h,d){
+  var A=[-w/2,0,-d/2],B=[w/2,0,-d/2],C=[0,h,-d/2],
+      D=[-w/2,0,d/2],E=[w/2,0,d/2],F=[0,h,d/2];
+  var faces=[[A,B,C],[E,D,F],[D,A,C],[D,C,F],[B,E,F],[B,F,C],[A,D,E],[A,E,B]];
+  var pos=[],uv=[];
+  faces.forEach(function(f){
+    f.forEach(function(v){pos.push(v[0],v[1],v[2]);uv.push((v[0]/w)+.5,(v[1]/h)+(v[2]/d)+.5)});
+  });
+  var g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));
+  g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(uv),2));
+  g.computeVertexNormals();return g;
+}
+function createMapBuilder(stage,group){
+  var batches={};
+  function add(key,mat,geo,x,y,z,rx,ry,rz,sx,sy,sz,shadow){
+    var g=geo.index?geo.toNonIndexed():geo;
+    if(g!==geo&&geo.dispose)geo.dispose();
+    var q=new THREE.Quaternion().setFromEuler(
+      new THREE.Euler(rx||0,ry||0,rz||0));
+    var m=new THREE.Matrix4().compose(
+      new THREE.Vector3(x,y,z),q,
+      new THREE.Vector3(sx==null?1:sx,sy==null?1:sy,sz==null?1:sz));
+    g.applyMatrix4(m);
+    /* Gộp theo vật liệu chứ không theo tên chi tiết: nhà, tường, cầu,
+       cột và đá dùng chung một mesh cho mỗi vật liệu, giảm mạnh số
+       lượt vẽ trên điện thoại. */
+    var batchKey=mat.uuid+'|'+(shadow!==false?'1':'0');
+    if(!batches[batchKey])batches[batchKey]={mat:mat,geos:[],shadow:shadow!==false};
+    batches[batchKey].geos.push(g);
+  }
+  function box(key,mat,w,h,d,x,y,z,ry,rz,rx){
+    add(key,mat,new THREE.BoxGeometry(w,h,d),x,y,z,rx||0,ry||0,rz||0);
+  }
+  function cyl(key,mat,rt,rb,h,seg,x,y,z,rx,ry,rz){
+    add(key,mat,new THREE.CylinderGeometry(rt,rb,h,seg||10),x,y,z,rx||0,ry||0,rz||0);
+  }
+  function cone(key,mat,r,h,seg,x,y,z,rx,ry,rz,sx,sy,sz){
+    add(key,mat,new THREE.ConeGeometry(r,h,seg||10),x,y,z,rx||0,ry||0,rz||0,sx,sy,sz);
+  }
+  function sphere(key,mat,r,x,y,z,sx,sy,sz,ry){
+    add(key,mat,new THREE.SphereGeometry(r,14,10),x,y,z,0,ry||0,0,sx,sy,sz);
+  }
+  function octa(key,mat,r,x,y,z,sx,sy,sz,ry){
+    add(key,mat,new THREE.OctahedronGeometry(r),x,y,z,0,ry||0,0,sx,sy,sz);
+  }
+  function torus(key,mat,r,tube,x,y,z,rx,ry,rz){
+    add(key,mat,new THREE.TorusGeometry(r,tube,8,22),x,y,z,rx||0,ry||0,rz||0);
+  }
+  function finish(){
+    Object.keys(batches).forEach(function(key){
+      var b=batches[key];
+      var merged=THREE.BufferGeometryUtils.mergeGeometries(b.geos,false);
+      b.geos.forEach(function(g){g.dispose()});
+      if(!merged)return;
+      var mesh=new THREE.Mesh(merged,b.mat);
+      mesh.castShadow=b.shadow;mesh.receiveShadow=true;
+      group.add(mesh);
+    });
+    batches={};
+  }
+  return {stage:stage,group:group,add:add,box:box,cyl:cyl,cone:cone,
+    sphere:sphere,octa:octa,torus:torus,finish:finish};
+}
+function localXZ(x,z,rot,ox,oz){
+  var c=Math.cos(rot),s=Math.sin(rot);
+  return [x+ox*c+oz*s,z-ox*s+oz*c];
+}
+function samplePolyline(pts,step){
+  var out=[];
+  for(var i=0;i<pts.length-1;i++){
+    var a=pts[i],b=pts[i+1];
+    var len=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    var n=Math.max(1,Math.ceil(len/step));
+    for(var j=0;j<n;j++){
+      var t=j/n;
+      out.push({x:lerp(a[0],b[0],t),z:lerp(a[1],b[1],t),
+        y:lerp(a.length>2?a[2]:0,b.length>2?b[2]:(a.length>2?a[2]:0),t),
+        dx:(b[0]-a[0])/(len||1),dz:(b[1]-a[1])/(len||1)});
+    }
+  }
+  var last=pts[pts.length-1],prev=pts[pts.length-2];
+  var ll=Math.hypot(last[0]-prev[0],last[1]-prev[1])||1;
+  out.push({x:last[0],z:last[1],y:last.length>2?last[2]:0,
+    dx:(last[0]-prev[0])/ll,dz:(last[1]-prev[1])/ll});
+  return out;
+}
+function ribbonMesh(stage,pts,width,mat,mode,uvScale){
+  var samples=samplePolyline(pts,3.6);
+  var pos=[],uv=[],idx=[],dist=0;
+  samples.forEach(function(p,i){
+    if(i>0)dist+=Math.hypot(p.x-samples[i-1].x,p.z-samples[i-1].z);
+    var nx=-p.dz,nz=p.dx;
+    [-1,1].forEach(function(side){
+      var x=p.x+nx*width/2*side,z=p.z+nz*width/2*side;
+      var y;
+      if(mode==='water'){
+        y=p.y+.035;
+        if(stage===1)y=Math.max(y,terrainRawH(stage,x,z)+.07);
+      }else{
+        y=terrainRawH(stage,x,z)+.09;
+        var deck=bridgeDeckH(stage,x,z);
+        if(deck>y)y=deck+.035;
+      }
+      pos.push(x,y,z);uv.push(side*.5+.5,dist/(uvScale||7));
+    });
+    if(i>0){
+      var a=(i-1)*2;
+      idx.push(a,a+1,a+2,a+1,a+3,a+2);
+    }
+  });
+  var geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));
+  geo.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(uv),2));
+  geo.setIndex(idx);geo.computeVertexNormals();
+  var mesh=new THREE.Mesh(geo,mat);
+  mesh.receiveShadow=mode!=='water';
+  mesh.renderOrder=mode==='water'?2:1;
+  return mesh;
+}
+function buildMapWater(stage,group,B,mats){
+  var L=mapLayout(stage),waterMat=mapWaterMaterial(stage);
+  if(stage===7){
+    var sea=new THREE.Mesh(new THREE.CircleGeometry(155,56),waterMat);
+    sea.rotation.x=-Math.PI/2;sea.position.y=.02;sea.renderOrder=2;
+    group.add(sea);
+  }
+  if(stage===5){
+    var cloudSea=new THREE.Mesh(new THREE.CircleGeometry(155,48),
+      new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.66,
+        roughness:1,depthWrite:false}));
+    cloudSea.rotation.x=-Math.PI/2;cloudSea.position.y=-.25;
+    cloudSea.renderOrder=1;group.add(cloudSea);
+  }
+  if(stage===8){
+    var voidSea=new THREE.Mesh(new THREE.CircleGeometry(155,48),
+      new THREE.MeshStandardMaterial({color:0x1c123e,transparent:true,opacity:.9,
+        roughness:.7,emissive:0x2a1460,emissiveIntensity:.5,depthWrite:false}));
+    voidSea.rotation.x=-Math.PI/2;voidSea.position.y=-.55;
+    voidSea.renderOrder=1;group.add(voidSea);
+  }
+  (L.channels||[]).forEach(function(ch){
+    if(stage===7){
+      var foamMat=new THREE.MeshBasicMaterial({color:0xd8fff6,transparent:true,
+        opacity:.34,depthWrite:false,side:THREE.DoubleSide});
+      group.add(ribbonMesh(stage,ch.pts,ch.w*.72,foamMat,'water',9));
+    }else if(stage===5){
+      var cloudMat=new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,
+        opacity:.78,roughness:1,depthWrite:false});
+      group.add(ribbonMesh(stage,ch.pts,ch.w*.96,cloudMat,'water',9));
+    }else if(stage===8){
+      var riftMat=new THREE.MeshBasicMaterial({color:0xb46bff,transparent:true,
+        opacity:.58,depthWrite:false,side:THREE.DoubleSide,
+        blending:THREE.AdditiveBlending});
+      group.add(ribbonMesh(stage,ch.pts,ch.w*.9,riftMat,'water',9));
+    }else{
+      group.add(ribbonMesh(stage,ch.pts,ch.w*.94,waterMat,'water',8));
+    }
+    /* Đá/băng/tinh thạch dọc bờ để sông không trông như vệt màu phẳng */
+    var shorePts=[];
+    samplePolyline(ch.pts,7).forEach(function(p,i){
+      if(i%2)return;
+      [-1,1].forEach(function(side){
+        if(Math.random()<.42)return;
+        var x=p.x-p.dz*(ch.w/2+.7)*side,z=p.z+p.dx*(ch.w/2+.7)*side;
+        if(Math.hypot(x,z)>94)return;
+        shorePts.push({x:x,z:z,y:Math.max(terrainRawH(stage,x,z),p.y-.15),
+          s:rand(.45,1.05),rot:rand(0,6.3)});
+      });
+    });
+    if(shorePts.length){
+      var shoreMat=stage===3?mats.crystal:stage===4?mats.rock:mats.stone;
+      instanced(new THREE.DodecahedronGeometry(.72,0),shoreMat,shorePts,function(p){
+        dummy.position.set(p.x,p.y+.18*p.s,p.z);
+        dummy.scale.set(p.s,p.s*.72,p.s);
+        dummy.rotation.set(0,p.rot,0)},true,group);
+    }
+  });
+  (L.lakes||[]).forEach(function(lake){
+    if(stage===1)return; /* ao sen nền đã có */
+    var lakeMesh=new THREE.Mesh(new THREE.CircleGeometry(lake.r+1.2,46),waterMat);
+    lakeMesh.rotation.x=-Math.PI/2;
+    lakeMesh.position.set(lake.x,lake.y,lake.z);
+    lakeMesh.renderOrder=2;group.add(lakeMesh);
+    [0.42,0.68,0.9].forEach(function(frac,i){
+      var ring=new THREE.Mesh(
+        new THREE.RingGeometry(lake.r*frac-.13,lake.r*frac+.13,46),
+        new THREE.MeshBasicMaterial({color:stage===4?0xffc94d:0xffffff,
+          transparent:true,opacity:stage===3?.42:.2,depthWrite:false,
+          side:THREE.DoubleSide}));
+      ring.rotation.x=-Math.PI/2;
+      ring.position.set(lake.x,lake.y+.035+i*.008,lake.z);
+      ring.renderOrder=3;group.add(ring);
+    });
+    if(stage===2||stage===5||stage===7){
+      var pads=[];
+      for(var i=0;i<14;i++){
+        var a=rand(0,6.3),r=rand(1.5,lake.r-2.4);
+        pads.push({x:lake.x+Math.cos(a)*r,z:lake.z+Math.sin(a)*r,
+          y:lake.y+.045,s:rand(.55,1.05),rot:rand(0,6.3)});
+      }
+      instanced(new THREE.CircleGeometry(.72,12),mats.leaf,pads,function(p){
+        dummy.position.set(p.x,p.y,p.z);dummy.scale.setScalar(p.s);
+        dummy.rotation.set(-Math.PI/2,0,p.rot)},false,group);
+    }
+  });
+}
+function buildMapBridge(stage,B,mats,b,style){
+  var deckMat=style==='stone'?mats.stone:style==='bone'?mats.white:
+    style==='crystal'?mats.crystal:mats.wood;
+  var railMat=style==='bone'?mats.white:style==='crystal'?mats.accent:mats.accent;
+  var segs=9;
+  for(var i=0;i<segs;i++){
+    var t0=-1+2*i/segs,t1=-1+2*(i+1)/segs,tm=(t0+t1)/2;
+    var lz=tm*b.len/2;
+    var y=b.baseY+.28+(b.h||.9)*(1-tm*tm);
+    var slope=-(b.h||.9)*2*tm/(b.len/2);
+    var p=localXZ(b.x,b.z,b.rot,0,lz);
+    var deckGeo=new THREE.BoxGeometry(b.w,.3,b.len/segs+.22);
+    deckGeo.rotateX(Math.atan(slope));
+    B.add('bridgeDeck',deckMat,deckGeo,p[0],y,p[1],0,b.rot,0);
+    [-1,1].forEach(function(side){
+      var rp=localXZ(b.x,b.z,b.rot,side*(b.w/2-.18),lz);
+      var railGeo=new THREE.BoxGeometry(.16,.16,b.len/segs+.18);
+      railGeo.rotateX(Math.atan(slope));
+      B.add('bridgeRail',railMat,railGeo,rp[0],y+.92,rp[1],0,b.rot,0);
+      if(i%2===0)
+        B.cyl('bridgePost',railMat,.09,.11,.95,7,rp[0],y+.48,rp[1]);
+    });
+  }
+  [-.72,0,.72].forEach(function(frac){
+    var lz=frac*b.len/2;
+    var deckY=b.baseY+.28+(b.h||.9)*(1-frac*frac);
+    [-1,1].forEach(function(side){
+      var p=localXZ(b.x,b.z,b.rot,side*(b.w/2-.45),lz);
+      var groundY=terrainRawH(stage,p[0],p[1]);
+      var bottom=Math.min(groundY,b.baseY-1.4);
+      var h=Math.max(1,deckY-bottom);
+      B.cyl('bridgePier',mats.stone,.34,.46,h,9,p[0],bottom+h/2,p[1]);
+    });
+  });
+  [-1,1].forEach(function(end){
+    [-1,1].forEach(function(side){
+      var p=localXZ(b.x,b.z,b.rot,side*(b.w/2+.25),end*(b.len/2+.25));
+      var y=terrainRawH(stage,p[0],p[1]);
+      B.cyl('bridgeLampPost',mats.wood,.09,.12,2.5,7,p[0],y+1.25,p[1]);
+      B.box('bridgeLamp',mats.glow,.42,.52,.42,p[0],y+2.68,p[1],b.rot);
+      B.cone('bridgeLampCap',mats.roof,.55,.42,4,p[0],y+3.12,p[1],0,b.rot+Math.PI/4,0);
+    });
+  });
+}
+function buildMapFields(stage,group,B,mats){
+  var L=mapLayout(stage);
+  (L.fields||[]).forEach(function(f,fi){
+    var cy=f.y==null?terrainRawH(stage,f.x,f.z):f.y;
+    /* Bờ ruộng/bậc thang giữ đất */
+    [[0,-f.d/2,f.w,.55],[0,f.d/2,f.w,.55]].forEach(function(e){
+      var p=localXZ(f.x,f.z,f.rot||0,e[0],e[1]);
+      B.box('fieldBank',mats.stone,e[2],.55,e[3],p[0],cy+.12,p[1],f.rot||0);
+    });
+    [[-f.w/2,0],[f.w/2,0]].forEach(function(e){
+      var p=localXZ(f.x,f.z,f.rot||0,e[0],e[1]);
+      B.box('fieldBank',mats.stone,.55,.55,f.d,p[0],cy+.12,p[1],f.rot||0);
+    });
+    var rows=[];
+    var cols=Math.max(5,Math.floor(f.w/2.1)),lines=Math.max(4,Math.floor(f.d/2.2));
+    for(var ix=0;ix<cols;ix++)for(var iz=0;iz<lines;iz++){
+      var ox=-f.w/2+1.2+ix*(f.w-2.4)/(cols-1)+rand(-.22,.22);
+      var oz=-f.d/2+1.1+iz*(f.d-2.2)/(lines-1)+rand(-.22,.22);
+      var p=localXZ(f.x,f.z,f.rot||0,ox,oz);
+      rows.push({x:p[0],z:p[1],y:terrainRawH(stage,p[0],p[1]),
+        s:rand(.72,1.18),rot:rand(0,6.3)});
+    }
+    var cropGeo=stage===8?new THREE.OctahedronGeometry(.34):
+      stage===4?new THREE.ConeGeometry(.3,.85,6):
+      new THREE.ConeGeometry(.34,.95,7);
+    cropGeo.translate(0,.42,0);
+    var cropMat=stage===4||stage===8?mats.crystal:
+      stage===3?mats.white:stage===6?mats.trunk:mats.leaf;
+    var im=instanced(cropGeo,cropMat,rows,function(p){
+      dummy.position.set(p.x,p.y+.04,p.z);
+      dummy.scale.set(p.s,p.s*rand(.85,1.35),p.s);
+      dummy.rotation.set(rand(-.08,.08),p.rot,rand(-.08,.08))},false,group);
+    var c=new THREE.Color();
+    rows.forEach(function(p,i){
+      c.set(MAP_STYLES[stage].leaf).offsetHSL(rand(-.025,.025),0,rand(-.06,.1));
+      im.setColorAt(i,c);
+    });
+    if(im.instanceColor)im.instanceColor.needsUpdate=true;
+    if(stage===1||stage===2||stage===7){
+      var sheet=new THREE.Mesh(new THREE.PlaneGeometry(f.w-1,f.d-1),
+        new THREE.MeshPhysicalMaterial({color:mapLayout(stage).water.color,
+          transparent:true,opacity:.34,roughness:.08,depthWrite:false}));
+      sheet.rotation.x=-Math.PI/2;sheet.rotation.z=-(f.rot||0);
+      sheet.position.set(f.x,cy+.16,f.z);sheet.renderOrder=1;group.add(sheet);
+    }
+  });
+}
+function buildPathLanterns(stage,group,mats){
+  var L=mapLayout(stage),posts=[],lamps=[],caps=[];
+  (L.paths||[]).forEach(function(path,pi){
+    var samples=samplePolyline(path.pts,13);
+    samples.forEach(function(p,i){
+      if(i===0||i===samples.length-1)return;
+      var side=(i+pi)%2?1:-1;
+      var x=p.x-p.dz*(path.w/2+1.15)*side;
+      var z=p.z+p.dx*(path.w/2+1.15)*side;
+      if(Math.hypot(x,z)>92||mapPointBlocked(stage,x,z,-1.2,false))return;
+      var y=terrainRawH(stage,x,z);
+      posts.push({x:x,z:z,y:y,s:1,rot:rand(0,6.3)});
+      lamps.push({x:x,z:z,y:y+2.55,s:1,rot:rand(0,6.3)});
+      caps.push({x:x,z:z,y:y+3.02,s:1,rot:Math.PI/4});
+    });
+  });
+  if(!posts.length)return;
+  instanced(new THREE.CylinderGeometry(.08,.12,2.5,7),mats.wood,posts,function(p){
+    dummy.position.set(p.x,p.y+1.25,p.z);dummy.scale.setScalar(1);
+    dummy.rotation.set(0,p.rot,0)},true,group);
+  instanced(new THREE.BoxGeometry(.46,.58,.46),mats.glow,lamps,function(p){
+    dummy.position.set(p.x,p.y,p.z);dummy.scale.setScalar(1);
+    dummy.rotation.set(0,p.rot,0)},false,group);
+  instanced(new THREE.ConeGeometry(.58,.44,4),mats.roof,caps,function(p){
+    dummy.position.set(p.x,p.y,p.z);dummy.scale.setScalar(1);
+    dummy.rotation.set(0,p.rot,0)},true,group);
+}
+function mapScatterPoints(stage,n,spacing,minH,maxH){
+  var pts=[],guard=0;
+  while(pts.length<n&&guard++<n*110){
+    var a=rand(0,Math.PI*2),r=rand(12,90);
+    var x=Math.cos(a)*r,z=Math.sin(a)*r;
+    if(mapPointBlocked(stage,x,z,1.5,true))continue;
+    var y=terrainRawH(stage,x,z);
+    if(y<minH||y>maxH)continue;
+    var slope=Math.abs(terrainRawH(stage,x+1.4,z)-y)+
+      Math.abs(terrainRawH(stage,x,z+1.4)-y);
+    if(slope>1.25)continue;
+    var crowded=false;
+    for(var i=0;i<pts.length;i++)
+      if(dist2D(x,z,pts[i].x,pts[i].z)<spacing){crowded=true;break}
+    if(crowded)continue;
+    pts.push({x:x,z:z,y:y,s:rand(.72,1.22),rot:rand(0,Math.PI*2)});
+  }
+  return pts;
+}
+function buildMapVegetation(stage,group,mats){
+  var treeCount=[0,8,14,10,12,12,14,14][stage-1]||12;
+  var minH=stage===5||stage===8?1.1:stage===7?.45:-1;
+  var trees=mapScatterPoints(stage,treeCount,11.5,minH,10.5);
+  if(trees.length){
+    instanced(new THREE.CylinderGeometry(.15,.38,3.7,8),mats.trunk,trees,function(p){
+      dummy.position.set(p.x,p.y+1.85*p.s,p.z);dummy.scale.setScalar(p.s);
+      dummy.rotation.set(rand(-.035,.035),p.rot,rand(-.035,.035))},true,group);
+    if(stage===3||stage===4||stage===6){
+      [[2.15,3.1,3.2],[1.68,2.7,4.8],[1.15,2.2,6.1]].forEach(function(L){
+        instanced(new THREE.ConeGeometry(L[0],L[1],11),mats.leaf,trees,function(p){
+          dummy.position.set(p.x,p.y+L[2]*p.s,p.z);dummy.scale.setScalar(p.s);
+          dummy.rotation.set(0,p.rot,0)},true,group);
+      });
+      if(stage===3)
+        instanced(new THREE.ConeGeometry(.55,1.05,9),mats.white,trees,function(p){
+          dummy.position.set(p.x,p.y+7.05*p.s,p.z);dummy.scale.setScalar(p.s);
+          dummy.rotation.set(0,p.rot,0)},false,group);
+    }else if(stage===7){
+      /* Cọ biển: tán lá xòe thành các phiến cong quanh ngọn */
+      var fronds=[];
+      trees.forEach(function(p){
+        for(var i=0;i<7;i++){
+          var a=p.rot+i/7*Math.PI*2;
+          fronds.push({x:p.x+Math.cos(a)*1.25*p.s,y:p.y+4.15*p.s,
+            z:p.z+Math.sin(a)*1.25*p.s,s:p.s,rot:-a,tilt:.72});
+        }
+      });
+      instanced(new THREE.ConeGeometry(.42,3.1,6),mats.leaf,fronds,function(p){
+        dummy.position.set(p.x,p.y,p.z);dummy.scale.set(p.s,p.s,p.s*.42);
+        dummy.rotation.set(p.tilt,p.rot,0)},true,group);
+      instanced(new THREE.SphereGeometry(.34,10,8),mats.accent,trees,function(p){
+        dummy.position.set(p.x,p.y+3.75*p.s,p.z);dummy.scale.setScalar(p.s);
+        dummy.rotation.set(0,p.rot,0)},false,group);
+    }else{
+      [[0,5,0,2.05],[1.15,4.25,.45,1.38],[-1.05,4.45,-.4,1.28]].forEach(function(C){
+        instanced(new THREE.IcosahedronGeometry(C[3],1),mats.leaf,trees,function(p){
+          var q=localXZ(p.x,p.z,p.rot,C[0]*p.s,C[2]*p.s);
+          dummy.position.set(q[0],p.y+C[1]*p.s,q[1]);
+          dummy.scale.set(p.s,p.s*.76,p.s);dummy.rotation.set(0,p.rot,0)},true,group);
+      });
+      if(stage===8)
+        instanced(new THREE.OctahedronGeometry(.42),mats.crystal,trees,function(p){
+          dummy.position.set(p.x,p.y+6.65*p.s,p.z);
+          dummy.scale.set(p.s,p.s*1.7,p.s);dummy.rotation.set(0,p.rot,0)},false,group);
+    }
+  }
+  var rocks=mapScatterPoints(stage,GFX.software?12:22,7.5,minH-.4,11.5);
+  if(rocks.length){
+    var rockIm=instanced(new THREE.DodecahedronGeometry(.85,0),mats.rock,rocks,function(p){
+      dummy.position.set(p.x,p.y+.28*p.s,p.z);
+      dummy.scale.set(p.s*rand(.8,1.5),p.s*rand(.55,1.05),p.s*rand(.8,1.4));
+      dummy.rotation.set(rand(-.2,.2),p.rot,rand(-.2,.2))},true,group);
+    var rc=new THREE.Color();
+    rocks.forEach(function(p,i){
+      rc.set(MAP_STYLES[stage].rock).offsetHSL(0,0,rand(-.05,.08));
+      rockIm.setColorAt(i,rc);
+    });
+    if(rockIm.instanceColor)rockIm.instanceColor.needsUpdate=true;
+  }
+  var bushes=mapScatterPoints(stage,GFX.software?10:18,6.5,minH,10);
+  if(bushes.length)
+    instanced(new THREE.IcosahedronGeometry(.78,1),
+      stage===4||stage===8?mats.crystal:mats.leaf,bushes,function(p){
+        dummy.position.set(p.x,p.y+.42*p.s,p.z);
+        dummy.scale.set(p.s*rand(1,1.55),p.s*rand(.58,.92),p.s*rand(1,1.45));
+        dummy.rotation.set(0,p.rot,0)},true,group);
+}
+function buildMapHorizon(stage,group,mats){
+  if(stage===1)return;
+  var pts=[],count=stage===7?14:18;
+  for(var i=0;i<count;i++){
+    var a=i/count*Math.PI*2+rand(-.1,.1),r=rand(122,154);
+    pts.push({x:Math.cos(a)*r,z:Math.sin(a)*r,
+      y:stage===5||stage===8?rand(-8,4):stage===7?-3:-7,
+      s:rand(.75,1.45),rot:rand(0,6.3)});
+  }
+  var mat=stage===2||stage===5?mats.leaf:stage===7?mats.rock:
+    stage===8?mats.crystal:mats.rock;
+  instanced(new THREE.ConeGeometry(24,52,9),mat,pts,function(p){
+    dummy.position.set(p.x,p.y+18*p.s,p.z);
+    dummy.scale.set(p.s,p.s*(stage===7?.42:1),p.s);
+    dummy.rotation.set(0,p.rot,0)},false,group);
+  if(stage===3||stage===8)
+    instanced(new THREE.ConeGeometry(7.5,15,9),mats.white,pts,function(p){
+      dummy.position.set(p.x,p.y+39*p.s,p.z);dummy.scale.setScalar(p.s);
+      dummy.rotation.set(0,p.rot,0)},false,group);
+}
+
+function mapHouse(B,mats,stage,x,z,rot,w,d,h,opts){
+  opts=opts||{};
+  var y=terrainRawH(stage,x,z);
+  function P(ox,oz){return localXZ(x,z,rot,ox,oz)}
+  var p;
+  B.box('houseBase',mats.stone,w+.8,.62,d+.8,x,y+.28,z,rot);
+  B.box('houseWall',opts.wallMat||mats.wall,w,h,d,x,y+.58+h/2,z,rot);
+  [[-w/2,-d/2],[w/2,-d/2],[-w/2,d/2],[w/2,d/2]].forEach(function(c){
+    p=P(c[0],c[1]);
+    B.cyl('housePost',mats.wood,.14,.17,h+.25,7,p[0],y+.58+h/2,p[1]);
+  });
+  p=P(0,d/2+.06);
+  B.box('houseDoor',mats.dark,1.05,1.95,.14,p[0],y+1.48,p[1],rot);
+  B.box('houseDoorFrame',mats.accent,1.3,.18,.18,p[0],y+2.52,p[1],rot);
+  [-w/4,w/4].forEach(function(ox){
+    p=P(ox,d/2+.07);
+    B.box('houseWindow',mats.glow,.82,.82,.12,p[0],y+.58+h*.58,p[1],rot);
+    B.box('houseWindowBar',mats.wood,.9,.1,.15,p[0],y+.58+h*.58,p[1],rot);
+  });
+  var roofH=opts.roofH||Math.max(1.35,w*.34);
+  if(opts.roof==='dome'){
+    B.sphere('houseDome',mats.roof,w*.62,x,y+.58+h,z,1,.62,1,rot);
+    B.octa('houseFinial',mats.crystal,.34,x,y+.58+h+w*.42,z,1,1.7,1,rot);
+  }else if(opts.roof==='hip'){
+    B.cone('houseRoof',mats.roof,w*.78,roofH,4,x,y+.58+h+roofH/2,z,
+      0,rot+Math.PI/4,0,1.28,1,(d/w)*1.28);
+    B.box('houseEave',mats.roof,w+1.15,.2,d+1.15,x,y+.58+h+.08,z,rot);
+  }else{
+    B.add('houseRoof',mats.roof,prismGeo(w+1.15,roofH,d+1.15),
+      x,y+.58+h,z,0,rot,0);
+    p=P(0,0);
+    B.cyl('houseRidge',mats.accent,.13,.13,d+1.25,7,p[0],y+.58+h+roofH+.05,p[1],
+      Math.PI/2,rot,0);
+  }
+  if(opts.chimney){
+    p=P(w*.28,-d*.18);
+    B.box('houseChimney',mats.stone,.62,1.7,.62,p[0],y+.58+h+roofH*.72,p[1],rot);
+    B.box('houseChimneyCap',mats.dark,.82,.22,.82,p[0],y+1.45+h+roofH*.72,p[1],rot);
+  }
+  if(opts.porch){
+    p=P(0,d/2+1.05);
+    B.box('housePorch',mats.wood,w*.82,.22,2.1,p[0],y+.62,p[1],rot);
+    [-w*.34,w*.34].forEach(function(ox){
+      var q=P(ox,d/2+1.85);
+      B.cyl('housePorchPost',mats.wood,.1,.12,2.25,7,q[0],y+1.72,q[1]);
+    });
+    p=P(0,d/2+1.05);
+    B.add('housePorchRoof',mats.roof,prismGeo(w*.9,.72,2.45),
+      p[0],y+2.82,p[1],0,rot,0);
+  }
+  if(opts.stilts){
+    [[-w/2+.4,-d/2+.4],[w/2-.4,-d/2+.4],[-w/2+.4,d/2-.4],[w/2-.4,d/2-.4]]
+    .forEach(function(c){
+      p=P(c[0],c[1]);
+      B.cyl('houseStilt',mats.wood,.14,.18,2.2,7,p[0],y-.35,p[1]);
+    });
+  }
+  addMapCollider(stage,x,z,Math.max(w,d)*.54);
+  return y;
+}
+function mapTower(B,mats,stage,x,z,rot,r,h,opts){
+  opts=opts||{};
+  var y=terrainRawH(stage,x,z);
+  B.cyl('towerBase',mats.stone,r+.55,r+.85,1,12,x,y+.45,z);
+  B.cyl('towerWall',opts.wallMat||mats.wall,r,r*1.12,h,12,x,y+.9+h/2,z);
+  B.cyl('towerRing',mats.accent,r+.28,r+.28,.38,12,x,y+.9+h*.58,z);
+  for(var i=0;i<6;i++){
+    var a=rot+i/6*Math.PI*2;
+    B.box('towerWindow',mats.glow,.48,.72,.14,
+      x+Math.cos(a)*(r+.04),y+.9+h*.72,z+Math.sin(a)*(r+.04),-a+Math.PI/2);
+  }
+  if(opts.flat){
+    B.cyl('towerTop',mats.stone,r+.55,r+.55,.45,12,x,y+1.12+h,z);
+    for(var j=0;j<10;j++){
+      var ba=j/10*Math.PI*2;
+      B.box('towerMerlon',mats.stone,.62,.72,.42,
+        x+Math.cos(ba)*(r+.34),y+1.68+h,z+Math.sin(ba)*(r+.34),-ba);
+    }
+  }else{
+    B.cone('towerRoof',mats.roof,r+1.05,Math.max(1.7,r*1.05),12,
+      x,y+.9+h+Math.max(1.7,r*1.05)/2,z);
+    B.octa('towerFinial',mats.crystal,.34,x,y+1.25+h+Math.max(1.7,r*1.05),z,1,1.8,1,rot);
+  }
+  addMapCollider(stage,x,z,r+.55);
+  return y;
+}
+function mapWall(B,mats,stage,x1,z1,x2,z2,h,opts){
+  opts=opts||{};
+  var len=Math.hypot(x2-x1,z2-z1),rot=Math.atan2(x2-x1,z2-z1);
+  var segs=Math.max(2,Math.ceil(len/5));
+  for(var i=0;i<segs;i++){
+    var t=(i+.5)/segs,x=lerp(x1,x2,t),z=lerp(z1,z2,t);
+    var y=terrainRawH(stage,x,z);
+    B.box('wall',opts.mat||mats.stone,1.25,h,len/segs+.18,x,y+h/2-.25,z,rot);
+    B.box('wallCap',mats.roof,1.55,.32,len/segs+.22,x,y+h-.12,z,rot);
+    var merlons=Math.max(2,Math.floor(len/segs/1.35));
+    for(var j=0;j<merlons;j++){
+      var mt=(j+.5)/merlons;
+      var mx=lerp(x1,x2,(i+mt)/segs),mz=lerp(z1,z2,(i+mt)/segs);
+      B.box('wallMerlon',opts.mat||mats.stone,1.34,.68,.72,
+        mx,terrainRawH(stage,mx,mz)+h+.32,mz,rot);
+    }
+  }
+  var colliders=Math.max(2,Math.ceil(len/2.6));
+  for(var k=0;k<=colliders;k++){
+    var ct=k/colliders;
+    addMapCollider(stage,lerp(x1,x2,ct),lerp(z1,z2,ct),1.02);
+  }
+}
+function mapGate(B,mats,stage,x,z,rot,scale,style){
+  scale=scale||1;
+  var y=terrainRawH(stage,x,z);
+  [-2.65,2.65].forEach(function(ox){
+    var p=localXZ(x,z,rot,ox*scale,0);
+    B.cyl('gatePillar',style==='stone'?mats.stone:mats.accent,
+      .34*scale,.42*scale,6.1*scale,10,p[0],y+3.05*scale,p[1]);
+    B.box('gateBase',mats.stone,1.15*scale,.65*scale,1.15*scale,
+      p[0],y+.3*scale,p[1],rot);
+    B.box('gateLamp',mats.glow,.48*scale,.62*scale,.48*scale,
+      p[0],y+4.35*scale,p[1],rot);
+    addMapCollider(stage,p[0],p[1],.62*scale);
+  });
+  B.box('gateBeam',style==='stone'?mats.stone:mats.accent,
+    7.9*scale,.58*scale,.78*scale,x,y+6.25*scale,z,rot);
+  B.box('gateBeam2',style==='stone'?mats.stone:mats.accent,
+    6.4*scale,.44*scale,.62*scale,x,y+5.05*scale,z,rot);
+  B.add('gateRoof',mats.roof,prismGeo(8.5*scale,1.05*scale,1.65*scale),
+    x,y+6.55*scale,z,0,rot+Math.PI/2,0);
+  var sign=localXZ(x,z,rot,0,.48*scale);
+  B.box('gateSign',mats.gold,1.65*scale,1.05*scale,.16*scale,
+    sign[0],y+5.62*scale,sign[1],rot);
+}
+function mapPavilion(B,mats,stage,x,z,rot,r,h){
+  var y=terrainRawH(stage,x,z);
+  B.cyl('pavilionBase',mats.stone,r+.8,r+1.1,.65,16,x,y+.3,z);
+  for(var i=0;i<6;i++){
+    var a=rot+i/6*Math.PI*2;
+    B.cyl('pavilionPost',mats.accent,.16,.2,h,8,
+      x+Math.cos(a)*r,y+.6+h/2,z+Math.sin(a)*r);
+  }
+  B.cyl('pavilionRail',mats.wood,r+.12,r+.12,.16,16,x,y+1.35,z);
+  B.cone('pavilionRoof',mats.roof,r+1.35,1.85,12,x,y+.6+h+.92,z);
+  B.cone('pavilionRoof2',mats.roof,r*.62,1.25,12,x,y+1.65+h+.62,z);
+  B.octa('pavilionCrystal',mats.crystal,.42,x,y+2.95+h,z,1,1.8,1,rot);
+  B.box('pavilionTable',mats.wood,1.7,.22,1.05,x,y+1.25,z,rot);
+  B.cyl('pavilionTableLeg',mats.wood,.16,.22,.65,8,x,y+.92,z);
+  addMapCollider(stage,x,z,r*.72);
+  return y;
+}
+function mapMarket(B,mats,stage,x,z,rot){
+  var y=terrainRawH(stage,x,z);
+  B.box('marketCounter',mats.wood,3.7,.95,1.25,x,y+.52,z,rot);
+  B.box('marketTop',mats.accent,4,.16,1.5,x,y+1.06,z,rot);
+  [[-1.7,-.72],[1.7,-.72],[-1.7,.72],[1.7,.72]].forEach(function(c){
+    var p=localXZ(x,z,rot,c[0],c[1]);
+    B.cyl('marketPost',mats.wood,.08,.1,2.75,7,p[0],y+1.38,p[1]);
+  });
+  B.add('marketCanopy',mats.accent,prismGeo(4.35,.78,2.25),
+    x,y+2.72,z,0,rot,0);
+  for(var i=0;i<5;i++){
+    var p=localXZ(x,z,rot,-1.35+i*.68,.18);
+    B.sphere('marketGoods',i%2?mats.crystal:mats.gold,.24,p[0],y+1.34,p[1],1,1.15,1,rot);
+  }
+  [-2.35,2.35].forEach(function(ox){
+    var p=localXZ(x,z,rot,ox,.25);
+    B.box('marketCrate',mats.wood,.82,.82,.82,p[0],y+.42,p[1],rot+rand(-.25,.25));
+  });
+  addMapCollider(stage,x,z,2.15);
+}
+function mapWell(B,mats,stage,x,z,rot){
+  var y=terrainRawH(stage,x,z);
+  B.cyl('wellRing',mats.stone,1.05,1.18,.95,14,x,y+.48,z);
+  B.torus('wellRim',mats.stone,1.02,.14,x,y+.98,z,Math.PI/2,0,0);
+  [-1.05,1.05].forEach(function(ox){
+    var p=localXZ(x,z,rot,ox,0);
+    B.cyl('wellPost',mats.wood,.1,.13,2.7,7,p[0],y+1.35,p[1]);
+  });
+  B.add('wellRoof',mats.roof,prismGeo(2.9,.85,1.7),x,y+2.68,z,0,rot,0);
+  B.cyl('wellBar',mats.wood,.09,.09,2.15,7,x,y+2.38,z,0,rot,Math.PI/2);
+  B.cyl('wellBucket',mats.wood,.3,.24,.48,9,x,y+1.55,z);
+  addMapCollider(stage,x,z,1.25);
+}
+function mapDock(B,mats,stage,x,z,rot,len){
+  var y=mapLayout(stage).water&&stage===7?.25:terrainRawH(stage,x,z)+.55;
+  var segs=Math.ceil(len/1.35);
+  for(var i=0;i<segs;i++){
+    var p=localXZ(x,z,rot,0,i*1.35);
+    B.box('dockPlank',mats.wood,2.65,.22,1.18,p[0],y,p[1],rot);
+    if(i%2===0)[-1.08,1.08].forEach(function(ox){
+      var q=localXZ(x,z,rot,ox,i*1.35);
+      B.cyl('dockPost',mats.wood,.12,.16,2.4,7,q[0],y-1.05,q[1]);
+    });
+  }
+  var end=localXZ(x,z,rot,0,len);
+  B.box('dockCrate',mats.wood,.9,.9,.9,end[0]-.65,y+.55,end[1],rot+.3);
+  B.cyl('dockBarrel',mats.wood,.42,.42,.95,10,end[0]+.72,y+.58,end[1]);
+  B.cyl('dockLampPost',mats.wood,.08,.11,2.5,7,end[0]+1.15,y+1.25,end[1]);
+  B.box('dockLamp',mats.glow,.42,.54,.42,end[0]+1.15,y+2.68,end[1],rot);
+}
+function mapBoat(group,mats,stage,x,z,rot,sky){
+  var g=new THREE.Group();
+  var y=sky?terrainRawH(stage,x,z)+2.2:mapLayout(stage).lakes[0].y+.18;
+  if(stage===7)y=.22;
+  g.position.set(x,y,z);g.rotation.y=rot;group.add(g);
+  var hull=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.45,5.8,10),mats.wood);
+  hull.rotation.x=Math.PI/2;hull.scale.set(1,1,.58);hull.position.y=.35;
+  hull.castShadow=true;g.add(hull);
+  var deck=new THREE.Mesh(new THREE.BoxGeometry(1.75,.18,4.9),mats.accent);
+  deck.position.y=.72;deck.castShadow=true;g.add(deck);
+  var prow=new THREE.Mesh(new THREE.ConeGeometry(.72,1.7,8),mats.accent);
+  prow.rotation.x=Math.PI/2;prow.position.set(0,.62,3.25);g.add(prow);
+  var mast=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,4.4,7),mats.wood);
+  mast.position.y=2.75;g.add(mast);
+  var sail=new THREE.Mesh(new THREE.PlaneGeometry(2.25,2.85,1,4),mats.sail);
+  sail.position.set(.62,3.05,-.15);sail.rotation.y=.18;g.add(sail);
+  var cabin=new THREE.Mesh(new THREE.BoxGeometry(1.45,1,1.7),mats.wall);
+  cabin.position.set(0,1.28,-1.55);cabin.castShadow=true;g.add(cabin);
+  var roof=new THREE.Mesh(prismGeo(1.85,.62,2.05),mats.roof);
+  roof.position.set(0,1.78,-1.55);g.add(roof);
+  var lamp=new THREE.Mesh(new THREE.BoxGeometry(.36,.46,.36),mats.glow);
+  lamp.position.set(0,1.65,2.65);g.add(lamp);
+  if(sky){
+    [-1,1].forEach(function(side){
+      var wing=new THREE.Mesh(new THREE.ConeGeometry(.62,3.8,6),mats.crystal);
+      wing.position.set(side*2.05,1.05,-.35);
+      wing.rotation.z=side*Math.PI/2.25;wing.scale.z=.32;g.add(wing);
+    });
+    var orb=new THREE.Mesh(new THREE.OctahedronGeometry(.48),mats.crystal);
+    orb.position.y=-.65;orb.scale.y=1.7;g.add(orb);
+  }
+  MAP_ANIMATED.push({obj:g,baseY:y,phase:rand(0,6.3),kind:sky?'skyboat':'boat'});
+  return g;
+}
+function mapWaterfall(B,group,mats,stage,x,z,rot,height,width,color){
+  var y=terrainRawH(stage,x,z);
+  for(var i=0;i<7;i++){
+    var ox=rand(-width*.72,width*.72),oz=rand(-1.6,.4);
+    var p=localXZ(x,z,rot,ox,oz);
+    B.add('fallRock',mats.rock,new THREE.DodecahedronGeometry(rand(1.4,2.7),0),
+      p[0],y+height*(.28+Math.random()*.55),p[1],
+      rand(-.25,.25),rand(0,6.3),rand(-.25,.25),1,rand(1.1,1.9),1);
+  }
+  var top=localXZ(x,z,rot,0,.65);
+  var fallTex=TEX.fall.clone();fallTex.needsUpdate=true;
+  fallTex.wrapS=fallTex.wrapT=THREE.RepeatWrapping;fallTex.repeat.set(1,2.2);
+  var fall=new THREE.Mesh(new THREE.PlaneGeometry(width,height),
+    new THREE.MeshBasicMaterial({map:fallTex,color:color,transparent:true,
+      opacity:stage===4?.78:.58,depthWrite:false,side:THREE.DoubleSide}));
+  fall.position.set(top[0],y+height/2,top[1]);fall.rotation.y=rot;
+  fall.renderOrder=3;group.add(fall);fallMats.push(fallTex);
+  var poolP=localXZ(x,z,rot,0,3.4);
+  var pool=new THREE.Mesh(new THREE.CircleGeometry(width*.92,28),
+    mapWaterMaterial(stage));
+  pool.rotation.x=-Math.PI/2;pool.position.set(poolP[0],y+.16,poolP[1]);
+  pool.renderOrder=2;group.add(pool);
+  var mist=new THREE.Sprite(new THREE.SpriteMaterial({map:spriteTex,color:color,
+    transparent:true,opacity:.34,depthWrite:false}));
+  mist.scale.set(width*1.55,width*.62,1);
+  mist.position.set(poolP[0],y+1.1,poolP[1]);group.add(mist);
+  addMapCollider(stage,x,z,width*.72);
+}
+function mapCave(B,mats,stage,x,z,rot,scale){
+  scale=scale||1;
+  var y=terrainRawH(stage,x,z);
+  B.sphere('caveRock',mats.rock,4.6*scale,x,y+1.4*scale,z,1.25,.82,1,rot);
+  B.add('caveRock2',mats.rock,new THREE.DodecahedronGeometry(2.7*scale,0),
+    x-2.8*scale,y+1.1*scale,z+.8*scale,0,rot+.6,0,1,1.25,1);
+  B.add('caveRock3',mats.rock,new THREE.DodecahedronGeometry(2.3*scale,0),
+    x+3*scale,y+.95*scale,z-.5*scale,0,rot-.4,0,1,1.15,1);
+  var mouth=localXZ(x,z,rot,0,3.72*scale);
+  var dark=new THREE.Mesh(new THREE.CircleGeometry(1.72*scale,24,0,Math.PI),
+    mats.dark);
+  dark.position.set(mouth[0],y+.12,mouth[1]);dark.rotation.y=rot;
+  B.group.add(dark);
+  [-1.85,1.85].forEach(function(ox){
+    var p=localXZ(x,z,rot,ox*scale,3.55*scale);
+    B.cyl('cavePillar',mats.stone,.3*scale,.42*scale,3.4*scale,8,
+      p[0],y+1.7*scale,p[1]);
+    B.box('caveLamp',mats.glow,.42*scale,.54*scale,.42*scale,
+      p[0],y+3.65*scale,p[1],rot);
+  });
+  var arch=localXZ(x,z,rot,0,3.62*scale);
+  B.torus('caveArch',mats.stone,1.92*scale,.24*scale,
+    arch[0],y+1.72*scale,arch[1],0,rot,0);
+  for(var i=0;i<5;i++){
+    var p=localXZ(x,z,rot,rand(-3.4,3.4)*scale,rand(2.6,4.2)*scale);
+    B.octa('caveCrystal',mats.crystal,rand(.28,.55)*scale,
+      p[0],y+rand(.45,1.15)*scale,p[1],1,1.8,1,rand(0,6.3));
+  }
+  addMapCollider(stage,x,z,4.15*scale);
+}
+function mapFence(B,mats,stage,x1,z1,x2,z2){
+  var len=Math.hypot(x2-x1,z2-z1),rot=Math.atan2(x2-x1,z2-z1);
+  var posts=Math.max(2,Math.ceil(len/2.4));
+  for(var i=0;i<=posts;i++){
+    var t=i/posts,x=lerp(x1,x2,t),z=lerp(z1,z2,t),y=terrainRawH(stage,x,z);
+    B.cyl('fencePost',mats.wood,.09,.12,1.25,7,x,y+.62,z);
+  }
+  [.55,1.02].forEach(function(h){
+    var segs=Math.max(2,Math.ceil(len/6));
+    for(var j=0;j<segs;j++){
+      var t=(j+.5)/segs,x=lerp(x1,x2,t),z=lerp(z1,z2,t);
+      B.box('fenceRail',mats.wood,.12,.14,len/segs+.12,
+        x,terrainRawH(stage,x,z)+h,z,rot);
+    }
+  });
+}
+function mapStatue(B,mats,stage,x,z,rot,scale){
+  scale=scale||1;
+  var y=terrainRawH(stage,x,z);
+  B.cyl('statueBase',mats.stone,1.05*scale,1.3*scale,.75*scale,12,x,y+.36*scale,z);
+  B.cyl('statueBody',mats.stone,.58*scale,.82*scale,2.35*scale,10,x,y+1.9*scale,z);
+  B.sphere('statueHead',mats.stone,.58*scale,x,y+3.55*scale,z,1,1.08,1,rot);
+  B.cone('statueHelm',mats.accent,.72*scale,1.05*scale,10,x,y+4.28*scale,z);
+  [-1,1].forEach(function(side){
+    var p=localXZ(x,z,rot,side*.82*scale,0);
+    B.cyl('statueArm',mats.stone,.17*scale,.22*scale,1.75*scale,8,
+      p[0],y+2.35*scale,p[1],0,0,side*.28);
+  });
+  var spear=localXZ(x,z,rot,1.12*scale,.28*scale);
+  B.cyl('statueSpear',mats.wood,.055*scale,.07*scale,4.7*scale,7,
+    spear[0],y+2.7*scale,spear[1]);
+  B.cone('statueSpearTip',mats.crystal,.2*scale,.72*scale,7,
+    spear[0],y+5.35*scale,spear[1]);
+  B.octa('statueOrb',mats.crystal,.34*scale,x,y+2.65*scale,z+.62*scale,1,1.55,1,rot);
+  addMapCollider(stage,x,z,1.15*scale);
+}
+function mapForge(B,mats,stage,x,z,rot){
+  var y=mapHouse(B,mats,stage,x,z,rot,7.5,6,3.5,{roof:'gable',porch:true});
+  var p=localXZ(x,z,rot,2.55,-1.4);
+  B.box('forgeChimney',mats.stone,1,6.4,1,p[0],y+3.2,p[1],rot);
+  B.box('forgeChimneyTop',mats.dark,1.35,.45,1.35,p[0],y+6.55,p[1],rot);
+  p=localXZ(x,z,rot,-2.4,4.15);
+  B.box('forgeFurnace',mats.stone,2.1,1.75,1.7,p[0],y+.88,p[1],rot);
+  var mouth=localXZ(x,z,rot,-2.4,5.05);
+  B.box('forgeFire',mats.glow,1.25,.95,.16,mouth[0],y+.82,mouth[1],rot);
+  p=localXZ(x,z,rot,.4,4.35);
+  B.box('anvilBase',mats.wood,.95,.72,.95,p[0],y+.36,p[1],rot);
+  B.box('anvil',mats.dark,1.45,.42,.55,p[0],y+.94,p[1],rot);
+  B.cone('anvilTip',mats.dark,.27,.85,8,p[0]+.95,y+.94,p[1],0,0,-Math.PI/2);
+  for(var i=0;i<6;i++){
+    p=localXZ(x,z,rot,2.5+rand(-.7,.7),3.8+rand(-.6,.6));
+    B.add('oreRock',mats.crystal,new THREE.DodecahedronGeometry(rand(.28,.55),0),
+      p[0],y+.32,p[1],0,rand(0,6.3),0,1,.78,1);
+  }
+}
+function mapOreCart(B,mats,stage,x,z,rot){
+  var y=terrainRawH(stage,x,z);
+  [-.55,.55].forEach(function(ox){
+    var p=localXZ(x,z,rot,ox,0);
+    B.box('rail',mats.dark,.12,.12,7.5,p[0],y+.12,p[1],rot);
+  });
+  for(var i=-3;i<=3;i++){
+    var p=localXZ(x,z,rot,0,i*1.05);
+    B.box('railTie',mats.wood,1.65,.12,.32,p[0],y+.06,p[1],rot);
+  }
+  B.box('cartBody',mats.wood,1.75,.95,2.35,x,y+.92,z,rot);
+  B.box('cartRim',mats.dark,1.92,.18,2.52,x,y+1.45,z,rot);
+  for(var j=0;j<7;j++){
+    var q=localXZ(x,z,rot,rand(-.55,.55),rand(-.8,.8));
+    B.add('cartOre',mats.crystal,new THREE.DodecahedronGeometry(rand(.25,.48),0),
+      q[0],y+1.62,q[1],0,rand(0,6.3),0,1,.75,1);
+  }
+  [[-.78,-.82],[.78,-.82],[-.78,.82],[.78,.82]].forEach(function(c){
+    var p=localXZ(x,z,rot,c[0],c[1]);
+    B.torus('cartWheel',mats.dark,.34,.09,p[0],y+.36,p[1],0,rot+Math.PI/2,0);
+  });
+  addMapCollider(stage,x,z,1.45);
+}
+function mapCrypt(B,mats,stage,x,z,rot,scale){
+  scale=scale||1;
+  var y=mapHouse(B,mats,stage,x,z,rot,6.4*scale,5.4*scale,3.4*scale,
+    {roof:'dome',wallMat:mats.stone});
+  [-2.25,2.25].forEach(function(ox){
+    var p=localXZ(x,z,rot,ox*scale,3.05*scale);
+    mapStatue(B,mats,stage,p[0],p[1],rot,.72*scale);
+  });
+  return y;
+}
+function mapGraves(B,group,mats,stage,cx,cz,rot,count){
+  var pts=[];
+  for(var i=0;i<count;i++){
+    var ox=rand(-8,8),oz=rand(-5.5,5.5);
+    var p=localXZ(cx,cz,rot,ox,oz);
+    if(mapPointBlocked(stage,p[0],p[1],.4,true))continue;
+    pts.push({x:p[0],z:p[1],y:terrainRawH(stage,p[0],p[1]),
+      s:rand(.75,1.25),rot:rot+rand(-.22,.22)});
+  }
+  if(!pts.length)return;
+  instanced(new THREE.BoxGeometry(.82,1.45,.18),mats.stone,pts,function(p){
+    dummy.position.set(p.x,p.y+.72*p.s,p.z);dummy.scale.setScalar(p.s);
+    dummy.rotation.set(rand(-.06,.06),p.rot,rand(-.08,.08))},true,group);
+  instanced(new THREE.SphereGeometry(.42,10,7),mats.stone,pts,function(p){
+    dummy.position.set(p.x,p.y+1.48*p.s,p.z);
+    dummy.scale.set(p.s,p.s*.62,p.s*.45);dummy.rotation.set(0,p.rot,0)},true,group);
+  instanced(new THREE.BoxGeometry(1.05,.22,2.15),mats.rock,pts,function(p){
+    var q=localXZ(p.x,p.z,p.rot,0,1.25);
+    dummy.position.set(q[0],terrainRawH(stage,q[0],q[1])+.12,q[1]);
+    dummy.scale.setScalar(p.s);dummy.rotation.set(0,p.rot,0)},false,group);
+}
+function mapLighthouse(B,mats,stage,x,z){
+  var y=terrainRawH(stage,x,z);
+  B.cyl('lighthouseBase',mats.stone,2.5,3.1,1.1,16,x,y+.5,z);
+  var colors=[mats.white,mats.accent,mats.white,mats.accent];
+  colors.forEach(function(mat,i){
+    B.cyl('lighthouseStripe'+i,mat,1.55-i*.13,1.72-i*.13,2.35,16,
+      x,y+2.15+i*2.32,z);
+  });
+  B.cyl('lighthouseDeck',mats.stone,2.05,2.05,.42,16,x,y+11.55,z);
+  B.cyl('lighthouseLamp',mats.glow,1.05,1.05,1.65,12,x,y+12.55,z);
+  B.cone('lighthouseRoof',mats.roof,1.75,1.65,12,x,y+14.15,z);
+  B.octa('lighthouseCrystal',mats.crystal,.42,x,y+15.35,z,1,1.8,1,0);
+  var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:spriteTex,
+    color:0xa8fff2,transparent:true,opacity:.5,depthWrite:false,
+    blending:THREE.AdditiveBlending}));
+  halo.scale.set(9,9,1);halo.position.set(x,y+12.55,z);B.group.add(halo);
+  addMapCollider(stage,x,z,2.85);
+}
+function mapObservatory(B,group,mats,stage,x,z,rot){
+  var y=mapTower(B,mats,stage,x,z,rot,3.1,5.2,{flat:true});
+  var dome=new THREE.Mesh(
+    new THREE.SphereGeometry(3.35,22,12,0,Math.PI*2,0,Math.PI/2),mats.roof);
+  dome.position.set(x,y+6.65,z);dome.castShadow=true;group.add(dome);
+  var scope=new THREE.Group();scope.position.set(x,y+7.55,z);
+  scope.rotation.y=rot;scope.rotation.z=-.58;group.add(scope);
+  var tube=new THREE.Mesh(new THREE.CylinderGeometry(.42,.58,5.4,14),mats.gold);
+  tube.rotation.z=Math.PI/2;tube.position.x=1.45;tube.castShadow=true;scope.add(tube);
+  var lens=new THREE.Mesh(new THREE.CircleGeometry(.38,18),mats.crystal);
+  lens.position.x=4.18;lens.rotation.y=Math.PI/2;scope.add(lens);
+  var mount=new THREE.Mesh(new THREE.CylinderGeometry(.22,.34,1.7,10),mats.stone);
+  mount.position.y=-.75;scope.add(mount);
+  var rings=new THREE.Group();rings.position.set(x,y+10.7,z);group.add(rings);
+  [2.2,3.1,4].forEach(function(r,i){
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(r,.055,7,42),mats.crystal);
+    ring.rotation.set(i*.62,i*.44,i*.28);rings.add(ring);
+    var planet=new THREE.Mesh(new THREE.SphereGeometry(.34+i*.08,14,10),
+      i%2?mats.accent:mats.glow);
+    planet.position.set(r,0,0);ring.add(planet);
+  });
+  MAP_ANIMATED.push({obj:rings,baseY:y+10.7,phase:rand(0,6.3),kind:'rings'});
+  return y;
+}
+
+function pruneBaseNatureForMap1(){
+  var pos=new THREE.Vector3(),quat=new THREE.Quaternion(),scale=new THREE.Vector3();
+  var mat=new THREE.Matrix4();
+  baseNatureGroup.traverse(function(obj){
+    if(!obj.isInstancedMesh)return;
+    var changed=false;
+    for(var i=0;i<obj.count;i++){
+      obj.getMatrixAt(i,mat);mat.decompose(pos,quat,scale);
+      if(scale.x===0)continue;
+      if(mapPointBlocked(1,pos.x,pos.z,.9,true)){
+        scale.set(0,0,0);mat.compose(pos,quat,scale);
+        obj.setMatrixAt(i,mat);changed=true;
+      }
+    }
+    if(changed)obj.instanceMatrix.needsUpdate=true;
+  });
+}
+function buildMapLayout(stage){
+  if(MAP_BUILT[stage])return;
+  MAP_BUILT[stage]=true;
+  var prevStage=MAP_STAGE;
+  var group=MAP_GROUPS[stage];
+  if(!group){
+    group=new THREE.Group();MAP_GROUPS[stage]=group;scene.add(group);
+  }
+  group.visible=stage===prevStage;
+  MAP_STAGE=stage;
+  var L=mapLayout(stage),mats=mapMaterials(stage);
+  var B=createMapBuilder(stage,group);
+  /* Đường mòn uốn theo địa hình và leo qua mặt cầu */
+  var pathMat=new THREE.MeshStandardMaterial({color:L.palette.path,
+    map:rockTex(2,8),roughness:1,polygonOffset:true,polygonOffsetFactor:-1});
+  (L.paths||[]).forEach(function(path){
+    group.add(ribbonMesh(stage,path.pts,path.w,pathMat,'path',7));
+  });
+  buildMapWater(stage,group,B,mats);
+  var bridgeStyle={1:'wood',2:'wood',3:'stone',4:'stone',5:'stone',
+    6:'bone',7:'stone',8:'crystal'}[stage];
+  (L.bridges||[]).forEach(function(b){
+    buildMapBridge(stage,B,mats,b,bridgeStyle);
+  });
+  buildMapFields(stage,group,B,mats);
+
+  if(stage===1){
+    /* Làng sơn môn: nhà dân hai bên đường, chợ, giếng, tường đá,
+       bến ao, thác nước và hang đá — không còn chỉ tháp + cổng. */
+    mapHouse(B,mats,stage,-17,2,.55,6.4,5.4,3.2,{porch:true,chimney:true});
+    mapHouse(B,mats,stage,-23,-11,.95,6,5.2,3,{porch:true});
+    mapHouse(B,mats,stage,-16,-23,.3,5.6,4.8,2.9,{chimney:true});
+    mapHouse(B,mats,stage,17,-7,-.62,6.2,5.4,3.2,{porch:true});
+    mapHouse(B,mats,stage,27,3,-.95,5.8,5,3,{chimney:true});
+    mapHouse(B,mats,stage,-16,50,.22,6.4,5.4,3.1,{porch:true,chimney:true});
+    mapHouse(B,mats,stage,18,-29,-.25,6,5.2,3,{porch:true});
+    mapPavilion(B,mats,stage,27,18,-.7,2.7,3.1);
+    mapMarket(B,mats,stage,12,19,-.55);
+    mapMarket(B,mats,stage,-8,21,.45);
+    mapWell(B,mats,stage,-6,14,.3);
+    mapGate(B,mats,stage,-9,-31,.35,.82,'wood');
+    mapWall(B,mats,stage,-25,16,-25,-18,2.5);
+    mapWall(B,mats,stage,25,16,25,-14,2.5);
+    mapWall(B,mats,stage,-25,16,-7,16,2.5);
+    mapWall(B,mats,stage,7,16,25,16,2.5);
+    mapFence(B,mats,stage,-39,21,-17,21);
+    mapFence(B,mats,stage,14,-15,34,-15);
+    mapDock(B,mats,stage,29,25,2.25,7);
+    mapBoat(group,mats,stage,34,24,.75,false);
+    mapWaterfall(B,group,mats,stage,-58,-18,1.15,11,5.2,0xbfe6f5);
+    mapCave(B,mats,stage,-52,30,1.25,1);
+    mapStatue(B,mats,stage,-6,-27,.15,1);
+    mapStatue(B,mats,stage,6,-27,-.15,1);
+  }else if(stage===2){
+    /* Làng hoa bên sông: trà quán, nhà mái hồng, torii, bến hồ,
+       ruộng bậc thang, thác đông bắc và hang tre. */
+    mapHouse(B,mats,stage,-27,24,.72,6.8,5.6,3.3,{porch:true,chimney:true});
+    mapHouse(B,mats,stage,-5,39,-.35,6.4,5.4,3.2,{porch:true});
+    mapHouse(B,mats,stage,10,27,-.82,6,5.2,3.1,{chimney:true});
+    mapHouse(B,mats,stage,-30,40,.18,6.2,5.4,3.1,{porch:true});
+    mapHouse(B,mats,stage,-15,16,.95,5.7,4.9,2.9,{});
+    mapHouse(B,mats,stage,20,50,-.28,6.3,5.4,3.2,{porch:true,chimney:true});
+    mapPavilion(B,mats,stage,33,56,-.65,2.9,3.3);
+    mapMarket(B,mats,stage,-13,39,.5);
+    mapWell(B,mats,stage,-24,31,.4);
+    mapGate(B,mats,stage,-5,14,-.72,1,'wood');
+    mapGate(B,mats,stage,-31,-36,.62,.92,'wood');
+    mapGate(B,mats,stage,18,-14,-.95,.82,'wood');
+    mapTower(B,mats,stage,28,-24,-.4,2.5,6.2,{});
+    mapDock(B,mats,stage,35,43,2.35,7.5);
+    mapBoat(group,mats,stage,42,42,.8,false);
+    mapWaterfall(B,group,mats,stage,58,-42,-.85,12,5.6,0xffd3e4);
+    mapCave(B,mats,stage,-58,8,1.35,.95);
+    mapFence(B,mats,stage,22,15,46,22);
+    mapFence(B,mats,stage,-44,35,-24,35);
+    mapStatue(B,mats,stage,-35,-39,.62,.95);
+    /* Bụi tre dọc sông, thưa và cao để không che tầm mắt */
+    var bamboo=[];
+    samplePolyline(L.channels[0].pts,6).forEach(function(p,i){
+      if(i%2)return;
+      [-1,1].forEach(function(side){
+        if(Math.random()<.45)return;
+        var x=p.x-p.dz*5.2*side,z=p.z+p.dx*5.2*side;
+        if(Math.hypot(x,z)>90||mapPointBlocked(stage,x,z,.5,true))return;
+        bamboo.push({x:x,z:z,y:terrainRawH(stage,x,z),s:rand(.8,1.2),rot:rand(0,6.3)});
+      });
+    });
+    if(bamboo.length){
+      instanced(new THREE.CylinderGeometry(.09,.13,6.8,7),
+        new THREE.MeshStandardMaterial({color:0x5da85a,roughness:.8}),
+        bamboo,function(p){
+          dummy.position.set(p.x,p.y+3.4*p.s,p.z);dummy.scale.setScalar(p.s);
+          dummy.rotation.set(rand(-.05,.05),p.rot,rand(-.05,.05))},true,group);
+      instanced(new THREE.IcosahedronGeometry(1.05,1),mats.leaf,bamboo,function(p){
+        dummy.position.set(p.x,p.y+6.9*p.s,p.z);
+        dummy.scale.set(p.s*1.25,p.s*.72,p.s*1.25);
+        dummy.rotation.set(0,p.rot,0)},true,group);
+    }
+  }else if(stage===3){
+    /* Pháo đài tuyết: tường/tháp quanh điểm xuất phát, nhà gỗ mái tuyết,
+       hồ đóng băng, hẻm núi, hang băng và thác đóng băng. */
+    mapWall(B,mats,stage,14,28,31,28,4.2);
+    mapWall(B,mats,stage,37,28,44,28,4.2);
+    mapWall(B,mats,stage,44,28,44,56,4.2);
+    mapWall(B,mats,stage,44,56,14,56,4.2);
+    mapWall(B,mats,stage,14,56,14,42,4.2);
+    mapWall(B,mats,stage,14,34,14,28,4.2);
+    mapTower(B,mats,stage,14,28,.4,2.7,7.2,{flat:true});
+    mapTower(B,mats,stage,44,28,-.4,2.7,7.2,{flat:true});
+    mapTower(B,mats,stage,44,56,.2,2.7,7.2,{flat:true});
+    mapTower(B,mats,stage,14,56,-.2,2.7,7.2,{flat:true});
+    mapGate(B,mats,stage,34,28,0,.95,'stone');
+    mapHouse(B,mats,stage,17,50,.42,6.6,5.6,3.4,{porch:true,chimney:true});
+    mapHouse(B,mats,stage,39,36,-.72,6.2,5.4,3.3,{chimney:true});
+    mapHouse(B,mats,stage,10,22,.85,6,5.2,3.2,{porch:true,chimney:true});
+    mapHouse(B,mats,stage,-28,34,.35,6.3,5.4,3.3,{chimney:true});
+    mapHouse(B,mats,stage,58,-20,-.5,6.4,5.5,3.4,{porch:true,chimney:true});
+    mapTower(B,mats,stage,58,-34,-.35,2.6,8,{flat:true});
+    mapPavilion(B,mats,stage,-30,4,.75,2.8,3.2);
+    mapMarket(B,mats,stage,24,50,.35);
+    mapWell(B,mats,stage,34,50,-.3);
+    mapDock(B,mats,stage,-29,12,1.45,7);
+    mapCave(B,mats,stage,-58,-10,1.25,1.05);
+    mapWaterfall(B,group,mats,stage,-34,-58,.25,13,6,0xdff4ff);
+    mapGate(B,mats,stage,-15,7,1.35,.9,'stone');
+    mapStatue(B,mats,stage,39,-35,-.25,1.05);
+    mapFence(B,mats,stage,-4,52,20,52);
+  }else if(stage===4){
+    /* Thị trấn thợ rèn trong miệng núi lửa: xưởng rèn, ống khói,
+       cửa mỏ, xe quặng, tháp obsidian, thác dung nham và hang lửa. */
+    mapForge(B,mats,stage,43,35,-.72);
+    mapForge(B,mats,stage,23,53,.38);
+    mapHouse(B,mats,stage,45,54,-.25,6.6,5.6,3.4,{porch:true,chimney:true});
+    mapHouse(B,mats,stage,17,33,.82,6.1,5.3,3.2,{chimney:true});
+    mapHouse(B,mats,stage,-26,38,.45,6.3,5.4,3.3,{porch:true,chimney:true});
+    mapMarket(B,mats,stage,39,48,-.45);
+    mapWell(B,mats,stage,28,51,.3);
+    mapCave(B,mats,stage,0,-58,0,1.35);
+    mapGate(B,mats,stage,0,-48,0,1,'stone');
+    mapOreCart(B,mats,stage,7,-34,.18);
+    mapOreCart(B,mats,stage,15,-10,.62);
+    mapOreCart(B,mats,stage,-18,31,1.1);
+    mapTower(B,mats,stage,-38,43,.45,2.7,8.2,{});
+    mapTower(B,mats,stage,-24,5,.9,2.5,7.4,{});
+    mapTower(B,mats,stage,58,8,-.55,2.6,7.8,{flat:true});
+    mapPavilion(B,mats,stage,-39,20,.95,2.8,3.2);
+    mapWaterfall(B,group,mats,stage,-63,7,1.25,13,6.2,0xffa04d);
+    mapCave(B,mats,stage,-45,-43,.75,1.05);
+    mapStatue(B,mats,stage,-41,35,.75,1.05);
+    mapFence(B,mats,stage,41,42,61,42);
+    var basalt=mapScatterPoints(stage,20,8,-.5,11);
+    if(basalt.length)
+      instanced(new THREE.CylinderGeometry(.48,.72,4.8,6),mats.rock,basalt,function(p){
+        dummy.position.set(p.x,p.y+2.1*p.s,p.z);
+        dummy.scale.set(p.s,p.s*rand(.75,1.45),p.s);
+        dummy.rotation.set(rand(-.08,.08),p.rot,rand(-.08,.08))},true,group);
+  }else if(stage===5){
+    /* Quần đảo trời: cung điện mây, đình ngọc, cầu vòm nối đảo,
+       bến thuyền bay, hồ tiên, thác mây và ruộng linh thảo. */
+    mapHouse(B,mats,stage,-45,29,.72,7.2,6,3.7,{roof:'hip',porch:true});
+    mapHouse(B,mats,stage,-23,49,-.32,6.8,5.8,3.5,{roof:'hip',porch:true});
+    mapHouse(B,mats,stage,15,21,-.72,7,6,3.6,{roof:'hip',porch:true});
+    mapHouse(B,mats,stage,63,19,-.45,7.4,6.2,3.8,{roof:'hip',porch:true});
+    mapHouse(B,mats,stage,43,57,.25,6.5,5.6,3.4,{roof:'hip'});
+    mapPavilion(B,mats,stage,-13,34,.55,3,3.5);
+    mapPavilion(B,mats,stage,12,-29,-.35,3,3.5);
+    mapPavilion(B,mats,stage,58,-8,-.8,3.1,3.6);
+    mapTower(B,mats,stage,-58,-13,.45,2.7,8.4,{});
+    mapTower(B,mats,stage,-7,-53,.15,2.8,8.8,{});
+    mapTower(B,mats,stage,66,39,-.55,2.6,8,{});
+    mapGate(B,mats,stage,-16,25,1.05,.95,'stone');
+    mapGate(B,mats,stage,42,8,1.48,.98,'stone');
+    mapGate(B,mats,stage,-6,-36,.08,.9,'stone');
+    mapMarket(B,mats,stage,-38,49,.42);
+    mapWell(B,mats,stage,-27,42,-.35);
+    mapDock(B,mats,stage,-49,51,2.35,8);
+    mapBoat(group,mats,stage,-57,58,2.35,true);
+    mapBoat(group,mats,stage,24,52,-.75,true);
+    mapWaterfall(B,group,mats,stage,72,34,-1.15,14,6.4,0xffffff);
+    mapCave(B,mats,stage,-65,22,1.35,.95);
+    mapStatue(B,mats,stage,45,1,1.48,1.05);
+    mapStatue(B,mats,stage,45,15,1.48,1.05);
+    mapFence(B,mats,stage,4,-7,24,-7);
+  }else if(stage===6){
+    /* Thành trì ma: tường/tháp đổ nát, lăng mộ, nghĩa địa, sông đen,
+       cầu xương, hang quỷ và thác đen. */
+    mapWall(B,mats,stage,14,31,28,31,4.4);
+    mapWall(B,mats,stage,36,31,47,31,4.4);
+    mapWall(B,mats,stage,47,31,47,59,4.4);
+    mapWall(B,mats,stage,47,59,14,59,4.4);
+    mapWall(B,mats,stage,14,59,14,45,4.4);
+    mapWall(B,mats,stage,14,37,14,31,4.4);
+    mapTower(B,mats,stage,14,31,.4,2.8,7.6,{flat:true});
+    mapTower(B,mats,stage,47,31,-.4,2.8,7.6,{flat:true});
+    mapTower(B,mats,stage,47,59,.2,2.8,7.6,{flat:true});
+    mapTower(B,mats,stage,14,59,-.2,2.8,7.6,{flat:true});
+    mapGate(B,mats,stage,32,31,0,.98,'stone');
+    mapCrypt(B,mats,stage,41,38,-.62,1);
+    mapCrypt(B,mats,stage,18,53,.38,.92);
+    mapHouse(B,mats,stage,-35,45,.45,6.5,5.5,3.4,{porch:true,chimney:true});
+    mapHouse(B,mats,stage,58,28,-.5,6.2,5.4,3.3,{chimney:true});
+    mapMarket(B,mats,stage,39,52,-.38);
+    mapWell(B,mats,stage,24,52,.3);
+    mapGraves(B,group,mats,stage,58,8,-.25,20);
+    mapGraves(B,group,mats,stage,34,-8,.35,16);
+    mapFence(B,mats,stage,48,-2,68,-2);
+    mapFence(B,mats,stage,48,18,68,18);
+    mapCave(B,mats,stage,-58,34,1.3,1.15);
+    mapWaterfall(B,group,mats,stage,-65,-18,1.15,13,6,0x8affc8);
+    mapPavilion(B,mats,stage,-33,-27,.72,2.9,3.4);
+    mapStatue(B,mats,stage,-39,-31,.72,1.1);
+    mapGate(B,mats,stage,-11,15,-.82,.92,'stone');
+  }else if(stage===7){
+    /* Quần đảo Long Cung: cảng, nhà sàn, bến tàu, thuyền, hải đăng,
+       cung điện biển, đảo ngư dân, thác đảo và hang san hô. */
+    mapHouse(B,mats,stage,-49,34,.72,6.8,5.7,3.4,{porch:true,stilts:true});
+    mapHouse(B,mats,stage,-27,53,-.32,6.5,5.5,3.3,{porch:true,stilts:true,chimney:true});
+    mapHouse(B,mats,stage,-16,35,-.85,6.1,5.3,3.2,{stilts:true});
+    mapHouse(B,mats,stage,4,-36,.25,6.5,5.5,3.3,{porch:true,stilts:true});
+    mapHouse(B,mats,stage,62,29,-.55,7.3,6.1,3.8,{roof:'hip',porch:true});
+    mapHouse(B,mats,stage,42,51,.32,6.8,5.8,3.5,{roof:'hip',porch:true});
+    mapHouse(B,mats,stage,48,-27,-.42,6.3,5.4,3.3,{porch:true,stilts:true});
+    mapPavilion(B,mats,stage,11,7,-.65,3,3.5);
+    mapMarket(B,mats,stage,-45,48,.45);
+    mapMarket(B,mats,stage,57,47,-.35);
+    mapWell(B,mats,stage,-33,47,-.3);
+    mapDock(B,mats,stage,-45,55,2.65,9);
+    mapDock(B,mats,stage,-18,43,1.25,8);
+    mapDock(B,mats,stage,58,50,2.85,8);
+    mapBoat(group,mats,stage,-54,63,2.65,false);
+    mapBoat(group,mats,stage,-10,50,1.25,false);
+    mapBoat(group,mats,stage,66,58,2.85,false);
+    mapLighthouse(B,mats,stage,-7,-54);
+    mapGate(B,mats,stage,-8,24,1.08,.95,'stone');
+    mapGate(B,mats,stage,40,35,1.25,.98,'stone');
+    mapWaterfall(B,group,mats,stage,15,31,-.75,11,5.4,0xa8fff2);
+    mapCave(B,mats,stage,-59,-25,1.3,1);
+    mapStatue(B,mats,stage,41,30,1.25,1.05);
+    mapStatue(B,mats,stage,41,42,1.25,1.05);
+    mapFence(B,mats,stage,-58,42,-42,42);
+  }else if(stage===8){
+    /* Đảo sao: đài thiên văn, nhà tinh thạch, cổng sao, hồ sao,
+       hang tinh thể, thác sao, vòng orrery và hành tinh nhỏ. */
+    mapObservatory(B,group,mats,stage,-47,49,.62);
+    mapHouse(B,mats,stage,-23,51,-.32,6.7,5.7,3.5,{roof:'dome',porch:true});
+    mapHouse(B,mats,stage,-49,23,.72,6.4,5.5,3.4,{roof:'dome'});
+    mapHouse(B,mats,stage,15,20,-.68,6.9,5.9,3.6,{roof:'dome',porch:true});
+    mapHouse(B,mats,stage,61,-7,-.5,7.1,6,3.7,{roof:'dome',porch:true});
+    mapHouse(B,mats,stage,45,53,.28,6.4,5.5,3.4,{roof:'dome'});
+    mapTower(B,mats,stage,-63,-8,.45,2.7,8.6,{});
+    mapTower(B,mats,stage,63,-31,-.45,2.7,8.6,{});
+    mapTower(B,mats,stage,-3,-61,.15,2.8,9,{});
+    mapPavilion(B,mats,stage,21,-29,-.35,3,3.5);
+    mapMarket(B,mats,stage,-39,51,.42);
+    mapWell(B,mats,stage,-28,43,-.32);
+    mapGate(B,mats,stage,-25,31,1.12,.96,'stone');
+    mapGate(B,mats,stage,40,-10,1.22,.98,'stone');
+    mapGate(B,mats,stage,-50,15,.25,.92,'stone');
+    mapCave(B,mats,stage,59,35,-.72,1.05);
+    mapWaterfall(B,group,mats,stage,67,-39,-1.05,14,6.2,0xffb8ec);
+    mapStatue(B,mats,stage,-45,-3,.72,1.08);
+    mapStatue(B,mats,stage,42,-18,1.22,1.05);
+    mapFence(B,mats,stage,6,21,26,21);
+    [[-18,-42,13,3.2,0xb46bff],[34,58,11,2.5,0xff8ae2],[66,22,15,3.8,0x6ec8ff]]
+    .forEach(function(cfg){
+      var planet=new THREE.Group();
+      planet.position.set(cfg[0],cfg[2],cfg[1]);group.add(planet);
+      var body=new THREE.Mesh(new THREE.SphereGeometry(cfg[3],22,16),
+        new THREE.MeshStandardMaterial({color:cfg[4],emissive:cfg[4],
+          emissiveIntensity:.42,roughness:.55}));
+      planet.add(body);
+      var ring=new THREE.Mesh(new THREE.TorusGeometry(cfg[3]*1.55,.11,8,42),
+        mats.crystal);
+      ring.rotation.x=Math.PI/2.45;planet.add(ring);
+      MAP_ANIMATED.push({obj:planet,baseY:cfg[2],phase:rand(0,6.3),kind:'planet'});
+    });
+  }
+
+  buildPathLanterns(stage,group,mats);
+  buildMapVegetation(stage,group,mats);
+  buildMapHorizon(stage,group,mats);
+  B.finish();
+  if(stage===1)pruneBaseNatureForMap1();
+  MAP_STAGE=prevStage;
+}
+
+
 /* Clouds */
 var clouds=[];
 (function makeClouds(){
@@ -2788,15 +4518,15 @@ var clouds=[];
   fireflyData={geo:fGeo,pos:fPos,base:fBase,phase:fPhase,n:FN};
 })();
 /* Birds */
-var birds=[];
+var birds=[],birdMat=null;
 (function makeBirds(){
-  var bm=new THREE.MeshBasicMaterial({color:0x2c3e46,side:THREE.DoubleSide});
+  var bm=new THREE.MeshBasicMaterial({color:0x2c3e46,side:THREE.DoubleSide});birdMat=bm;
   for(var i=0;i<7;i++){
     var g=new THREE.Group();
     var w1=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.42),bm);w1.position.x=-.75;
     var w2=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.42),bm);w2.position.x=.75;
     var p1=new THREE.Group(),p2=new THREE.Group();p1.add(w1);p2.add(w2);g.add(p1);g.add(p2);
-    scene.add(g);
+    birdsGroup.add(g);
     birds.push({g:g,p1:p1,p2:p2,r:rand(38,75),h:rand(30,46),a:rand(0,6.3),sp:rand(.05,.1)*(Math.random()<.5?1:-1),ph:rand(0,6)});
   }
 })();
@@ -4494,6 +6224,18 @@ orbitRing2.rotation.x=Math.PI/2;orbitRing2.position.y=2.25;orbitGroup.add(orbitR
 var slamRing=new THREE.Mesh(new THREE.RingGeometry(5.4,6.4,40),
   new THREE.MeshBasicMaterial({color:0xff5544,transparent:true,opacity:.65,side:THREE.DoubleSide,depthWrite:false}));
 slamRing.rotation.x=-Math.PI/2;slamRing.visible=false;slamRing.renderOrder=4;scene.add(slamRing);
+/* Vòng + cột sáng đánh dấu mục tiêu của chế độ tự động đánh. Chỉ dùng một
+   cặp đối tượng dùng chung, di chuyển theo quái gần nhất nên không tạo thêm
+   rác bộ nhớ hay đèn mới trong lúc chiến đấu. */
+var autoRing=new THREE.Mesh(new THREE.RingGeometry(.84,1,44),
+  new THREE.MeshBasicMaterial({color:0xffd97a,transparent:true,opacity:.82,
+    side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));
+autoRing.rotation.x=-Math.PI/2;autoRing.visible=false;autoRing.renderOrder=5;
+scene.add(autoRing);
+var autoBeam=new THREE.Mesh(new THREE.CylinderGeometry(.045,.075,1,8,1,true),
+  new THREE.MeshBasicMaterial({color:0xffd97a,transparent:true,opacity:.34,
+    side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));
+autoBeam.visible=false;autoBeam.renderOrder=5;scene.add(autoBeam);
 
 /* ================= Game state ================= */
 var NEED_KILLS=8,NEED_KILLS2=10;
@@ -4510,6 +6252,8 @@ var G={
   combo:0,comboT:0,maxCombo:0,
   yaw:0,pitch:.34,camDist:11.5,camDistT:11.5,shake:0,
   atkCd:0,atkAnim:0,atkCombo:0,castAnim:0,hurtCd:0,lastHurt:-9,
+  auto:false,autoTarget:null,autoDist:0,autoPaused:false,autoSprint:false,
+  autoSkillT:0,autoStuckT:0,autoCheckX:0,autoCheckZ:0,autoSideT:0,autoSide:1,
   cd:{s1:0,s2:0,s3:0,pot:0},orbitT:0,orbitTick:0,
   moveMag:0,runPhase:0,pendingStrikes:[]
 };
@@ -4612,34 +6356,48 @@ function spawnEnemy(type,x,z,boss){
     hover:boss&&t.bossHover!=null?t.bossHover:(t.hover||0),
     ranged:!!t.ranged,projDmg:boss?(t.bossProjDmg||t.projDmg||12):(t.projDmg||12),
     shootEvery:t.shootEvery||2.5,barH:t.barH||2.15,
-    built:built,dead:false,deathT:0,respawnT:0,
+    built:built,dead:false,deathT:0,respawnT:0,vx:0,vz:0,
     aggro:false,atkCd:rand(.4,1.2),windup:0,flash:0,kbx:0,kbz:0,
     wanderT:rand(1,3),wx:x,wz:z,homeX:x,homeZ:z,phase:rand(0,6),moving:0,
     slamCd:4,slamT:0,shootCd:rand(1.2,2.6),volleyCd:3.4,castT:0,summoned:{}
   };
-  built.g.position.set(x,e.y+e.hover,z);
+  if(e.hover<2.5){
+    resolveMapColliders(e,e.boss?1.15:.62);
+    e.y=terrainH(e.x,e.z);e.homeX=e.x;e.homeZ=e.z;e.wx=e.x;e.wz=e.z;
+  }
+  built.g.position.set(e.x,e.y+e.hover,e.z);
   enemies.push(e);
   return e;
 }
-function spawnPos(){
-  var def=currentStageDef(),lm=def.landmark;
-  for(var i=0;i<40;i++){
-    var a=rand(0,Math.PI*2),r=rand(20,58);
-    var x=Math.cos(a)*r,z=Math.sin(a)*r-6;
+function spawnPos(stageArg){
+  var stage=stageArg||G.stage,L=mapLayout(stage);
+  for(var i=0;i<90;i++){
+    var a=rand(0,Math.PI*2),r=rand(18,82);
+    var x=Math.cos(a)*r,z=Math.sin(a)*r;
     if(dist2D(x,z,G.px,G.pz)<17)continue;
-    if(dist2D(x,z,POND.x,POND.z)<POND.r+3)continue;
-    if(Math.abs(x)<6&&z>-44&&z<24)continue;
-    if(dist2D(x,z,0,-34)<12)continue;
-    if(G.stage>=2&&dist2D(x,z,lm.x,lm.z)<15)continue;
-    if(terrainH(x,z)>9)continue;
+    if(mapPointBlocked(stage,x,z,1.6,false))continue;
+    var y=terrainRawH(stage,x,z);
+    if(y>9.5)continue;
+    if((stage===5||stage===8)&&y<1.05)continue;
     return {x:x,z:z};
   }
-  return G.stage>=2?{x:lm.x+lm.dx+14,z:lm.z+lm.dz+10}:{x:24,z:-20};
+  for(var ring=22;ring<=64;ring+=7){
+    for(var k=0;k<24;k++){
+      var aa=k/24*Math.PI*2;
+      var fx=L.spawn.x+Math.cos(aa)*ring,fz=L.spawn.z+Math.sin(aa)*ring;
+      if(dist2D(fx,fz,G.px,G.pz)<17)continue;
+      if(mapPointBlocked(stage,fx,fz,1.6,false))continue;
+      if(terrainRawH(stage,fx,fz)>9.5)continue;
+      return {x:fx,z:fz};
+    }
+  }
+  return {x:L.spawn.x+18,z:L.spawn.z-14};
 }
 var populatedStage=0;
 function populateStage(stage){
+  setTerrainStage(stage);
   var types=stageDef(stage).types;
-  types.forEach(function(tp){var p=spawnPos();spawnEnemy(tp,p.x,p.z,false)});
+  types.forEach(function(tp){var p=spawnPos(stage);spawnEnemy(tp,p.x,p.z,false)});
   populatedStage=stage;
 }
 /* Cùng việc thả quái nhưng chia thành từng bước để màn hình chuyển màn
@@ -4647,16 +6405,17 @@ function populateStage(stage){
 function populateStageSteps(stage){
   return stageDef(stage).types.map(function(tp){
     return {label:'Triệu hồi '+ENEMY_TYPES[tp].name,fn:function(){
-      var p=spawnPos();spawnEnemy(tp,p.x,p.z,false);
+      var p=spawnPos(stage);spawnEnemy(tp,p.x,p.z,false);
     }};
   });
 }
 function clearEnemies(){
   enemies.forEach(releaseBeast); /* trả mô hình về kho thay vì bỏ đi */
-  enemies=[];G.boss=null;slamRing.visible=false;
+  enemies=[];G.boss=null;G.autoTarget=null;G.autoDist=0;slamRing.visible=false;
   eProjectiles.forEach(function(p){scene.remove(p.g)});
   eProjectiles.length=0;
 }
+buildMapLayout(1);
 populateStage(1);
 
 /* ================= Chuyển màn ================= */
@@ -4664,11 +6423,16 @@ populateStage(1);
    Tách riêng để có thể dựng trước khi máy rảnh hoặc dựng dưới màn hình
    chuyển màn, thay vì dồn vào khung hình đầu tiên của màn mới. */
 function buildStageScenery(stage){
+  var prevStage=MAP_STAGE;
+  buildMapLayout(stage);
+  MAP_STAGE=stage;
   if(stage===2)buildSakuraForest();
   else if(stage>=3&&stage<=MAX_STAGE)buildStageOverlay(stage);
+  MAP_STAGE=prevStage;
 }
 function stageSceneryBuilt(stage){
-  return stage===1||(stage===2?sakuraBuilt:!!stageBuilt[stage]);
+  return !!MAP_BUILT[stage]&&
+    (stage===1||(stage===2?sakuraBuilt:!!stageBuilt[stage]));
 }
 /* Đèn địa danh dùng chung: chỉ đổi màu/vị trí, số đèn trong cảnh không đổi
    nên shader không phải biên dịch lại khi chuyển màn. */
@@ -4747,9 +6511,19 @@ function compileGroup(group,restoreVisible){
 }
 function compileStagePrewarm(stage){
   var inTransition=G.phase==='transition';
-  if(stage===2)compileGroup(sakuraGroup,G.stage===2&&!inTransition);
-  else if(stage>=3&&stage<=MAX_STAGE)
-    compileGroup(stageGroups[stage],G.stage===stage&&!inTransition);
+  var groups=[];
+  if(MAP_GROUPS[stage])groups.push(MAP_GROUPS[stage]);
+  if(stage===2)groups.push(sakuraGroup);
+  else if(stage>=3&&stage<=MAX_STAGE)groups.push(stageGroups[stage]);
+  if(groups.length){
+    var restore=groups.map(function(g){return g.visible});
+    groups.forEach(function(g){g.visible=true});
+    try{renderer.compile(scene,camera)}catch(e){}
+    groups.forEach(function(g,i){
+      g.visible=G.stage===stage&&!inTransition?true:restore[i];
+      if(G.stage!==stage||inTransition)g.visible=false;
+    });
+  }
   /* Mô hình quái đang nằm trong kho của màn này */
   var shown=[];
   stageDef(stage).types.concat([stageDef(stage).bossType]).forEach(function(tp){
@@ -4808,11 +6582,31 @@ function queueAllPrewarm(){
   queueStagePrewarm(G.stage);
 }
 function applyStageVisuals(stage){
-  var def=stageDef(stage);
+  var def=stageDef(stage),L=mapLayout(stage);
   buildStageScenery(stage);
+  setTerrainStage(stage);
+  if(groundMesh)groundMesh.visible=true;
+  baseNatureGroup.visible=stage===1;
+  baseVillageGroup.visible=stage===1;
+  baseWaterGroup.visible=stage===1;
+  farMountainGroup.visible=stage<=3;
+  baseIslandGroup.visible=stage===1||stage===5;
+  Object.keys(MAP_GROUPS).forEach(function(k){
+    MAP_GROUPS[k].visible=Number(k)===stage;
+  });
   sakuraGroup.visible=stage===2;
   [3,4,5,6,7,8].forEach(function(st){stageGroups[st].visible=stage===st});
   transitionGroup.visible=false;
+  if(shopGroup){
+    shopGroup.visible=true;
+    shopGroup.position.set(L.shop.x,terrainRawH(stage,L.shop.x,L.shop.z),L.shop.z);
+    shopGroup.rotation.y=L.shop.rot;
+    SHOP_POS.x=L.shop.x;SHOP_POS.z=L.shop.z;
+  }
+  birdsGroup.visible=stage!==4&&stage!==6&&stage!==8;
+  if(birdMat)birdMat.color.set(
+    stage===2?0x6e3a56:stage===3?0x3a5a74:stage===5?0x7a6234:
+    stage===7?0x1a5a66:0x2c3e46);
   applyStageLight(stage);
   scene.fog.color.set(def.fog);
   scene.fog.near=def.fogNear;scene.fog.far=def.fogFar;
@@ -4826,8 +6620,7 @@ function applyStageVisuals(stage){
   hemi.intensity=def.hemiI;
   rim.color.set(def.rim);
   sunSprite.material.color.set(def.sunSprite);
-  if(waterMesh)waterMesh.material.color.set(def.water);
-  if(groundMesh)groundMesh.material.color.set(def.ground);
+  if(waterMesh)waterMesh.material.color.set(0x1d7fae);
   /* Hạt bay trong không khí theo màn: cánh hoa, tuyết, tàn lửa, tiên quang */
   petals.material.size=def.particle.size;
   petals.material.opacity=def.particle.opacity;
@@ -4841,8 +6634,28 @@ function applyStageVisuals(stage){
   }
   petalGeo.attributes.position.needsUpdate=true;
   if(fireflyMat)fireflyMat.color.set(def.firefly);
+  if(fireflyData){
+    for(var fi=0;fi<fireflyData.n;fi++){
+      var fx=fireflyData.base[fi*3],fz=fireflyData.base[fi*3+2];
+      var fy=terrainRawH(stage,fx,fz)+.7+
+        (fireflyData.phase[fi]/6.3)*3.4;
+      fireflyData.base[fi*3+1]=fy;fireflyData.pos[fi*3+1]=fy;
+    }
+    fireflyData.geo.attributes.position.needsUpdate=true;
+  }
   clouds.forEach(function(c){c.material.color.set(def.cloud)});
-  mists.forEach(function(m){m.material.color.set(def.mist)});
+  mists.forEach(function(m,mi){
+    m.material.color.set(def.mist);
+    var anchor=(L.lakes&&L.lakes[0])?L.lakes[0]:L.spawn;
+    if(mi<4){
+      var mx=anchor.x+rand(-15,15),mz=anchor.z+rand(-13,13);
+      m.position.set(mx,terrainRawH(stage,mx,mz)+rand(2.4,4.8),mz);
+    }else{
+      var ma=rand(0,6.3),mr=rand(24,82);
+      var nx=Math.cos(ma)*mr,nz=Math.sin(ma)*mr;
+      m.position.set(nx,terrainRawH(stage,nx,nz)+rand(2.8,6.8),nz);
+    }
+  });
   var qt=document.getElementById('questTitle');
   if(qt){
     qt.textContent='Màn '+stage+' · '+def.name;
@@ -4855,6 +6668,12 @@ function applyStageVisuals(stage){
 function applyTransitionVisuals(){
   buildTransitionSpace(); /* dựng lười lần đầu vào Tiên Môn để nhẹ tải trang */
   var def=stageDef(G.nextStage||G.stage);
+  if(groundMesh)groundMesh.visible=false;
+  baseNatureGroup.visible=false;baseVillageGroup.visible=false;
+  baseWaterGroup.visible=false;baseIslandGroup.visible=false;
+  farMountainGroup.visible=false;birdsGroup.visible=false;
+  if(shopGroup)shopGroup.visible=false;
+  Object.keys(MAP_GROUPS).forEach(function(k){MAP_GROUPS[k].visible=false});
   sakuraGroup.visible=false;
   [3,4,5,6,7,8].forEach(function(st){stageGroups[st].visible=false});
   transitionGroup.visible=true;
@@ -4875,8 +6694,6 @@ function applyTransitionVisuals(){
   hemi.color.set(def.hemi);hemi.groundColor.set(0x24443e);hemi.intensity=.72;
   rim.color.set(def.rim);
   sunSprite.material.color.set(def.sunSprite);
-  if(waterMesh)waterMesh.material.color.set(def.water);
-  if(groundMesh)groundMesh.material.color.set(def.ground);
   petals.material.size=.36;petals.material.opacity=.92;
   petals.material.color.set(def.accentLight);
   petalActive=190;petalGeo.setDrawRange(0,petalActive);
@@ -4910,6 +6727,10 @@ function setupTransition(reward){
   G.phase='transition';G.transitionT=0;G.boss=null;G.over=false;
   G.won=G.stage===MAX_STAGE&&G.clearedStage>=MAX_STAGE;
   clearEnemies();
+  /* Giữ chế độ tự đánh qua Tiên Môn để vào màn kế là săn tiếp; hết màn
+     cuối thì tắt hẳn vì không còn quái để đánh. */
+  if(!G.nextStage&&G.auto)setAutoAttack(false,false);
+  else{G.autoTarget=null;G.autoDist=0;G.autoPaused=false;G.autoSprint=false}
   G.px=TRANSITION.spawnX;G.pz=TRANSITION.spawnZ;G.py=TRANSITION.y;
   G.vy=0;G.grounded=true;G.flying=false;G.face=Math.PI;G.yaw=0;G.pitch=.34;
   G.combo=0;G.comboT=0;G.orbitT=0;G.pendingStrikes.length=0;
@@ -5069,13 +6890,18 @@ function updateTransition(dt){
 /* Tách vào màn thành hai nửa: begin đặt trạng thái/cảnh, finish chào màn
    mới. Ở giữa, việc thả quái có thể chạy từng bước dưới màn hình mờ. */
 function beginEnterStage(next,fromTransition){
+  var L=mapLayout(next);
   G.stage=next;G.phase='hunt';G.stageKills=0;G.boss=null;
   G.nextStage=0;G.transitionT=0;G.transitionReward=false;G.over=false;G.won=false;
-  G.px=0;G.pz=16;G.py=terrainH(0,16);G.vy=0;G.grounded=true;
-  G.flying=false;G.face=Math.PI;G.yaw=0;G.pitch=.34;
+  setTerrainStage(next);
+  G.px=L.spawn.x;G.pz=L.spawn.z;G.py=terrainH(G.px,G.pz);G.vy=0;G.grounded=true;
+  G.flying=false;G.face=L.spawn.face;G.yaw=L.spawn.yaw;G.pitch=.34;
   G.hp=G.maxHp;G.mp=G.maxMp;
   if(!fromTransition)G.potions+=3;
   clearEnemies();clearDrops();
+  G.autoTarget=null;G.autoDist=0;G.autoPaused=false;G.autoSprint=false;
+  G.autoSkillT=.35;G.autoStuckT=0;G.autoSideT=0;
+  G.autoCheckX=G.px;G.autoCheckZ=G.pz;
   populatedStage=0; /* quái được thả dần, chưa đủ cho tới khi nạp xong */
   P.mount.visible=false;P.mountGlow.visible=false;
   applyStageVisuals(next);
@@ -5090,7 +6916,8 @@ function finishEnterStage(next,fromTransition){
   toast('Màn '+next+' · '+def.name,
     def.intro+' — tiêu diệt '+def.need+' '+def.label+' để dụ '+def.bossName+
     ' xuất hiện · Giữ nguyên Lv.'+G.level+
-    (fromTransition?' · Đã chuẩn bị xong ở Tiên Môn':' · +3 Hồi Huyết Đan'),
+    (fromTransition?' · Đã chuẩn bị xong ở Tiên Môn':' · +3 Hồi Huyết Đan')+
+    (G.auto?' · Tự động đánh đang bật':''),
     5600,def.toastCls);
   updateHUD();saveProgress(true);
   GFX.govT=Math.max(GFX.govT,1.0);
@@ -5198,6 +7025,7 @@ function updateStartCard(){
     tag.innerHTML='Hành trình 8 màn: <b style="color:#ffd97a">Thanh Vân Sơn → '+
       'Rừng Anh Đào → Tuyết Vực Hàn Sơn → Hoả Diệm Dung Cốc → Cửu Thiên Vân Hải → '+
       'U Minh Quỷ Vực → Long Cung Thuỷ Phủ → Thái Hư Tinh Hải</b>. '+
+      'Mỗi màn là một bản đồ riêng với địa hình, nhà cửa, sông hồ, cầu và công trình khác nhau. '+
       'Mỗi màn sau diệt nhiều quái hơn màn trước (10 → 45). '+
       'Tiêu diệt <b style="color:#ffd97a">10 yêu thú</b> để dụ Cổ Thạch Ma Vương '+
       'xuất hiện và trấn áp nó. Thắng boss sẽ vào không gian chuyển màn Tiên Môn; '+
@@ -5296,22 +7124,28 @@ function updateHUD(){
     $('slotFly').classList.toggle('active',v);
     $('btnFly').style.borderColor=v?'#ffe9a8':'';
   },G.flying);
+  hudFlag('autoState',function(){syncAutoUI()},
+    G.auto?(G.autoPaused?'paused':'on'):'off');
   var qDef=currentStageDef();
   if(G.phase==='hunt'){
     hudText('questText',qDef.hunt);
-    hudText('questProg',G.stageKills+' / '+stageNeed());
+    hudText('questProg',G.stageKills+' / '+stageNeed()+
+      (G.auto?(G.autoTarget?' · Tự đánh':' · Đang tìm quái…'):''));
   }else if(G.phase==='boss'){
     hudText('questText',G.stage===1
       ?'Trấn áp Cổ Thạch Ma Vương!'
       :'Đánh bại '+qDef.bossName+' tại '+qDef.landmark.name+'!');
-    hudText('questProg',G.boss&&!G.boss.dead?'Máu boss: '+Math.max(0,Math.ceil(G.boss.hp))+' / '+G.boss.maxHp:'');
+    hudText('questProg',(G.boss&&!G.boss.dead?'Máu boss: '+Math.max(0,Math.ceil(G.boss.hp))+' / '+G.boss.maxHp:'')+
+      (G.auto?' · Tự đánh':''));
   }else if(G.phase==='cleared'){
     hudText('questText',qDef.bossName+' đã bị trấn áp — Tiên Môn đang mở');
-    hudText('questProg','Đang nhặt vàng và đan dược…');
+    hudText('questProg','Đang nhặt vàng và đan dược…'+
+      (G.auto?' · Tự đánh sẽ tiếp tục ở màn kế':''));
   }else if(G.phase==='transition'&&G.nextStage){
     var nextDef=stageDef(G.nextStage);
     hudText('questText','Chuẩn bị ở Tiên Môn rồi bước qua cổng');
-    hudText('questProg','Màn tiếp theo: '+G.nextStage+' · '+nextDef.name+' · Lv.'+G.level);
+    hudText('questProg','Màn tiếp theo: '+G.nextStage+' · '+nextDef.name+' · Lv.'+G.level+
+      (G.auto?' · Tự đánh đang chờ':''));
   }else if(G.phase==='transition'){
     hudText('questText','Cả tám màn đã yên bình');
     hudText('questProg','Hoàn thành ✓ · Lv.'+G.level);
@@ -5319,21 +7153,28 @@ function updateHUD(){
     hudText('questText',qDef.done);
     hudText('questProg','Hoàn thành ✓');
   }
-  /* Target plate: nearest living enemy within 26 */
-  var best=null,bd=26;
-  enemies.forEach(function(e){
-    if(e.dead)return;
-    var dd=dist2D(e.x,e.z,G.px,G.pz);
-    if(dd<bd){bd=dd;best=e}
-  });
+  /* Target plate: quái gần nhất trong 26m; khi tự đánh thì luôn hiện đúng
+     mục tiêu đang bám đuổi, kể cả khi nó còn ở xa hơn 26m. */
+  var best=null,bd=26,isAutoTarget=false;
+  if(G.auto&&G.autoTarget&&!G.autoTarget.dead&&
+     enemies.indexOf(G.autoTarget)>=0){
+    best=G.autoTarget;bd=dist2D(best.x,best.z,G.px,G.pz);isAutoTarget=true;
+  }else{
+    enemies.forEach(function(e){
+      if(e.dead)return;
+      var dd=dist2D(e.x,e.z,G.px,G.pz);
+      if(dd<bd){bd=dd;best=e}
+    });
+  }
   var showT=!!(best&&G.started&&!G.over);
   hudFlag('tShow',function(v){$('targetPlate').style.display=v?'block':'none'},showT);
   if(showT){
-    hudText('tName',(best.boss?'★ ':'')+best.name);
+    hudText('tName',(isAutoTarget?'◎ ':'')+(best.boss?'★ ':'')+best.name);
     hudFlag('tCls',function(v){$('tName').className=v},
       best.boss?('boss '+(currentStageDef().toastCls||'')).trim():'');
     hudBar('tHp',$('tFill'),best.hp/best.maxHp);
-    hudText('tText',Math.max(0,Math.ceil(best.hp))+' / '+best.maxHp);
+    hudText('tText',Math.max(0,Math.ceil(best.hp))+' / '+best.maxHp+
+      (isAutoTarget?' · cách '+Math.max(0,Math.round(bd))+'m':''));
   }
 }
 /* Minimap */
@@ -5384,17 +7225,68 @@ function drawMinimap(){
     if(dist2D(mx,mz,C,C)>C-5)return;
     mmCtx.fillStyle=color;mmCtx.beginPath();mmCtx.arc(mx,mz,r,0,6.3);mmCtx.fill();
   }
-  dot(POND.x,POND.z,mDef.minimap[2],POND.r*scale);
-  dot(0,-34,'#ffd97a',3.4); /* pagoda */
-  dot(0,10,'#e8a04c',2.4);  /* gate */
+  var L=mapLayout(G.stage);
+  function mmX(x){return C+x*scale}
+  function mmZ(z){return C+z*scale}
+  mmCtx.save();
+  mmCtx.beginPath();mmCtx.arc(C,C,C-3,0,6.3);mmCtx.clip();
+  if(G.stage===7){
+    mmCtx.fillStyle=mDef.minimap[2];
+    mmCtx.fillRect(0,0,S,S);
+    (L.plateaus||[]).forEach(function(p){
+      mmCtx.fillStyle='rgba(232,216,174,.92)';
+      mmCtx.beginPath();mmCtx.arc(mmX(p.x),mmZ(p.z),p.r*scale,0,6.3);mmCtx.fill();
+    });
+  }
+  (L.fields||[]).forEach(function(f){
+    mmCtx.save();mmCtx.translate(mmX(f.x),mmZ(f.z));mmCtx.rotate(-(f.rot||0));
+    mmCtx.fillStyle='rgba(150,210,110,.42)';
+    mmCtx.fillRect(-f.w*scale/2,-f.d*scale/2,f.w*scale,f.d*scale);
+    mmCtx.restore();
+  });
+  (L.channels||[]).forEach(function(ch){
+    mmCtx.strokeStyle=mDef.minimap[2];
+    mmCtx.lineWidth=Math.max(2,ch.w*scale);
+    mmCtx.lineCap='round';mmCtx.lineJoin='round';
+    mmCtx.beginPath();
+    ch.pts.forEach(function(p,i){
+      if(i===0)mmCtx.moveTo(mmX(p[0]),mmZ(p[1]));
+      else mmCtx.lineTo(mmX(p[0]),mmZ(p[1]));
+    });
+    mmCtx.stroke();
+  });
+  (L.lakes||[]).forEach(function(lake){
+    dot(lake.x,lake.z,mDef.minimap[2],lake.r*scale);
+  });
+  (L.paths||[]).forEach(function(path){
+    mmCtx.strokeStyle='rgba(232,216,174,.78)';
+    mmCtx.lineWidth=Math.max(1.4,path.w*scale);
+    mmCtx.lineCap='round';mmCtx.lineJoin='round';
+    mmCtx.beginPath();
+    path.pts.forEach(function(p,i){
+      if(i===0)mmCtx.moveTo(mmX(p[0]),mmZ(p[1]));
+      else mmCtx.lineTo(mmX(p[0]),mmZ(p[1]));
+    });
+    mmCtx.stroke();
+  });
+  (L.bridges||[]).forEach(function(b){
+    var a=localXZ(b.x,b.z,b.rot,0,-b.len/2);
+    var c=localXZ(b.x,b.z,b.rot,0,b.len/2);
+    mmCtx.strokeStyle='#ffe9a8';mmCtx.lineWidth=Math.max(2,b.w*scale);
+    mmCtx.lineCap='round';
+    mmCtx.beginPath();mmCtx.moveTo(mmX(a[0]),mmZ(a[1]));
+    mmCtx.lineTo(mmX(c[0]),mmZ(c[1]));mmCtx.stroke();
+  });
+  (MAP_COLLIDERS[G.stage]||[]).forEach(function(c){
+    dot(c.x,c.z,'rgba(255,255,255,.5)',Math.max(1,c.r*scale));
+  });
+  mmCtx.restore();
+  dot(L.spawn.x,L.spawn.z,'#8ff2dc',3);
   dot(SHOP_POS.x,SHOP_POS.z,'#ffd94d',3.2); /* Bách Bảo Các */
   dot(SHOP_POS.x,SHOP_POS.z,'#7a4d00',1.4);
-  if(G.stage>=2){
-    /* Địa danh boss của màn: chấm màu màn, nhấp nháy khi boss đã xuất hiện */
-    var pulse=G.phase==='boss'?4.6+Math.sin(G.time*6)*1.4:4.2;
-    dot(mDef.landmark.x,mDef.landmark.z,mDef.accentCss,pulse);
-    dot(mDef.landmark.x,mDef.landmark.z,'#ffffff',1.9);
-  }
+  var pulse=G.phase==='boss'?4.6+Math.sin(G.time*6)*1.4:4.2;
+  dot(mDef.landmark.x,mDef.landmark.z,mDef.accentCss,pulse);
+  dot(mDef.landmark.x,mDef.landmark.z,'#ffffff',1.9);
   drops.forEach(function(d){
     if(d.kind==='gold'||d.kind==='gem')dot(d.x,d.z,'#ffd94d',1.7);
   });
@@ -5402,6 +7294,16 @@ function drawMinimap(){
     if(!e.dead)dot(e.x,e.z,e.boss?mDef.accentCss:
       e.elite?'#ffc04d':'#ff6b5e',e.boss?4.4:e.elite?3.4:2.6);
   });
+  if(G.auto&&G.autoTarget&&!G.autoTarget.dead){
+    var amx=C+G.autoTarget.x*scale,amz=C+G.autoTarget.z*scale;
+    if(dist2D(amx,amz,C,C)<=C-5){
+      mmCtx.strokeStyle='#ffe9a8';mmCtx.lineWidth=2;
+      mmCtx.beginPath();
+      mmCtx.arc(amx,amz,(G.autoTarget.boss?8:6.5)+
+        (reduced?0:Math.sin(G.time*5.2)*.8),0,6.3);
+      mmCtx.stroke();
+    }
+  }
   /* player arrow */
   var fx=-Math.sin(G.yaw),fz=-Math.cos(G.yaw);
   var px2=C+G.px*scale,pz2=C+G.pz*scale,ang=Math.atan2(fz,fx);
@@ -5417,15 +7319,324 @@ function drawMinimap(){
 function dmgMul(){return (1+(G.level-1)*.14)*(1+G.equip.sword*.12)}
 function critChance(base){return base+G.equip.crit*.035}
 function magnetR(){return 5.2+G.equip.magnet*1.8}
-function faceNearest(range){
-  var best=null,bd=range;
-  enemies.forEach(function(e){
-    if(e.dead)return;
+function findNearestEnemy(){
+  var best=null,bd=Infinity;
+  for(var i=0;i<enemies.length;i++){
+    var e=enemies[i];
+    if(e.dead)continue;
     var dd=dist2D(e.x,e.z,G.px,G.pz);
     if(dd<bd){bd=dd;best=e}
-  });
-  if(best)G.face=Math.atan2(best.x-G.px,best.z-G.pz);
+  }
+  return best?{enemy:best,dist:bd}:null;
+}
+function aimAtEnemy(e,predict){
+  if(!e)return;
+  var tx=e.x,tz=e.z;
+  if(predict){
+    /* Kiếm Khí bay thẳng: đón đầu theo vận tốc thật của quái để quái đang
+       chạy/né ngang vẫn bị trúng, thay vì bắn vào vị trí cũ. */
+    var d=dist2D(tx,tz,G.px,G.pz),lead=clamp(d/27,0,.65)*.78;
+    var vx=e.vx||0,vz=e.vz||0,vm=Math.hypot(vx,vz);
+    if(vm>9){vx*=9/vm;vz*=9/vm}
+    tx+=vx*lead;tz+=vz*lead;
+  }
+  G.face=Math.atan2(tx-G.px,tz-G.pz);
+}
+function faceNearest(range){
+  var info=findNearestEnemy();
+  if(info&&info.dist<range){aimAtEnemy(info.enemy,false);return info.enemy}
+  return null;
+}
+/* ================= Tự động đánh quái gần nhất =================
+   Bật bằng phím T, ô Tự Đánh trên thanh kỹ năng hoặc nút cảm ứng.
+   Nhân vật tự chọn quái sống gần nhất (boss được ưu tiên khi đã xuất hiện,
+   trừ khi có quái hộ vệ đứng sát người), tự chạy tới tầm đánh, đánh thường
+   và dùng kỹ năng khi hợp lý. Kéo WASD/cần gạt hoặc ngự kiếm sẽ tạm dừng;
+   mở shop/túi đồ/trợ giúp cũng tạm dừng. Chế độ giữ qua Tiên Môn sang màn
+   kế, nhưng không tự uống thuốc và tắt khi chết/chơi lại/hết màn cuối. */
+function autoCombatAllowed(){
+  return G.started&&!G.over&&!G.shopOpen&&!G.bagOpen&&
+    !G.transitionEntering&&(G.phase==='hunt'||G.phase==='boss')&&
+    !document.body.classList.contains('menu');
+}
+function syncAutoUI(){
+  var state=!G.auto?'off':G.autoPaused?'paused':'on';
+  var label=state==='off'?'TẮT':state==='paused'?'DỪNG':'BẬT';
+  var slot=$('slotAuto'),touch=$('btnAutoTouch');
+  if(slot){
+    slot.classList.toggle('active',state==='on');
+    slot.classList.toggle('paused',state==='paused');
+    slot.setAttribute('aria-pressed',G.auto?'true':'false');
+    slot.setAttribute('aria-label',G.auto
+      ?'Tắt tự động đánh quái gần nhất':'Bật tự động đánh quái gần nhất');
+    $('autoState').textContent=label;
+  }
+  if(touch){
+    touch.classList.toggle('active',state==='on');
+    touch.classList.toggle('paused',state==='paused');
+    touch.setAttribute('aria-pressed',G.auto?'true':'false');
+    touch.setAttribute('aria-label',G.auto
+      ?'Tắt tự động đánh quái gần nhất':'Bật tự động đánh quái gần nhất');
+    $('autoTouchState').textContent=label;
+  }
+}
+function selectAutoTarget(){
+  if(!G.auto||!autoCombatAllowed()){
+    G.autoTarget=null;G.autoDist=0;return null;
+  }
+  var info=findNearestEnemy();
+  if(!info){G.autoTarget=null;G.autoDist=0;return null}
+  var desired=info.enemy,desiredDist=info.dist;
+  if(G.phase==='boss'&&G.boss&&!G.boss.dead&&
+     enemies.indexOf(G.boss)>=0){
+    var bossDist=dist2D(G.boss.x,G.boss.z,G.px,G.pz);
+    /* Đã tới giai đoạn boss thì đi thẳng tới boss, chỉ quay sang quái hộ
+       vệ khi nó đứng sát người để không bị đánh lén sau lưng. */
+    if(desired===G.boss||desiredDist>10||bossDist<=desiredDist+4){
+      desired=G.boss;desiredDist=bossDist;
+    }
+  }
+  var cur=G.autoTarget;
+  if(cur&&!cur.dead&&enemies.indexOf(cur)>=0){
+    var curDist=dist2D(cur.x,cur.z,G.px,G.pz);
+    /* Giữ mục tiêu đang đánh để không nhảy qua lại giữa hai con gần bằng
+       nhau; chỉ đổi khi con khác gần hơn rõ rệt hoặc boss đã xuất hiện. */
+    var keep=cur===desired||desiredDist>=curDist-2.2;
+    if(desired!==cur&&desired.boss&&G.phase==='boss'&&curDist>10)keep=false;
+    if(keep){desired=cur;desiredDist=curDist}
+  }
+  if(G.autoTarget!==desired){
+    G.autoStuckT=0;G.autoSideT=0;
+    G.autoCheckX=G.px;G.autoCheckZ=G.pz;
+  }
+  G.autoTarget=desired;G.autoDist=desiredDist;
+  return desired;
+}
+function setAutoAttack(on,announce){
+  on=!!on;
+  if(on&&(!G.started||G.over))return false;
+  var was=G.auto;
+  G.auto=on;G.autoPaused=false;G.autoSprint=false;
+  G.autoSkillT=on?.18:0;G.autoStuckT=0;G.autoSideT=0;
+  G.autoCheckX=G.px;G.autoCheckZ=G.pz;
+  if(on&&G.flying){
+    G.flying=false;G.vy=Math.min(G.vy,0);
+    P.mount.visible=false;P.mountGlow.visible=false;
+  }
+  if(on)selectAutoTarget();
+  else{G.autoTarget=null;G.autoDist=0}
+  syncAutoUI();
+  if(announce!==false&&was!==on){
+    if(on){
+      var sub;
+      if(G.phase==='transition'||G.phase==='cleared')
+        sub='Sẽ tự chạy tới và đánh quái gần nhất khi vào màn kế · Bấm lại để tắt';
+      else if(G.autoTarget)
+        sub=(G.phase==='boss'&&G.autoTarget.boss
+          ?'Ưu tiên boss: ':'Mục tiêu gần nhất: ')+G.autoTarget.name+' cách '+
+          Math.max(0,Math.round(G.autoDist))+
+          'm · Tự dùng kỹ năng, không tự uống thuốc · WASD/cần gạt để tạm dừng';
+      else
+        sub='Đang chờ quái xuất hiện · Tự dùng kỹ năng, không tự uống thuốc · WASD/cần gạt để tạm dừng';
+      toast('Tự Động Đánh Quái',sub,3400);
+    }else{
+      toast('Đã Tắt Tự Động Đánh','Bạn tự điều khiển nhân vật',1500);
+    }
+  }
+  return true;
+}
+function toggleAutoAttack(){
+  initAudio();
+  if(!G.started||G.over||G.shopOpen||G.bagOpen)return;
+  setAutoAttack(!G.auto,true);
+}
+function countEnemiesWithin(range){
+  var n=0;
+  for(var i=0;i<enemies.length;i++){
+    var e=enemies[i];
+    if(!e.dead&&dist2D(e.x,e.z,G.px,G.pz)<=range)n++;
+  }
+  return n;
+}
+var AUTO_PLAN={x:0,z:0,mag:0,speed:7.2,faceTarget:false};
+var AUTO_DIR={x:0,z:0};
+function makeAutoPlan(x,z,mag,speed,faceTarget){
+  AUTO_PLAN.x=x;AUTO_PLAN.z=z;AUTO_PLAN.mag=mag;
+  AUTO_PLAN.speed=speed;AUTO_PLAN.faceTarget=!!faceTarget;
+  return AUTO_PLAN;
+}
+function closestOnPolyline(pts,x,z){
+  var best={x:pts[0][0],z:pts[0][1],d:Infinity};
+  for(var i=0;i<pts.length-1;i++){
+    var a=pts[i],b=pts[i+1];
+    var vx=b[0]-a[0],vz=b[1]-a[1],len2=vx*vx+vz*vz||.001;
+    var t=clamp(((x-a[0])*vx+(z-a[1])*vz)/len2,0,1);
+    var px=a[0]+vx*t,pz=a[1]+vz*t,d=dist2D(x,z,px,pz);
+    if(d<best.d)best={x:px,z:pz,d:d};
+  }
   return best;
+}
+function steerAutoDirection(mx,mz,target){
+  var L=mapLayout(G.stage);
+  function steerAround(ox0,oz0,r,hard){
+    var ox=ox0-G.px,oz=oz0-G.pz,od=Math.hypot(ox,oz)||.001;
+    if(od>r+7)return;
+    if(!hard&&od<r)return; /* đã ở trong nước thì đi thẳng ra */
+    if(dist2D(target.x,target.z,ox0,oz0)<r+1)return;
+    var ahead=ox*mx+oz*mz;
+    var lateral=Math.abs(ox*mz-oz*mx);
+    if(od>=r&&(ahead<=0||lateral>r+1.2))return;
+    var tx=-oz/od,tz=ox/od;
+    if(tx*mx+tz*mz<0){tx=-tx;tz=-tz}
+    var strength=clamp((r+5-od)/7,0,1)*(hard?1.18:.78);
+    if(od<r){
+      mx+=(-ox/od)*.75;mz+=(-oz/od)*.75;
+      strength=Math.max(strength,.9);
+    }
+    mx+=tx*strength;mz+=tz*strength;
+  }
+  var colliders=MAP_COLLIDERS[G.stage]||[];
+  for(var i=0;i<colliders.length;i++)
+    steerAround(colliders[i].x,colliders[i].z,colliders[i].r+.85,true);
+  steerAround(L.shop.x,L.shop.z,3.2,true);
+  steerAround(L.landmark.x,L.landmark.z,(L.landmark.r||3.2)+.85,true);
+  (L.lakes||[]).forEach(function(lake){
+    steerAround(lake.x,lake.z,lake.r+1.1,false);
+  });
+  (L.channels||[]).forEach(function(ch){
+    var near=closestOnPolyline(ch.pts,G.px,G.pz);
+    if(near.d<ch.w/2+7)
+      steerAround(near.x,near.z,ch.w/2+.9,false);
+  });
+  var ml=Math.hypot(mx,mz)||1;
+  AUTO_DIR.x=mx/ml;AUTO_DIR.z=mz/ml;
+  return AUTO_DIR;
+}
+function updateAutoAttack(dt,manualMove,manualCam){
+  G.autoSprint=false;
+  if(!G.auto){G.autoPaused=false;return null}
+  var target=selectAutoTarget();
+  G.autoPaused=!!(manualMove||G.flying);
+  if(!target||G.autoPaused)return null;
+  G.autoSkillT=Math.max(0,G.autoSkillT-dt);
+  var dx=target.x-G.px,dz=target.z-G.pz;
+  var dist=Math.hypot(dx,dz)||.001,ux=dx/dist,uz=dz/dist;
+  G.autoDist=dist;
+  /* Camera tự quay ra sau lưng hướng săn quái, trừ khi người chơi đang
+     tự kéo chuột/chạm hoặc bấm Q/E. Gần mục tiêu thì quay rất chậm để
+     không gây chóng mặt khi quái chạy vòng quanh. */
+  if(!manualCam&&dist>1.2){
+    var desiredYaw=Math.atan2(-dx,-dz);
+    var rate=reduced?.45:(dist>10?1.25:dist>5?.8:.42);
+    G.yaw=angLerp(G.yaw,desiredYaw,1-Math.exp(-rate*dt));
+  }
+  /* Né vòng đòn diện rộng của boss: đang trong vòng thì chạy thẳng ra,
+     đứng sát mép vòng thì chờ đập xong mới lao vào. */
+  var boss=G.boss;
+  if(boss&&!boss.dead&&boss.slamT>0){
+    var slam=currentStageDef().slam;
+    var bdx=G.px-boss.x,bdz=G.pz-boss.z,bd=Math.hypot(bdx,bdz);
+    if(bd<slam.radius+1.25){
+      if(bd<.2){bdx=-Math.sin(G.face);bdz=-Math.cos(G.face);bd=1}
+      G.autoSprint=true;
+      return makeAutoPlan(bdx/bd,bdz/bd,1,10.5,false);
+    }
+    if(bd<slam.radius+2.35){
+      aimAtEnemy(target,false);
+      if(G.autoSkillT<=0&&dist<=19&&G.cd.s3<=0&&G.mp>=40){
+        castSkill(3,target);G.autoSkillT=.6;
+      }else if(G.autoSkillT<=0&&dist<=16.5&&G.cd.s1<=0&&G.mp>=12){
+        castSkill(1,target);G.autoSkillT=.55;
+      }
+      return null;
+    }
+  }
+  var reach=3.4+target.built.scale*.7;
+  var desired=clamp(reach*.66,2.35,4.15);
+  if(target.ranged)desired=Math.min(desired,2.55);
+  /* Kỹ năng: Thiên Lôi cho boss/Tinh Anh/đám đông, Vạn Kiếm khi bị vây
+     hoặc đánh boss cận chiến, Kiếm Khí khi mục tiêu còn trong tầm bắn.
+     Chỉ tung khi đủ linh lực và hết hồi chiêu nên không hiện cảnh báo
+     thiếu linh lực liên tục. */
+  if(G.autoSkillT<=0&&
+     ((G.cd.s3<=0&&G.mp>=40)||(G.cd.s2<=0&&G.mp>=25)||
+      (G.cd.s1<=0&&G.mp>=12))){
+    var near8=countEnemiesWithin(8),near21=countEnemiesWithin(21);
+    var mul=dmgMul();
+    if(dist<=19&&G.cd.s3<=0&&G.mp>=40&&
+       (target.boss||target.elite||near21>=3)&&target.hp>35*mul){
+      castSkill(3,target);G.autoSkillT=.6;
+    }else if(dist<=7.5&&G.cd.s2<=0&&G.mp>=25&&
+       (near8>=2||target.boss)&&(target.boss||target.hp>30*mul)){
+      castSkill(2,target);G.autoSkillT=.6;
+    }else if(dist<=16.5&&G.cd.s1<=0&&G.mp>=12&&
+       !(dist<=reach&&target.hp<=20*mul)){
+      castSkill(1,target);G.autoSkillT=.55;
+    }
+    if(target.dead||enemies.indexOf(target)<0){
+      G.autoTarget=null;G.autoDist=0;return null;
+    }
+    dx=target.x-G.px;dz=target.z-G.pz;
+    dist=Math.hypot(dx,dz)||.001;ux=dx/dist;uz=dz/dist;G.autoDist=dist;
+  }
+  if(dist<=reach*.96&&Math.abs((target.y+1)-G.py)<=4.5){
+    aimAtEnemy(target,false);
+    doAttack(target);
+    if(target.dead||enemies.indexOf(target)<0){
+      G.autoTarget=null;G.autoDist=0;return null;
+    }
+    dx=target.x-G.px;dz=target.z-G.pz;
+    dist=Math.hypot(dx,dz)||.001;ux=dx/dist;uz=dz/dist;G.autoDist=dist;
+  }
+  if(dist<1.3){
+    aimAtEnemy(target,false);
+    return makeAutoPlan(-ux,-uz,.55,7.2,true);
+  }
+  if(dist<=desired+.18){
+    aimAtEnemy(target,false);
+    G.autoStuckT=0;G.autoCheckX=G.px;G.autoCheckZ=G.pz;
+    return null;
+  }
+  var steered=steerAutoDirection(ux,uz,target);
+  var mx=steered.x,mz=steered.z;
+  /* Chống kẹt vào địa hình/công trình: chạy mãi không nhích được thì
+     lách ngang một nhịp rồi tiếp tục bám mục tiêu. */
+  G.autoStuckT+=dt;
+  if(G.autoStuckT>=1.1){
+    var moved=dist2D(G.px,G.pz,G.autoCheckX,G.autoCheckZ);
+    if(moved<.45&&dist>desired+1){G.autoSideT=.75;G.autoSide*=-1}
+    G.autoStuckT=0;G.autoCheckX=G.px;G.autoCheckZ=G.pz;
+  }
+  if(G.autoSideT>0){
+    G.autoSideT-=dt;
+    mx=mx*.35+(-uz*G.autoSide)*.9;
+    mz=mz*.35+(ux*G.autoSide)*.9;
+    var ml=Math.hypot(mx,mz)||1;mx/=ml;mz/=ml;
+  }
+  var gap=dist-desired;
+  var speed=gap>14?10.5:gap>6?8.8:7.2;
+  var mag=clamp(gap/1.35,.38,1);
+  G.autoSprint=speed>=10.5;
+  return makeAutoPlan(mx,mz,mag,speed,false);
+}
+function updateAutoMarker(){
+  var e=G.auto?G.autoTarget:null;
+  var show=!!(e&&!e.dead&&enemies.indexOf(e)>=0&&G.started&&!G.over&&
+    !G.shopOpen&&!G.bagOpen&&G.phase!=='transition'&&
+    G.phase!=='cleared'&&!document.body.classList.contains('menu'));
+  autoRing.visible=show;autoBeam.visible=show;
+  if(!show)return;
+  var pulse=reduced?0:Math.sin(G.time*5.2);
+  var s=(1.25+e.built.scale*.78)*(1+pulse*.07);
+  var color=e.boss?0xff6b8a:e.elite?0xffc04d:0xffd97a;
+  autoRing.position.set(e.x,e.y+.16,e.z);
+  autoRing.scale.set(s,s,1);
+  autoRing.material.color.set(color);
+  autoRing.material.opacity=.78+pulse*.14;
+  autoBeam.position.set(e.x,e.y+3.1,e.z);
+  autoBeam.scale.set(1,5.6,1);
+  autoBeam.material.color.set(color);
+  autoBeam.material.opacity=.3+pulse*.08;
 }
 function damageEnemy(e,amount,crit,kb){
   if(e.dead||enemies.indexOf(e)<0)return; /* quái của màn trước sau khi chuyển cảnh */
@@ -5532,11 +7743,13 @@ function hurtPlayer(amount){
   if(G.hp<=0){G.hp=0;endGame(false)}
   updateHUD();
 }
-function doAttack(){
+function doAttack(autoTarget){
   if(!G.started||G.over||G.shopOpen||G.bagOpen||G.transitionEntering||
      G.phase==='cleared'||G.phase==='transition'||G.atkCd>0)return;
   G.atkCd=.38;G.atkAnim=1;G.atkCombo=(G.atkCombo+1)%3;
-  faceNearest(7);
+  if(autoTarget&&!autoTarget.dead&&
+     dist2D(autoTarget.x,autoTarget.z,G.px,G.pz)<9)aimAtEnemy(autoTarget,false);
+  else faceNearest(7);
   SFX.swing();
   var fx=Math.sin(G.face),fz=Math.cos(G.face);
   var slashTilt=G.atkCombo===0?.55:G.atkCombo===1?-.55:1.35;
@@ -5561,7 +7774,7 @@ function doAttack(){
   });
   if(hitAny)G.mp=clamp(G.mp+3,0,G.maxMp);
 }
-function castSkill(n){
+function castSkill(n,autoTarget){
   if(!G.started||G.over||G.shopOpen||G.bagOpen||G.transitionEntering||
      G.phase==='cleared'||G.phase==='transition')return;
   var key='s'+n,s=slots[key];
@@ -5570,7 +7783,12 @@ function castSkill(n){
   G.mp-=s.mp;G.cd[key]=s.max;G.castAnim=1;G.castKind=n;
   trailColor.setRGB(.3,1.25,1.05);
   if(n===1){
-    faceNearest(24);SFX.skill1();
+    if(autoTarget&&!autoTarget.dead)aimAtEnemy(autoTarget,true);
+    else{
+      var aimTarget=faceNearest(24);
+      if(aimTarget)aimAtEnemy(aimTarget,true);
+    }
+    SFX.skill1();
     var fx=Math.sin(G.face),fz=Math.cos(G.face);
     spawnSlash(G.px+fx*1.5,G.py+1.85,G.pz+fz*1.5,G.face,0x7fe8d8,false,.15);
     burst(G.px,G.py+1.8,G.pz,0x7fe8d8,22,1.2,1.2,.55,
@@ -5615,7 +7833,9 @@ function toggleFly(){
     G.vy=0;burst(G.px,G.py+.4,G.pz,0x7fe8d8,34,3.5,2.5,.8,{size:.36});
     spawnRing(G.px,G.py,G.pz,0x54e0c8,3.6,.6);
     spawnRune(G.px,G.py,G.pz,0x54e0c8,2.8,.9,2.6);
-    toast('Ngự Kiếm Phi Hành','F để hạ xuống · bay tốn linh lực',1800);
+    toast('Ngự Kiếm Phi Hành',G.auto
+      ?'Tự động đánh tạm dừng khi bay · F để hạ xuống và đánh tiếp'
+      :'F để hạ xuống · bay tốn linh lực',1800);
   }
   updateHUD();
 }
@@ -6173,6 +8393,7 @@ function toggleBag(tab){
 
 function endGame(won){
   if(G.over)return;
+  setAutoAttack(false,false);
   closeShop();closeBag();
   G.over=true;G.won=won;
   var def=currentStageDef();
@@ -6204,12 +8425,14 @@ function endGame(won){
    máu/linh lực tối đa, vàng, trang bị và đan dược đều giữ nguyên. */
 function restartStage(stage,replay){
   var def=stageDef(stage);
+  setAutoAttack(false,false);
   cancelStageLoad(); /* huỷ bộ nạp chuyển màn nếu đang chạy dở */
   clearEnemies();
   G.stage=stage;G.stageKills=0;G.phase='hunt';G.over=false;G.won=false;
   G.nextStage=0;G.transitionT=0;G.transitionReward=false;G.transitionEntering=false;
   hideTransitionFade();
-  G.px=0;G.pz=16;G.py=terrainH(0,16);G.vy=0;G.grounded=true;G.flying=false;G.face=Math.PI;G.yaw=0;G.pitch=.34;
+  var L=mapLayout(stage);setTerrainStage(stage);
+  G.px=L.spawn.x;G.pz=L.spawn.z;G.py=terrainH(G.px,G.pz);G.vy=0;G.grounded=true;G.flying=false;G.face=L.spawn.face;G.yaw=L.spawn.yaw;G.pitch=.34;
   G.hp=G.maxHp;G.mp=G.maxMp;G.potions=Math.max(G.potions,3);
   G.combo=0;G.comboT=0;clearDrops();closeShop();closeBag();
   G.cd={s1:0,s2:0,s3:0,pot:0};G.orbitT=0;orbitGroup.visible=false;slamRing.visible=false;
@@ -6296,6 +8519,7 @@ function collectSave(){
 }
 function applySave(d){
   if(!d||typeof d!=='object')return false;
+  setAutoAttack(false,false); /* không tự bật lại khi tải tiến trình */
   cancelStageLoad();
   function num(v,lo,hi,def){v=Number(v);return isFinite(v)?clamp(v,lo,hi):def}
   /* Cấp độ luôn lấy từ bản lưu, không bao giờ tự quay về Lv.1 */
@@ -6363,9 +8587,32 @@ function applySave(d){
     setupTransition(false);
     populatedStage=0;
   }else{
-    G.px=num(d.px,-94,94,0);G.pz=num(d.pz,-94,94,16);
+    var L=mapLayout(G.stage);
+    buildStageScenery(G.stage);setTerrainStage(G.stage);
+    G.px=num(d.px,-94,94,L.spawn.x);G.pz=num(d.pz,-94,94,L.spawn.z);
+    var savedY=terrainRawH(G.stage,G.px,G.pz);
+    var invalidPos=Math.hypot(G.px,G.pz)>92||savedY>10.5||
+      ((G.stage===5||G.stage===8)&&savedY<1.05)||
+      mapWaterAt(G.stage,G.px,G.pz).slow>0||
+      dist2D(G.px,G.pz,L.shop.x,L.shop.z)<2.9||
+      dist2D(G.px,G.pz,L.landmark.x,L.landmark.z)<(L.landmark.r||3.2)+.7;
+    if(!invalidPos){
+      var colliders=MAP_COLLIDERS[G.stage]||[];
+      for(var ci=0;ci<colliders.length;ci++)
+        if(dist2D(G.px,G.pz,colliders[ci].x,colliders[ci].z)<colliders[ci].r+.7){
+          invalidPos=true;break;
+        }
+    }
+    if(invalidPos){
+      /* Vị trí cũ có thể nằm trong nhà/sông/biển của bản đồ mới:
+         đưa về điểm xuất phát của màn, giữ nguyên mọi tiến trình. */
+      G.px=L.spawn.x;G.pz=L.spawn.z;
+      G.face=L.spawn.face;G.yaw=L.spawn.yaw;
+    }else{
+      G.face=num(d.face,-100,100,L.spawn.face);
+      G.yaw=num(d.yaw,-100,100,L.spawn.yaw);
+    }
     G.py=terrainH(G.px,G.pz);G.vy=0;G.grounded=true;G.flying=false;
-    G.face=num(d.face,-100,100,Math.PI);G.yaw=num(d.yaw,-100,100,0);
     P.mount.visible=false;P.mountGlow.visible=false;
     applyStageVisuals(G.stage);
     if(populatedStage!==G.stage){
@@ -6598,6 +8845,7 @@ window.addEventListener('keydown',function(e){
   initAudio();
   if(!G.started&&(e.code==='Enter'||e.code==='Space')){startGame();return}
   if(e.code==='KeyJ')doAttack();
+  if(e.code==='KeyT'&&G.started)toggleAutoAttack();
   if(e.code==='Digit1')castSkill(1);
   if(e.code==='Digit2')castSkill(2);
   if(e.code==='Digit3')castSkill(3);
@@ -6612,6 +8860,7 @@ window.addEventListener('keydown',function(e){
   if(e.code==='Escape'){
     if(G.bagOpen)closeBag();
     else if(G.shopOpen)closeShop();
+    else if(G.auto)setAutoAttack(false,true);
   }
   if(e.code==='Space')doJump();
 });
@@ -6691,6 +8940,9 @@ bindBtn('slotMp',useMpPotion);
 bindBtn('btnPotT',usePotion);
 bindBtn('btnMpT',useMpPotion);
 bindBtn('btnJump',doJump);
+$('slotAuto').addEventListener('click',toggleAutoAttack);
+$('btnAutoTouch').addEventListener('click',toggleAutoAttack);
+syncAutoUI();
 $('btnShop').addEventListener('click',function(){toggleShop()});
 $('goldRow').addEventListener('click',function(){toggleShop()});
 $('btnShopClose').addEventListener('click',function(){closeShop()});
@@ -6848,6 +9100,7 @@ if(document.body.classList.contains('touch')){
     '<div><b>Cần gạt trái</b> Di chuyển</div>'+
     '<div><b>Vuốt màn hình</b> Xoay camera · chụm 2 ngón zoom</div>'+
     '<div><b>Nút Đánh</b> Đánh thường (giữ để đánh liên tục)</div>'+
+    '<div><b>Nút Tự Đánh</b> Tự chạy tới và đánh quái gần nhất; kéo cần gạt để tạm dừng</div>'+
     '<div><b>Kiếm Khí / Vạn Kiếm / Lôi</b> Ba kỹ năng</div>'+
     '<div><b>Bay</b> Ngự kiếm phi hành</div>'+
     '<div><b>Nhảy</b> Nhảy lên</div>'+
@@ -6864,7 +9117,7 @@ window.addEventListener('resize',function(){
 
 /* ================= Update loops ================= */
 function updatePlayer(dt){
-  var ix=0,iz=0;
+  var ix=0,iz=0,autoPlan=null;
   if(G.started&&!G.over&&!G.transitionEntering){
     if(keys.KeyW||keys.ArrowUp)iz+=1;
     if(keys.KeyS||keys.ArrowDown)iz-=1;
@@ -6873,25 +9126,40 @@ function updatePlayer(dt){
     ix+=joyVec.x;iz-=joyVec.y;
     if(keys.KeyQ)G.yaw+=dt*1.9;
     if(keys.KeyE)G.yaw-=dt*1.9;
+    /* Người chơi chạm WASD/cần gạt là giành quyền điều khiển ngay;
+       thả ra thì chế độ tự đánh tiếp tục bám quái gần nhất. */
+    if(G.auto)autoPlan=updateAutoAttack(dt,
+      Math.hypot(ix,iz)>.18,!!(dragging||keys.KeyQ||keys.KeyE));
     if(atkHeld||keys.KeyJ)doAttack();
+  }else if(G.auto){
+    G.autoPaused=false;G.autoSprint=false;
   }
-  var mag=Math.min(1,Math.hypot(ix,iz));
+  var mag=autoPlan?autoPlan.mag:Math.min(1,Math.hypot(ix,iz));
   G.moveMag=lerp(G.moveMag,mag,1-Math.pow(.0001,dt));
   var inTransition=G.phase==='transition';
-  var inWater=!inTransition&&dist2D(G.px,G.pz,POND.x,POND.z)<POND.r&&!G.flying;
-  var speed=(G.flying?13.5:(keys.ShiftLeft||keys.ShiftRight)?10.5:7.2)*(1+G.equip.boots*.05);
-  if(inWater)speed=4.2;
+  var waterInfo=!inTransition&&!G.flying?mapWaterAt(G.stage,G.px,G.pz):null;
+  var inWater=!!(waterInfo&&waterInfo.slow>0);
+  var speed=(G.flying?13.5:autoPlan?autoPlan.speed:
+    (keys.ShiftLeft||keys.ShiftRight)?10.5:7.2)*(1+G.equip.boots*.05);
+  if(inWater)speed=Math.min(speed,waterInfo.slow*(1+G.equip.boots*.05));
   if(mag>.08){
-    var fx=-Math.sin(G.yaw),fz=-Math.cos(G.yaw);
-    var rx=Math.cos(G.yaw),rz=-Math.sin(G.yaw);
-    var mx=(fx*iz+rx*ix),mz=(fz*iz+rz*ix);
-    var ml=Math.hypot(mx,mz)||1;mx/=ml;mz/=ml;
+    var mx,mz;
+    if(autoPlan){
+      mx=autoPlan.x;mz=autoPlan.z;
+    }else{
+      var fx=-Math.sin(G.yaw),fz=-Math.cos(G.yaw);
+      var rx=Math.cos(G.yaw),rz=-Math.sin(G.yaw);
+      mx=(fx*iz+rx*ix);mz=(fz*iz+rz*ix);
+      var ml=Math.hypot(mx,mz)||1;mx/=ml;mz/=ml;
+    }
     G.px+=mx*speed*mag*dt;G.pz+=mz*speed*mag*dt;
-    var targetFace=Math.atan2(mx,mz);
+    var targetFace=(autoPlan&&autoPlan.faceTarget&&G.autoTarget)
+      ?Math.atan2(G.autoTarget.x-G.px,G.autoTarget.z-G.pz)
+      :Math.atan2(mx,mz);
     G.face=angLerp(G.face,targetFace,1-Math.pow(.000001,dt));
     G.runPhase+=dt*(G.flying?6:speed*1.55);
     if(inWater&&G.grounded&&Math.random()<dt*7)
-      burst(G.px,0.3,G.pz,0xbfe6f5,5,1.6,2.2,.5);
+      burst(G.px,waterInfo.y+.22,G.pz,waterInfo.splash,5,1.6,2.2,.5);
     if(G.flying&&Math.random()<dt*40)
       burst(G.px-Math.sin(G.face)*1.6,G.py+.1,G.pz-Math.cos(G.face)*1.6,0x7fe8d8,2,.4,.4,.55);
   }
@@ -6905,11 +9173,9 @@ function updatePlayer(dt){
     var dc=Math.hypot(G.px,G.pz);
     if(dc>94){G.px*=94/dc;G.pz*=94/dc}
   }
+  if(!inTransition&&(!G.flying||G.py<terrainH(G.px,G.pz)+5))
+    resolvePlayerColliders();
   var groundY=inTransition?TRANSITION.y:terrainH(G.px,G.pz);
-  if(!inTransition&&(!G.flying||G.py<groundY+5)){
-    var pd=dist2D(G.px,G.pz,0,-34);
-    if(pd<8.6&&pd>.01){G.px+=(G.px-0)/pd*(8.6-pd);G.pz+=(G.pz+34)/pd*(8.6-pd)}
-  }
   /* Vertical */
   if(G.flying){
     var targetY=groundY+6.2;
@@ -7141,6 +9407,7 @@ function updateEnemies(dt){
   enemies.forEach(function(e){
     var b=e.built;
     if(e.dead){
+      e.vx=0;e.vz=0;
       e.deathT+=dt;
       b.g.rotation.z=lerp(b.g.rotation.z,Math.PI/2,dt*5);
       if(e.deathT>1.1)b.g.position.y-=dt*.8;
@@ -7156,6 +9423,7 @@ function updateEnemies(dt){
       return;
     }
     var dx=G.px-e.x,dz=G.pz-e.z,dist=Math.hypot(dx,dz);
+    var oldX=e.x,oldZ=e.z;
     var playerHigh=G.py-e.y>3.4;
     if(G.started&&!G.over&&dist<(e.boss&&G.stage>=2?21:17))e.aggro=true;
     if(dist>46)e.aggro=false;
@@ -7272,6 +9540,10 @@ function updateEnemies(dt){
       var sx=e.x-o.x,sz=e.z-o.z,sd=Math.hypot(sx,sz);
       if(sd>0&&sd<2.2){mvx+=sx/sd*.6;mvz+=sz/sd*.6}
     });
+    if(spd>0&&e.hover<1){
+      var eWater=mapWaterAt(G.stage,e.x,e.z);
+      if(eWater.slow>0)spd=Math.min(spd,eWater.slow*.92);
+    }
     var ml=Math.hypot(mvx,mvz);
     if(ml>.01&&spd>0){
       mvx/=Math.max(1,ml);mvz/=Math.max(1,ml);
@@ -7285,6 +9557,9 @@ function updateEnemies(dt){
     e.kbx*=Math.pow(.001,dt);e.kbz*=Math.pow(.001,dt);
     var dc=Math.hypot(e.x,e.z);
     if(dc>95){e.x*=95/dc;e.z*=95/dc}
+    if(e.hover<2.5)resolveMapColliders(e,e.boss?1.15:.62);
+    e.vx=(e.x-oldX)/Math.max(dt,.001);
+    e.vz=(e.z-oldZ)/Math.max(dt,.001);
     e.y=terrainH(e.x,e.z);
     e.phase+=dt*(3+e.moving*7);
     var lunge=e.windup>0?Math.sin(e.windup/.42*Math.PI)*.55:0;
@@ -7490,6 +9765,25 @@ function updateEffects(dt){
 }
 function updateAmbient(dt){
   updateTransition(dt);
+  var waterMat=MAP_WATER_MATS[G.stage];
+  if(waterMat&&waterMat.userData.bump)
+    waterMat.userData.bump.offset.set(G.time*.014,G.time*.01);
+  MAP_ANIMATED.forEach(function(a){
+    var parent=a.obj.parent;
+    if(!parent||!parent.visible)return;
+    if(a.kind==='rings'){
+      a.obj.rotation.y+=dt*(reduced?.08:.32);
+      a.obj.rotation.x=Math.sin(G.time*.35+a.phase)*.16;
+    }else if(a.kind==='planet'){
+      a.obj.position.y=a.baseY+Math.sin(G.time*.45+a.phase)*(reduced?.25:.8);
+      a.obj.rotation.y+=dt*.12;
+    }else{
+      a.obj.position.y=a.baseY+Math.sin(G.time*1.25+a.phase)*(reduced?.08:.22);
+      a.obj.rotation.z=Math.sin(G.time*.9+a.phase)*(reduced?.015:.045);
+      if(a.kind==='skyboat')
+        a.obj.rotation.x=Math.sin(G.time*.7+a.phase)*.035;
+    }
+  });
   islands.forEach(function(isl){
     isl.g.position.y=isl.baseY+Math.sin(G.time*.4+isl.phase)*(reduced?.25:.9);
     isl.g.rotation.y+=dt*.012;
@@ -7551,8 +9845,13 @@ function updateCamera(dt){
       camera.position.set(7.5+Math.sin(G.time*.12)*1.8,TRANSITION.y+5.6,TRANSITION.z+18);
       camera.lookAt(0,TRANSITION.y+3.2,TRANSITION.portalZ+4);
     }else{
-      camera.position.set(7.5+Math.sin(G.time*.12)*1.8,terrainH(0,16)+5.4,30.5);
-      camera.lookAt(0,terrainH(0,0)+2.4,-8);
+      var fx=Math.sin(G.face),fz=Math.cos(G.face);
+      var side=Math.sin(G.time*.12)*1.8;
+      camera.position.set(
+        G.px-fx*13.5+fz*side,
+        G.py+5.4,
+        G.pz-fz*13.5-fx*side);
+      camera.lookAt(G.px+fx*8,G.py+2.4,G.pz+fz*8);
     }
     if(Math.abs(fovCur-55)>.01){fovCur=55;camera.fov=55;camera.updateProjectionMatrix()}
     return;
@@ -7589,7 +9888,7 @@ function updateCamera(dt){
     camera.position.z+=Math.cos(G.time*43.1+.6)*G.shake*.22;
   }
   camera.lookAt(camLookV);
-  var sprinting=(keys.ShiftLeft||keys.ShiftRight)&&G.moveMag>.5;
+  var sprinting=((keys.ShiftLeft||keys.ShiftRight)||G.autoSprint)&&G.moveMag>.5;
   var fovT=reduced?55:G.flying?60.5:sprinting?57.5:55+G.moveMag*1.1;
   fovCur=lerp(fovCur,fovT,dampK(3.5,dt));
   if(Math.abs(camera.fov-fovCur)>.01){
@@ -7674,6 +9973,7 @@ function frame(now){
     updateCamera(dt);
     updateFloaters(dt);
     updateHUD(); /* đã có bộ nhớ đệm: chỉ ghi DOM khi giá trị đổi */
+    updateAutoMarker();
     mmT-=dt;if(mmT<=0){mmT=.12;drawMinimap()}
     renderFrame();
   }catch(err){
