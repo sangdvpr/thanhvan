@@ -119,6 +119,69 @@
   #authMsg{font-size:12.5px;margin-top:8px;line-height:1.45;color:#a8e6b0;display:none}
   #authMsg.err{color:#ff9d9d}
   #btnInstall{display:none;margin:14px auto 0}
+  /* ---------- Vàng + liên kích ---------- */
+  #goldRow{display:flex;align-items:center;gap:6px;margin-top:6px;cursor:pointer;width:fit-content;padding:2px 8px 2px 3px;border-radius:999px;border:1px solid rgba(255,217,122,.45);background:rgba(60,40,4,.45)}
+  #goldRow svg{width:19px;height:19px;fill:none;stroke:#ffd97a;stroke-width:1.9;stroke-linejoin:round}
+  #goldAmt{font-weight:800;font-size:14px;color:#ffe9a8;font-variant-numeric:tabular-nums;line-height:1}
+  #goldRow .shopHint{font-size:10px;font-weight:700;color:#cfe3d8;opacity:.85}
+  #goldRow.pop{animation:goldPop .32s ease-out}
+  @keyframes goldPop{35%{transform:scale(1.14)}}
+  #combo{position:fixed;right:16px;top:42%;z-index:20;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s}
+  #combo .n{font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:34px;color:#ffd97a;text-shadow:0 3px 12px rgba(0,0,0,.85),0 0 24px rgba(255,170,40,.6);line-height:1}
+  #combo .t{font-size:11px;font-weight:800;letter-spacing:.14em;color:#ffe9b0;text-shadow:0 2px 6px #000}
+  #combo.pop .n{animation:goldPop .22s ease-out}
+  .dmgNum.gold{color:#ffd97a;font-size:15px}
+  .dmgNum.gem{color:#8ff2dc;font-size:16px}
+  /* ---------- Shop: Bách Bảo Các ---------- */
+  #shopCard{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:45;width:min(94vw,724px);max-height:92dvh;overflow:auto;padding:20px 22px 16px;background:linear-gradient(165deg,rgba(10,36,34,.96),rgba(10,18,22,.97));border:1px solid rgba(212,162,74,.75);border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.7),inset 0 0 60px rgba(212,162,74,.10);display:none}
+  #shopHead{display:flex;align-items:center;gap:12px}
+  #shopHead .seal{display:inline-grid;place-items:center;width:42px;height:42px;flex:none;border-radius:8px;background:#b03a2e;color:#fff;font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:22px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+  #shopHead h2{font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:25px;margin:0;color:#ffe9a8;letter-spacing:.05em;text-align:left}
+  #shopHead .sub{font-size:12px;color:#b9d8c8;text-align:left}
+  #shopGold{margin-left:auto;display:flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,217,122,.6);background:rgba(60,40,4,.55);font-weight:800;color:#ffe9a8;font-size:16px;font-variant-numeric:tabular-nums}
+  #shopGold svg{width:21px;height:21px;fill:none;stroke:#ffd97a;stroke-width:1.9;stroke-linejoin:round}
+  #shopGold.shake{animation:shopShake .35s}
+  @keyframes shopShake{20%{transform:translateX(-4px)}45%{transform:translateX(4px)}70%{transform:translateX(-3px)}}
+  #btnShopClose{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid rgba(212,162,74,.55);background:rgba(6,24,26,.7);color:#ffe9b0;font-size:17px;cursor:pointer}
+  #shopStats{display:flex;flex-wrap:wrap;gap:6px 14px;margin:13px 0 4px;padding:9px 12px;border-radius:10px;background:rgba(6,24,26,.55);border:1px solid rgba(212,162,74,.3);font-size:12px;color:#cfe3d8}
+  #shopStats b{color:#ffd97a}
+  #shopGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px;margin-top:12px}
+  .shopItem{display:flex;flex-direction:column;gap:5px;min-width:0;padding:12px 13px;border-radius:12px;border:1px solid rgba(212,162,74,.38);background:linear-gradient(165deg,rgba(20,52,48,.75),rgba(8,24,26,.85));text-align:left}
+  .shopItem .top{display:flex;align-items:center;gap:10px}
+  .shopItem .ico{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:10px;border:1px solid rgba(255,217,122,.5);background:radial-gradient(circle at 50% 30%,rgba(212,162,74,.35),rgba(6,22,24,.9))}
+  .shopItem .ico svg{width:25px;height:25px;fill:none;stroke:#ffe9b0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .shopItem .ico.blue svg{stroke:#8fd0ff}
+  .shopItem .ico.green svg{stroke:#9df0a8}
+  .shopItem .ico.pink svg{stroke:#ffb8d4}
+  .shopItem .nm{font-weight:800;font-size:14px;color:#f3ead2;line-height:1.25;overflow-wrap:anywhere}
+  .shopItem .top>div{min-width:0}
+  .shopItem .lv{font-size:11px;color:#ffd97a;font-weight:700}
+  .shopItem .pips{display:flex;gap:3px;margin-top:3px}
+  .shopItem .pips i{flex:1;max-width:13px;height:5px;border-radius:3px;background:rgba(255,255,255,.16)}
+  .shopItem .pips i.on{background:linear-gradient(90deg,#d4a24a,#ffe9a8)}
+  .shopItem .ds{font-size:12px;line-height:1.45;color:#b9d8c8;flex:1}
+  .shopItem .own{font-size:11.5px;color:#a8e6b0;font-weight:700}
+  .buyBtn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border-radius:9px;border:1px solid #8a6420;background:linear-gradient(180deg,#ffe9a8,#d4a24a);color:#2a1c05;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;font-variant-numeric:tabular-nums}
+  .buyBtn svg{width:17px;height:17px;fill:none;stroke:#7a5410;stroke-width:2;stroke-linejoin:round}
+  .buyBtn:active{transform:scale(.96)}
+  .buyBtn.poor{background:rgba(40,44,44,.85);border-color:rgba(255,255,255,.18);color:#9db3a8}
+  .buyBtn.poor svg{stroke:#9db3a8}
+  .buyBtn.maxed{background:rgba(20,52,48,.9);border-color:rgba(168,230,176,.5);color:#a8e6b0;pointer-events:none}
+  #shopMsg{min-height:19px;margin-top:11px;font-size:13px;color:#a8e6b0;text-align:center}
+  #shopMsg.err{color:#ff9d9d}
+  #shopFoot{font-size:11.5px;color:#8fae9f;text-align:center;margin-top:2px}
+  #shopPrompt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:22;display:none;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,217,122,.7);background:rgba(10,30,28,.92);color:#ffe9b0;font-family:inherit;font-weight:800;font-size:13.5px;cursor:pointer;box-shadow:0 8px 26px rgba(0,0,0,.55)}
+  body.touch #shopPrompt{bottom:calc(232px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  /* Nút thuốc cảm ứng (trái, trên cần gạt) */
+  #touchPots{position:fixed;left:16px;bottom:calc(166px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:21;display:none;flex-direction:column;gap:10px}
+  body.touch #touchPots{display:flex}
+  body.menu #touchPots,body.menu #combo{display:none!important}
+  .potBtn{position:relative;width:54px;height:54px;border-radius:50%;border:1.5px solid rgba(255,233,176,.55);background:radial-gradient(circle at 50% 30%,rgba(46,125,116,.75),rgba(6,22,24,.88));color:#ffe9b0;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}
+  .potBtn svg{width:22px;height:22px;fill:none;stroke:#9df0a8;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .potBtn.mp svg{stroke:#8fd0ff}
+  .potBtn small{font-size:8.5px;font-weight:700}
+  .potBtn .cnt{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#d4a24a;color:#2a1c05;font-size:11px;font-weight:900;display:grid;place-items:center}
+  .potBtn:active{transform:scale(.92)}
   #installHint{display:none;font-size:12.5px;color:#b9d8c8;line-height:1.55;margin-top:10px}
   @media (max-width:760px){
     #playerPlate{min-width:0;padding:7px 11px 7px 7px;left:8px;top:calc(8px + env(safe-area-inset-top,0px))}
@@ -132,6 +195,11 @@
     #targetPlate .bar{width:148px}
     #tName{font-size:13.5px}
     .ctrlGrid{grid-template-columns:1fr}
+    #shopCard{padding:15px 14px 12px}
+    #shopGrid{grid-template-columns:1fr 1fr;gap:8px}
+    .shopItem{padding:10px}
+    #shopHead h2{font-size:20px}
+    #combo{top:34%}
     .card{padding:20px 20px 18px}
   }
 </style>
@@ -149,8 +217,13 @@
     <div class="bar"><i id="hpFill"></i><span id="hpText"></span></div>
     <div class="bar mp"><i id="mpFill"></i><span id="mpText"></span></div>
     <div class="bar xp"><i id="xpFill"></i></div>
+    <div id="goldRow" role="button" aria-label="Mở shop Bách Bảo Các" title="Mở shop (phím B)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><rect x="9.4" y="9.4" width="5.2" height="5.2"/></svg>
+      <span id="goldAmt">60</span><span class="shopHint">B · Shop</span>
+    </div>
   </div>
 </div>
+<div id="combo"><div class="n" id="comboN">x5</div><div class="t">LIÊN KÍCH</div></div>
 
 <div id="targetPlate" class="plate">
   <div id="tName">Yêu thú</div>
@@ -161,6 +234,7 @@
   <div id="minimapWrap" class="plate"><canvas id="minimap" width="132" height="132"></canvas></div>
   <div id="quest" class="plate"><b id="questTitle">Màn 1 · Thanh Vân Sơn</b><br><span id="questText">Tiêu diệt yêu thú quanh Thanh Vân Sơn</span><br><span class="prog" id="questProg">0 / 8</span></div>
   <div id="utilRow">
+    <button class="utilBtn" id="btnShop" aria-label="Mở shop Bách Bảo Các" title="Shop Bách Bảo Các (B)"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:#ffe9b0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M5 8 L6.2 20 H17.8 L19 8 M3.5 8 H20.5 M9 8 a3 3 0 0 1 6 0"/></svg></button>
     <button class="utilBtn" id="btnQuality" aria-label="Chất lượng đồ hoạ" title="Chất lượng đồ hoạ">✦</button>
     <button class="utilBtn" id="btnSound" aria-label="Bật tắt âm thanh">♪</button>
     <button class="utilBtn" id="btnHelp" aria-label="Hướng dẫn">?</button>
@@ -175,6 +249,7 @@
   <button class="slot" id="slotS3" aria-label="Thiên Lôi"><span class="key">3</span><svg viewBox="0 0 24 24"><path d="M13 2 L5 13.5 H11 L9.5 22 L19 10 H12.8 Z"/></svg><span class="nm">Thiên Lôi</span><i class="cd"></i></button>
   <button class="slot" id="slotFly" aria-label="Ngự kiếm phi hành"><span class="key">F</span><svg viewBox="0 0 24 24"><path d="M2.5 17.5 L21.5 6.5 M14 9.5 L17.5 12.5 M5 14.5 C7 18 10 19.5 13.5 19 M8 11.5 C9 14.5 11.5 16 14.5 15.8"/></svg><span class="nm">Ngự Kiếm</span><i class="cd"></i></button>
   <button class="slot" id="slotPot" aria-label="Uống thuốc hồi máu"><span class="key">H</span><span class="cnt" id="potCnt">5</span><svg viewBox="0 0 24 24"><path d="M10 3 H14 M11 3 V8 C8 9.5 6.5 12 6.5 15 a5.5 5.5 0 0 0 11 0 C17.5 12 16 9.5 13 8 V3 M9.5 15 H14.5 M12 12.5 V17.5"/></svg><span class="nm">Hồi Huyết</span><i class="cd"></i></button>
+  <button class="slot" id="slotMp" aria-label="Uống Linh Lực Đan"><span class="key">G</span><span class="cnt" id="mpCnt">2</span><svg viewBox="0 0 24 24" style="stroke:#8fd0ff"><path d="M12 3 C12 3 6 10.5 6 15 a6 6 0 0 0 12 0 C18 10.5 12 3 12 3 Z M9.5 15.5 a2.8 2.8 0 0 0 2.5 3"/></svg><span class="nm">Linh Đan</span><i class="cd"></i></button>
 </div>
 
 <div id="joystick"><div id="stick"></div></div>
@@ -186,6 +261,12 @@
   <button class="tBtn" id="btnS1" aria-label="Kiếm Khí"><svg viewBox="0 0 24 24"><path d="M20 4 C11 6 6 11 4 20 C13 18 18 13 20 4 Z"/></svg><small>Kiếm Khí</small><i class="cd"></i></button>
   <button class="tBtn" id="btnAtk" aria-label="Đánh"><svg viewBox="0 0 24 24"><path d="M4 20 L16.5 7.5 M16.5 7.5 L20 4 L19.4 8.6 L15.4 9.4 M13 11 L16 14"/></svg><small>Đánh</small></button>
 </div>
+
+<div id="touchPots">
+  <button class="potBtn" id="btnPotT" aria-label="Uống thuốc hồi máu"><span class="cnt" id="potCntT">5</span><svg viewBox="0 0 24 24"><path d="M10 3 H14 M11 3 V8 C8 9.5 6.5 12 6.5 15 a5.5 5.5 0 0 0 11 0 C17.5 12 16 9.5 13 8 V3 M9.5 15 H14.5 M12 12.5 V17.5"/></svg><small>Hồi Huyết</small></button>
+  <button class="potBtn mp" id="btnMpT" aria-label="Uống Linh Lực Đan"><span class="cnt" id="mpCntT">2</span><svg viewBox="0 0 24 24"><path d="M12 3 C12 3 6 10.5 6 15 a6 6 0 0 0 12 0 C18 10.5 12 3 12 3 Z"/></svg><small>Linh Đan</small></button>
+</div>
+<button id="shopPrompt" type="button">Bách Bảo Các · Chạm để mua đồ</button>
 
 <div id="toast"><div class="big" id="toastBig"></div><div class="sub" id="toastSub"></div></div>
 
@@ -200,7 +281,8 @@
     <div><b>1 · 2 · 3</b> Kiếm Khí · Vạn Kiếm · Thiên Lôi</div>
     <div><b>F</b> Ngự kiếm phi hành</div>
     <div><b>Space</b> Nhảy &nbsp; <b style="min-width:0">Shift</b> Chạy nhanh</div>
-    <div><b>H</b> Uống thuốc hồi máu</div>
+    <div><b>H / G</b> Hồi Huyết Đan / Linh Lực Đan</div>
+    <div><b>B</b> Shop Bách Bảo Các — đánh quái rơi vàng, nhặt để mua đồ</div>
     <div><b>Q / E</b> Xoay camera</div>
     <div style="grid-column:1/-1"><b>✦ Góc phải</b> Chất lượng đồ hoạ: Cao / Trung / Thấp — game tự chỉnh độ phân giải để giữ khung hình mượt</div>
   </div>
@@ -222,6 +304,22 @@
   <button class="bigBtn" id="btnStart">Vào Tiên Cảnh</button>
   <div><button class="authBtn" id="btnInstall" type="button">⬇ Cài đặt ứng dụng</button></div>
   <p id="installHint"></p>
+</div>
+
+<div id="shopCard" role="dialog" aria-label="Shop Bách Bảo Các">
+  <div id="shopHead">
+    <div class="seal">寶</div>
+    <div>
+      <h2>Bách Bảo Các</h2>
+      <div class="sub">Đánh quái rơi vàng — ghé tiệm sắm đan dược, nâng cấp trang bị</div>
+    </div>
+    <div id="shopGold"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><rect x="9.4" y="9.4" width="5.2" height="5.2"/></svg><span id="shopGoldAmt">60</span></div>
+    <button id="btnShopClose" aria-label="Đóng shop">✕</button>
+  </div>
+  <div id="shopStats"></div>
+  <div id="shopGrid"></div>
+  <div id="shopMsg"></div>
+  <div id="shopFoot">Quái Tinh Anh (vòng vàng dưới chân) rơi vàng gấp nhiều lần · Liên kích cao, vàng rơi càng nhiều · B / Esc để đóng</div>
 </div>
 
 <div class="card" id="endCard">
@@ -273,7 +371,12 @@ var SFX={
   petal:function(){tone(920,1420,.18,'sine',.04);noiseBurst(.14,3200,.03)},
   queen:function(){[880,1174,1568,1174,880].forEach(function(f,i){tone(f,f*.94,.4,'triangle',.09,i*.13)});tone(110,82,.9,'sawtooth',.1,.1)},
   stage:function(){[659,784,988,1318,1568].forEach(function(f,i){tone(f,f,.5,'triangle',.1,i*.13)});noiseBurst(.7,2600,.05)},
-  win:function(){[523,659,784,1046,1318].forEach(function(f,i){tone(f,f,.45,'triangle',.12,i*.14)})}
+  win:function(){[523,659,784,1046,1318].forEach(function(f,i){tone(f,f,.45,'triangle',.12,i*.14)})},
+  coin:function(streak){var f=1240+Math.min(10,streak||0)*70;tone(f,f*1.5,.13,'sine',.075);tone(f*1.5,f*2,.16,'sine',.05,.05)},
+  gem:function(){[1046,1318,1568,2093].forEach(function(f,i){tone(f,f,.22,'sine',.07,i*.06)})},
+  buy:function(){noiseBurst(.12,4200,.09);[880,1174,1568].forEach(function(f,i){tone(f,f,.2,'triangle',.09,i*.07)})},
+  error:function(){tone(196,147,.22,'square',.06);tone(147,110,.26,'square',.05,.1)},
+  elite:function(){tone(659,988,.3,'triangle',.09);tone(988,1318,.34,'triangle',.07,.1)}
 };
 
 /* ================= Renderer / Scene ================= */
@@ -1370,6 +1473,97 @@ function roofTier(parent,y,w){
     var l=box(.62,.8,.62,MAT.glow,x,4.6,.75,g);l.castShadow=false;
   });
 })();
+
+/* ================= Quầy shop Bách Bảo Các ================= */
+var SHOP_POS={x:7.6,z:13.2};
+(function shopStall(){
+  var g=new THREE.Group();
+  g.position.set(SHOP_POS.x,terrainH(SHOP_POS.x,SHOP_POS.z),SHOP_POS.z);
+  g.rotation.y=-.62; /* mặt quầy hướng ra đường đá và điểm xuất phát */
+  scene.add(g);
+  /* Quầy gỗ + mặt quầy */
+  box(4.6,1.05,1.5,MAT.wood,0,.53,0,g);
+  box(4.9,.14,1.8,MAT.red,0,1.12,0,g);
+  box(4.6,.5,.1,MAT.cream,0,.62,.78,g);
+  /* Bốn cột + mái vải sọc */
+  [[-2.15,-.85],[2.15,-.85],[-2.15,.85],[2.15,.85]].forEach(function(c){
+    var pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.11,3.3,8),MAT.red);
+    pole.position.set(c[0],1.65,c[1]);pole.castShadow=true;g.add(pole);
+  });
+  var canopyTex=makeTex(256,128,function(c2,w,h){
+    for(var i=0;i<8;i++){c2.fillStyle=i%2?'#f3e3c2':'#b03a2e';c2.fillRect(i*w/8,0,w/8,h)}
+    c2.fillStyle='rgba(0,0,0,.14)';c2.fillRect(0,h-16,w,16);
+  },1,1);
+  var canopy=new THREE.Mesh(new THREE.BoxGeometry(5.3,.12,2.7),
+    new THREE.MeshStandardMaterial({map:canopyTex,roughness:.85}));
+  canopy.position.y=3.42;canopy.rotation.x=.1;canopy.castShadow=true;g.add(canopy);
+  var canopyEdge=box(5.3,.34,.08,new THREE.MeshStandardMaterial(
+    {map:canopyTex,roughness:.85}),0,3.22,1.36,g);
+  canopyEdge.castShadow=false;
+  /* Biển hiệu Bách Bảo Các */
+  var signTex=makeTex(512,128,function(c2,w,h){
+    c2.fillStyle='#2a1c05';c2.fillRect(0,0,w,h);
+    c2.strokeStyle='#d4a24a';c2.lineWidth=7;c2.strokeRect(9,9,w-18,h-18);
+    c2.fillStyle='#ffe9a8';c2.textAlign='center';c2.textBaseline='middle';
+    c2.font='900 56px Georgia,"Times New Roman",serif';
+    c2.fillText('BÁCH BẢO CÁC',w/2+26,h/2+3);
+    c2.fillStyle='#b03a2e';c2.fillRect(26,24,80,80);
+    c2.fillStyle='#fff';c2.font='900 54px Georgia,serif';
+    c2.fillText('寶',66,h/2+4);
+  },1,1);
+  var sign=new THREE.Mesh(new THREE.BoxGeometry(3.9,.95,.12),
+    [MAT.wood,MAT.wood,MAT.wood,MAT.wood,
+     new THREE.MeshStandardMaterial({map:signTex,roughness:.7}),MAT.wood]);
+  sign.position.set(0,2.62,1.02);sign.castShadow=true;g.add(sign);
+  /* Đèn lồng hai bên biển */
+  [-2.35,2.35].forEach(function(x){
+    var lamp=box(.42,.56,.42,MAT.glow,x,2.5,.95,g);lamp.castShadow=false;
+    var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:spriteTex,
+      color:0xffc978,transparent:true,opacity:.5,depthWrite:false}));
+    halo.scale.set(2.1,2.1,1);halo.position.set(x,2.5,.95);g.add(halo);
+    box(.5,.09,.5,MAT.roof,x,2.84,.95,g);
+  });
+  /* Hàng bày trên quầy: thỏi vàng, bình đan, kiếm, ngọc bội */
+  for(var i=0;i<6;i++){
+    var ingot=box(.52,.2,.3,MAT.gold,-1.85+(i%3)*.62,1.3+Math.floor(i/3)*.22,.28,g);
+    ingot.rotation.y=rand(-.3,.3);
+  }
+  [[-.15,0x53c96a],[.42,0x4da3e8],[.95,0xf28bb4]].forEach(function(b){
+    var bottle=new THREE.Mesh(new THREE.SphereGeometry(.27,14,12),
+      new THREE.MeshStandardMaterial({color:b[1],emissive:b[1],
+        emissiveIntensity:.45,roughness:.3}));
+    bottle.position.set(b[0],1.47,.3);bottle.scale.y=1.15;bottle.castShadow=true;g.add(bottle);
+    var neck=new THREE.Mesh(new THREE.CylinderGeometry(.1,.14,.3,8),MAT.wood);
+    neck.position.set(b[0],1.86,.3);g.add(neck);
+  });
+  var sword=buildSword(.92);
+  sword.position.set(1.75,1.62,.25);sword.rotation.z=1.25;sword.rotation.y=.4;g.add(sword);
+  var stand=box(.16,.5,.5,MAT.wood,1.75,1.42,.25,g);stand.castShadow=false;
+  /* Thùng hàng hai bên quầy */
+  [[-2.9,.4],[2.9,.2],[-2.75,-.7]].forEach(function(c,i){
+    var crate=box(.95,.95,.95,MAT.wood,c[0],.48,c[1],g);
+    crate.rotation.y=rand(-.4,.4);
+    if(i===0){var top=box(.8,.8,.8,MAT.wood,c[0]+.1,1.32,c[1],g);top.rotation.y=.5}
+  });
+  var sack=new THREE.Mesh(new THREE.SphereGeometry(.55,12,10),
+    new THREE.MeshStandardMaterial({color:0xc9a86a,map:TEX.fabric,roughness:.95}));
+  sack.position.set(2.75,.42,-.85);sack.scale.y=.85;sack.castShadow=true;g.add(sack);
+  /* Cờ hiệu đỏ bay cạnh quầy */
+  var flagPole=new THREE.Mesh(new THREE.CylinderGeometry(.06,.08,4.6,8),MAT.wood);
+  flagPole.position.set(-3.1,2.3,.9);flagPole.castShadow=true;g.add(flagPole);
+  var flagTex=makeTex(128,256,function(c2,w,h){
+    c2.fillStyle='#b03a2e';c2.fillRect(0,0,w,h);
+    c2.strokeStyle='#ffd97a';c2.lineWidth=6;c2.strokeRect(8,8,w-16,h-16);
+    c2.fillStyle='#ffe9a8';c2.textAlign='center';
+    c2.font='900 62px Georgia,serif';
+    c2.fillText('寶',w/2,86);c2.fillText('閣',w/2,168);
+  },1,1);
+  var flag=new THREE.Mesh(new THREE.PlaneGeometry(.85,1.9,1,6),
+    new THREE.MeshStandardMaterial({map:flagTex,side:THREE.DoubleSide,roughness:.85}));
+  flag.position.set(-2.62,3.45,.9);g.add(flag);
+  banners.push({m:flag,phase:1.7});
+})();
+
 (function lanterns(){
   for(var i=0;i<7;i++){
     var z=18-i*8.5;
@@ -2162,17 +2356,17 @@ var P=buildPlayer();
 
 /* ================= Enemies ================= */
 var ENEMY_TYPES={
-  wolf:{name:'Sói Yêu',hp:78,speed:4.6,dmg:8,exp:26,range:1.9,scale:1,body:0x5d6672,belly:0x9aa4ae,accent:0x39414c,barH:2.15,blob:2.1},
-  fox:{name:'Hồ Ly Tinh',hp:58,speed:5.8,dmg:7,exp:30,range:1.7,scale:.85,body:0xd97b36,belly:0xf6e3ce,accent:0x8a4a1e,barH:2.15,blob:2.1},
-  golem:{name:'Thạch Quái',hp:165,speed:2.7,dmg:14,exp:44,range:2.3,scale:1.35,body:0x7c8478,belly:0x9aa48e,accent:0x4d5a48,barH:4.15,blob:2.9,
+  wolf:{name:'Sói Yêu',hp:78,speed:4.6,dmg:8,exp:26,gold:[9,15],range:1.9,scale:1,body:0x5d6672,belly:0x9aa4ae,accent:0x39414c,barH:2.15,blob:2.1},
+  fox:{name:'Hồ Ly Tinh',hp:58,speed:5.8,dmg:7,exp:30,gold:[11,18],range:1.7,scale:.85,body:0xd97b36,belly:0xf6e3ce,accent:0x8a4a1e,barH:2.15,blob:2.1},
+  golem:{name:'Thạch Quái',hp:165,speed:2.7,dmg:14,exp:44,gold:[24,38],bossGold:380,range:2.3,scale:1.35,body:0x7c8478,belly:0x9aa48e,accent:0x4d5a48,barH:4.15,blob:2.9,
     bossName:'Cổ Thạch Ma Vương',bossHp:980,bossDmg:26,bossExp:300,bossScale:2.15,bossSpeedMul:.62},
   /* --- Màn 2: hoa yêu --- */
-  hoa:{name:'Hoa Yêu',hp:110,speed:3.9,dmg:9,exp:44,range:1.9,scale:1,body:0xf2a7c3,belly:0xfff0f4,accent:0xd84f92,barH:3.05,blob:1.9,
+  hoa:{name:'Hoa Yêu',hp:110,speed:3.9,dmg:9,exp:44,gold:[17,27],bossGold:650,range:1.9,scale:1,body:0xf2a7c3,belly:0xfff0f4,accent:0xd84f92,barH:3.05,blob:1.9,
     hover:1.0,ranged:true,projDmg:11,shootEvery:2.5,
     bossName:'Anh Đào Hoa Hậu',bossHp:1650,bossDmg:30,bossExp:650,bossScale:2.0,bossSpeedMul:.72,
     bossRange:3.4,bossHover:1.35,bossProjDmg:15},
-  buom:{name:'Điệp Hoa Yêu',hp:80,speed:6.3,dmg:11,exp:48,range:1.7,scale:.9,body:0xc39bff,belly:0xf3e8ff,accent:0x8a4fd8,barH:2.75,blob:1.7,hover:.85},
-  thu:{name:'Đào Thụ Yêu',hp:265,speed:2.5,dmg:18,exp:72,range:2.5,scale:1.3,body:0x8a5f52,belly:0x6fae52,accent:0xd84f92,barH:3.95,blob:2.8}
+  buom:{name:'Điệp Hoa Yêu',hp:80,speed:6.3,dmg:11,exp:48,gold:[19,30],range:1.7,scale:.9,body:0xc39bff,belly:0xf3e8ff,accent:0x8a4fd8,barH:2.75,blob:1.7,hover:.85},
+  thu:{name:'Đào Thụ Yêu',hp:265,speed:2.5,dmg:18,exp:72,gold:[32,50],range:2.5,scale:1.3,body:0x8a5f52,belly:0x6fae52,accent:0xd84f92,barH:3.95,blob:2.8}
 };
 function buildBeast(type,boss){
   var t=ENEMY_TYPES[type];
@@ -2970,7 +3164,10 @@ var G={
   started:false,over:false,won:false,time:0,
   px:0,pz:16,py:0,vy:0,grounded:true,flying:false,face:Math.PI, /* face -z */
   hp:220,maxHp:220,mp:100,maxMp:100,level:1,exp:0,expNext:70,
-  kills:0,potions:5,stage:1,stageKills:0,phase:'hunt',boss:null,
+  kills:0,potions:5,mpPotions:2,stage:1,stageKills:0,phase:'hunt',boss:null,
+  gold:60,goldTotal:0,goldShown:60,shopOpen:false,
+  equip:{sword:0,armor:0,amulet:0,boots:0,crit:0,magnet:0},
+  combo:0,comboT:0,
   yaw:0,pitch:.34,camDist:11.5,camDistT:11.5,shake:0,
   atkCd:0,atkAnim:0,atkCombo:0,castAnim:0,hurtCd:0,lastHurt:-9,
   cd:{s1:0,s2:0,s3:0,pot:0},orbitT:0,orbitTick:0,
@@ -2982,12 +3179,36 @@ var enemySeq=0;
 function spawnEnemy(type,x,z,boss){
   var t=ENEMY_TYPES[type];
   var built=buildBeast(type,boss);
+  /* Quái Tinh Anh: to hơn, trâu hơn, vòng vàng dưới chân, rơi vàng gấp bội */
+  var elite=!boss&&Math.random()<.12;
+  if(elite){
+    built.g.scale.multiplyScalar(1.22);built.scale*=1.22;
+    built.blob.scale.set(1.22,1.22,1);
+    built.barFg.material.color.set(0xffc04d);
+    built.mats.forEach(function(m){if(m.emissive)m.emissive.setRGB(.30,.19,.02)});
+    var ringG=new THREE.Group();ringG.position.y=.16;built.g.add(ringG);
+    var ring=new THREE.Mesh(new THREE.RingGeometry(.92,1.08,36),
+      new THREE.MeshBasicMaterial({color:0xffc04d,transparent:true,opacity:.85,
+        side:THREE.DoubleSide,depthWrite:false}));
+    ring.rotation.x=-Math.PI/2;ringG.add(ring);
+    for(var oi=0;oi<4;oi++){
+      var orb=new THREE.Mesh(new THREE.SphereGeometry(.11,10,8),
+        new THREE.MeshStandardMaterial({color:0xffd94d,emissive:0xcc8800,
+          emissiveIntensity:1.4,roughness:.35}));
+      var oa=oi/4*Math.PI*2;
+      orb.position.set(Math.cos(oa),.12,Math.sin(oa));ringG.add(orb);
+    }
+    built.eliteRing=ringG;
+  }
   var e={
-    id:++enemySeq,type:type,boss:!!boss,name:boss?(t.bossName||'Boss'):t.name,
+    id:++enemySeq,type:type,boss:!!boss,elite:elite,
+    name:boss?(t.bossName||'Boss'):(elite?'Tinh Anh ':'')+t.name,
     x:x,z:z,y:terrainH(x,z),face:rand(0,6.3),
-    hp:boss?t.bossHp:t.hp,maxHp:boss?t.bossHp:t.hp,
+    hp:boss?t.bossHp:Math.round(t.hp*(elite?1.9:1)),
+    maxHp:boss?t.bossHp:Math.round(t.hp*(elite?1.9:1)),
     speed:t.speed*(boss?(t.bossSpeedMul||.62):rand(.9,1.1)),
-    dmg:boss?t.bossDmg:t.dmg,exp:boss?t.bossExp:t.exp,
+    dmg:boss?t.bossDmg:Math.round(t.dmg*(elite?1.35:1)),
+    exp:boss?t.bossExp:Math.round(t.exp*(elite?2:1)),
     range:boss?(t.bossRange||t.range*1.9):t.range,
     hover:boss&&t.bossHover!=null?t.bossHover:(t.hover||0),
     ranged:!!t.ranged,projDmg:boss?(t.bossProjDmg||t.projDmg||12):(t.projDmg||12),
@@ -3199,6 +3420,22 @@ function updateHUD(){
   hudText('mpText',Math.floor(G.mp)+' / '+G.maxMp);
   hudText('pLv','Lv.'+G.level);
   hudText('potCnt',String(G.potions));
+  hudText('potCntT',String(G.potions));
+  hudText('mpCnt',String(G.mpPotions));
+  hudText('mpCntT',String(G.mpPotions));
+  if(G.goldShown!==G.gold){
+    var gd=G.gold-G.goldShown;
+    G.goldShown+=Math.sign(gd)*Math.max(1,Math.ceil(Math.abs(gd)*.22));
+    if(Math.abs(G.gold-G.goldShown)<1)G.goldShown=G.gold;
+  }
+  hudText('goldAmt',String(Math.round(G.goldShown)));
+  var showCombo=G.combo>=5&&G.started&&!G.over;
+  hudFlag('comboShow',function(v){$('combo').style.opacity=v?1:0},showCombo);
+  if(showCombo&&hudCache.comboN!==G.combo){
+    hudCache.comboN=G.combo;
+    $('comboN').textContent='x'+G.combo;
+    var cb=$('combo');cb.classList.remove('pop');void cb.offsetWidth;cb.classList.add('pop');
+  }
   ['s1','s2','s3','pot'].forEach(function(k){
     var s=slots[k],frac=G.cd[k]/s.max;
     hudCd('cd'+k,s.cdEl,frac);
@@ -3265,14 +3502,20 @@ function drawMinimap(){
   dot(POND.x,POND.z,G.stage===2?'#9a7fd8':'#3a9bc8',POND.r*scale);
   dot(0,-34,'#ffd97a',3.4); /* pagoda */
   dot(0,10,'#e8a04c',2.4);  /* gate */
+  dot(SHOP_POS.x,SHOP_POS.z,'#ffd94d',3.2); /* Bách Bảo Các */
+  dot(SHOP_POS.x,SHOP_POS.z,'#7a4d00',1.4);
   if(G.stage===2){
     /* Anh Đào Mẫu Thụ: chấm hồng, nhấp nháy khi Hoa Hậu đã xuất hiện */
     var pulse=G.phase==='boss'?4.6+Math.sin(G.time*6)*1.4:4.2;
     dot(MOTHER.x,MOTHER.z,'#ff8fb8',pulse);
     dot(MOTHER.x,MOTHER.z,'#ffeef5',1.9);
   }
+  drops.forEach(function(d){
+    if(d.kind==='gold'||d.kind==='gem')dot(d.x,d.z,'#ffd94d',1.7);
+  });
   enemies.forEach(function(e){
-    if(!e.dead)dot(e.x,e.z,e.boss?(G.stage===2?'#ff5ea8':'#c86bff'):'#ff6b5e',e.boss?4.4:2.6);
+    if(!e.dead)dot(e.x,e.z,e.boss?(G.stage===2?'#ff5ea8':'#c86bff'):
+      e.elite?'#ffc04d':'#ff6b5e',e.boss?4.4:e.elite?3.4:2.6);
   });
   /* player arrow */
   var fx=-Math.sin(G.yaw),fz=-Math.cos(G.yaw);
@@ -3286,7 +3529,9 @@ function drawMinimap(){
 }
 
 /* ================= Combat ================= */
-function dmgMul(){return 1+(G.level-1)*.14}
+function dmgMul(){return (1+(G.level-1)*.14)*(1+G.equip.sword*.12)}
+function critChance(base){return base+G.equip.crit*.035}
+function magnetR(){return 5.2+G.equip.magnet*1.8}
 function faceNearest(range){
   var best=null,bd=range;
   enemies.forEach(function(e){
@@ -3300,6 +3545,11 @@ function faceNearest(range){
 function damageEnemy(e,amount,crit,kb){
   if(e.dead||enemies.indexOf(e)<0)return; /* quái của màn trước sau khi chuyển cảnh */
   e.hp-=amount;e.aggro=true;e.flash=1;
+  if(G.started&&!G.over){
+    G.combo++;G.comboT=3.5;
+    if(G.combo===10||G.combo===25||G.combo===50||G.combo===100)
+      floatText(G.px,G.py+3.8,G.pz,'Liên kích x'+G.combo+'!','crit');
+  }
   var dx=e.x-G.px,dz=e.z-G.pz,dd=Math.sqrt(dx*dx+dz*dz)||1;
   if(!e.boss){e.kbx+=dx/dd*(kb||2.2);e.kbz+=dz/dd*(kb||2.2)}
   var topY=e.y+e.hover+(e.barH-.45)*e.built.scale;
@@ -3321,9 +3571,7 @@ function killEnemy(e){
   spawnRing(e.x,e.y,e.z,0xffe9a8,(e.boss?8:4)*e.built.scale,.7);
   floatText(e.x,e.y+e.hover+2.6,e.z,'+'+e.exp+' EXP','exp');
   gainExp(e.exp);
-  if(Math.random()<.28&&!e.boss){
-    G.potions++;floatText(G.px,G.py+3.2,G.pz,'+1 Hồi Huyết Đan','heal');
-  }
+  spawnDrops(e);
   if(e.boss&&G.stage===1){
     /* Thắng màn 1: mở màn 2 Rừng Anh Đào ngay tại chỗ */
     slamRing.visible=false;
@@ -3379,7 +3627,7 @@ function hurtPlayer(amount){
   updateHUD();
 }
 function doAttack(){
-  if(!G.started||G.over||G.atkCd>0)return;
+  if(!G.started||G.over||G.shopOpen||G.atkCd>0)return;
   G.atkCd=.38;G.atkAnim=1;G.atkCombo=(G.atkCombo+1)%3;
   faceNearest(7);
   SFX.swing();
@@ -3400,14 +3648,14 @@ function doAttack(){
     if(dd>reach)return;
     if(dd>.4&&(dx*fx+dz*fz)/dd<.15)return;
     if(Math.abs((e.y+1)-G.py)>4.5)return;
-    var crit=Math.random()<.18;
+    var crit=Math.random()<critChance(.18);
     var dmg=rand(17,24)*dmgMul()*(crit?1.8:1)*(G.atkCombo===2?1.35:1);
     damageEnemy(e,dmg,crit,3.2);hitAny=true;
   });
   if(hitAny)G.mp=clamp(G.mp+3,0,G.maxMp);
 }
 function castSkill(n){
-  if(!G.started||G.over)return;
+  if(!G.started||G.over||G.shopOpen)return;
   var key='s'+n,s=slots[key];
   if(G.cd[key]>0)return;
   if(G.mp<s.mp){toast('Thiếu linh lực!','','1100');floatText(G.px,G.py+3.3,G.pz,'Thiếu linh lực','hurt');return}
@@ -3450,7 +3698,7 @@ function castSkill(n){
   updateHUD();
 }
 function toggleFly(){
-  if(!G.started||G.over)return;
+  if(!G.started||G.over||G.shopOpen)return;
   if(!G.flying&&G.mp<8){toast('Thiếu linh lực để ngự kiếm!','','1200');return}
   G.flying=!G.flying;SFX.fly();
   P.mount.visible=G.flying;P.mountGlow.visible=G.flying;
@@ -3463,12 +3711,12 @@ function toggleFly(){
   updateHUD();
 }
 function doJump(){
-  if(!G.started||G.over||G.flying||!G.grounded)return;
+  if(!G.started||G.over||G.shopOpen||G.flying||!G.grounded)return;
   G.vy=8.6;G.grounded=false;SFX.jump();
 }
 function usePotion(){
-  if(!G.started||G.over||G.cd.pot>0)return;
-  if(G.potions<=0){toast('Hết Hồi Huyết Đan!','Đánh yêu thú có cơ hội rơi thêm',1600);return}
+  if(!G.started||G.over||G.shopOpen||G.cd.pot>0)return;
+  if(G.potions<=0){toast('Hết Hồi Huyết Đan!','Đánh quái rơi thêm, hoặc bấm B mua ở Bách Bảo Các',1900);return}
   if(G.hp>=G.maxHp)return;
   G.potions--;G.cd.pot=2;
   var heal=G.maxHp*.45;G.hp=clamp(G.hp+heal,0,G.maxHp);
@@ -3480,6 +3728,285 @@ function usePotion(){
   spawnPillar(G.px,G.py,G.pz,0x7fe89a,1.35,4.5,.7);
   updateHUD();saveProgress();
 }
+
+/* ================= Rơi đồ: vàng, đan dược, linh thạch =================
+   Quái chết văng đồng vàng ra đất, đồng xu nảy rồi tự bay về phía
+   người chơi khi lại gần (bán kính hút tăng theo Túi Càn Khôn). */
+var drops=[];
+var dropGeos={
+  coin:new THREE.CylinderGeometry(.34,.34,.1,18),
+  gem:new THREE.OctahedronGeometry(.42,0),
+  bottle:new THREE.SphereGeometry(.34,14,12),
+  neck:new THREE.CylinderGeometry(.13,.17,.34,10)
+};
+var dropMats={
+  coin:new THREE.MeshStandardMaterial({color:0xffc94d,emissive:0x9a6200,
+    emissiveIntensity:.85,roughness:.28,metalness:.85}),
+  gem:new THREE.MeshStandardMaterial({color:0x54e0c8,emissive:0x0d7a68,
+    emissiveIntensity:1.1,roughness:.2,metalness:.3,flatShading:true}),
+  hp:new THREE.MeshStandardMaterial({color:0x53c96a,emissive:0x1d6a2e,
+    emissiveIntensity:.8,roughness:.35}),
+  mp:new THREE.MeshStandardMaterial({color:0x4da3e8,emissive:0x174a7a,
+    emissiveIntensity:.8,roughness:.35}),
+  cork:new THREE.MeshStandardMaterial({color:0xd9b06a,roughness:.8})
+};
+function spawnDrop(kind,x,y,z,value){
+  var g=new THREE.Group();
+  if(kind==='gold'){
+    var coin=new THREE.Mesh(dropGeos.coin,dropMats.coin);
+    coin.rotation.x=Math.PI/2;g.add(coin);
+    var hole=new THREE.Mesh(new THREE.BoxGeometry(.2,.2,.13),
+      new THREE.MeshBasicMaterial({color:0x7a4d00}));
+    g.add(hole);
+  }else if(kind==='gem'){
+    g.add(new THREE.Mesh(dropGeos.gem,dropMats.gem));
+  }else{
+    var bottle=new THREE.Mesh(dropGeos.bottle,dropMats[kind]);
+    bottle.scale.y=1.12;g.add(bottle);
+    var neck=new THREE.Mesh(dropGeos.neck,dropMats.cork);
+    neck.position.y=.44;g.add(neck);
+  }
+  var glow=new THREE.Sprite(new THREE.SpriteMaterial({map:spriteTex,
+    color:kind==='gold'?0xffd97a:kind==='gem'?0x8ff2dc:kind==='hp'?0x9df0a8:0x8fd0ff,
+    transparent:true,opacity:.55,depthWrite:false}));
+  glow.scale.set(1.7,1.7,1);g.add(glow);
+  g.position.set(x,y,z);scene.add(g);
+  var a=rand(0,Math.PI*2),sp=rand(1.2,3.6);
+  drops.push({kind:kind,value:value,g:g,glow:glow,
+    x:x,y:y,z:z,vx:Math.cos(a)*sp,vz:Math.sin(a)*sp,vy:rand(4.2,6.4),
+    age:0,phase:rand(0,6.3),settled:false,magnet:false});
+}
+function spawnDrops(e){
+  var t=ENEMY_TYPES[e.type];
+  var base=e.boss?(t.bossGold||300):randi(t.gold[0],t.gold[1]);
+  var comboBonus=1+Math.min(50,G.combo)*.01; /* liên kích: +1%/đòn, tối đa +50% */
+  var total=Math.round(base*(e.elite?2.6:1)*comboBonus);
+  var coins=e.boss?14:e.elite?8:randi(3,5);
+  var left=total;
+  for(var i=0;i<coins;i++){
+    var share=i===coins-1?left:Math.max(1,Math.round(total/coins*rand(.7,1.3)));
+    share=Math.min(share,left-(coins-i-1));if(share<1)share=1;
+    left-=share;
+    spawnDrop('gold',e.x,e.y+e.hover+1.1,e.z,share);
+  }
+  if(e.boss||Math.random()<(e.elite?.4:.07)){
+    var gemVal=Math.round(total*rand(.8,1.4));
+    spawnDrop('gem',e.x,e.y+e.hover+1.4,e.z,gemVal);
+  }
+  if(!e.boss&&Math.random()<.22)
+    spawnDrop('hp',e.x,e.y+e.hover+1.2,e.z,1);
+  if(!e.boss&&Math.random()<.15)
+    spawnDrop('mp',e.x,e.y+e.hover+1.2,e.z,1);
+  if(e.elite)floatText(e.x,e.y+e.hover+3.4,e.z,'Tinh Anh rơi vàng!','gold');
+}
+var goldFloatAcc=0,goldFloatT=0,coinStreak=0,coinStreakT=0;
+function collectDrop(d){
+  scene.remove(d.g);d.glow.material.dispose();
+  if(d.kind==='gold'||d.kind==='gem'){
+    G.gold+=d.value;G.goldTotal+=d.value;
+    goldFloatAcc+=d.value;goldFloatT=.38;
+    coinStreak++;coinStreakT=1.1;
+    if(d.kind==='gem'){SFX.gem();floatText(G.px,G.py+3.5,G.pz,'Linh thạch +'+d.value+' vàng','gem')}
+    else SFX.coin(coinStreak);
+    burst(G.px,G.py+1.7,G.pz,0xffd97a,7,1.4,2.2,.45,{size:.3,grav:1.5});
+    var gr=$('goldRow');gr.classList.remove('pop');void gr.offsetWidth;gr.classList.add('pop');
+  }else if(d.kind==='hp'){
+    G.potions++;SFX.potion();
+    floatText(G.px,G.py+3.2,G.pz,'+1 Hồi Huyết Đan','heal');
+    burst(G.px,G.py+1.7,G.pz,0x9df0a8,12,1.6,2.6,.55,{size:.32,grav:1.5});
+  }else{
+    G.mpPotions++;SFX.potion();
+    floatText(G.px,G.py+3.2,G.pz,'+1 Linh Lực Đan','gem');
+    burst(G.px,G.py+1.7,G.pz,0x8fd0ff,12,1.6,2.6,.55,{size:.32,grav:1.5});
+  }
+  updateHUD();saveProgress();
+}
+function clearDrops(){
+  drops.forEach(function(d){scene.remove(d.g);d.glow.material.dispose()});
+  drops.length=0;goldFloatAcc=0;
+}
+function updateDrops(dt){
+  coinStreakT-=dt;if(coinStreakT<=0)coinStreak=0;
+  if(goldFloatAcc>0){
+    goldFloatT-=dt;
+    if(goldFloatT<=0){
+      floatText(G.px,G.py+3.1,G.pz,'+'+goldFloatAcc+' vàng','gold');
+      goldFloatAcc=0;
+    }
+  }
+  for(var i=drops.length-1;i>=0;i--){
+    var d=drops[i];d.age+=dt;
+    var dx=G.px-d.x,dz=G.pz-d.z;
+    var dist=Math.hypot(dx,dz);
+    var groundY=terrainH(d.x,d.z)+.55;
+    if(!d.magnet&&G.started&&!G.over&&d.age>.5&&
+       (dist<magnetR()||d.age>7))d.magnet=true;
+    if(d.magnet){
+      var ty=G.py+1.6,tdy=ty-d.y;
+      var td=Math.sqrt(dx*dx+dz*dz+tdy*tdy)||1;
+      var pull=26*dt;
+      d.vx+=dx/td*pull;d.vz+=dz/td*pull;d.vy+=tdy/td*pull;
+      var damp=Math.pow(.02,dt);
+      d.vx*=damp;d.vz*=damp;d.vy*=damp;
+      d.x+=d.vx*dt*3.2;d.z+=d.vz*dt*3.2;d.y+=d.vy*dt*3.2;
+      if(td<1.05){collectDrop(d);drops.splice(i,1);continue}
+    }else if(!d.settled){
+      d.vy-=17*dt;
+      d.x+=d.vx*dt;d.z+=d.vz*dt;d.y+=d.vy*dt;
+      if(d.y<=groundY){
+        d.y=groundY;
+        if(Math.abs(d.vy)>2.2){d.vy*=-.42;d.vx*=.6;d.vz*=.6;
+          burst(d.x,d.y,d.z,0xffd97a,3,1,1.4,.35,{size:.24})}
+        else d.settled=true;
+      }
+    }else{
+      d.y=groundY+Math.sin(G.time*2.6+d.phase)*.13;
+    }
+    if(d.age>45){ /* quá lâu không nhặt: tan biến */
+      burst(d.x,d.y,d.z,0xffd97a,6,1.4,1.8,.4,{size:.26});
+      scene.remove(d.g);d.glow.material.dispose();drops.splice(i,1);continue;
+    }
+    var blink=d.age>40?(Math.sin(G.time*14)>0?1:.25):1;
+    d.g.position.set(d.x,d.y,d.z);
+    d.g.rotation.y+=dt*(d.kind==='gold'?4.4:2.2);
+    if(d.kind==='gem')d.g.rotation.x+=dt*1.6;
+    d.glow.material.opacity=(.42+Math.sin(G.time*4+d.phase)*.16)*blink;
+    d.g.visible=blink>.5||d.age<=40;
+  }
+}
+
+/* ================= Shop: Bách Bảo Các ================= */
+var COIN_SVG='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><rect x="9.4" y="9.4" width="5.2" height="5.2"/></svg>';
+var SHOP_ITEMS=[
+  {id:'pot',name:'Hồi Huyết Đan',icon:'<path d="M10 3 H14 M11 3 V8 C8 9.5 6.5 12 6.5 15 a5.5 5.5 0 0 0 11 0 C17.5 12 16 9.5 13 8 V3 M9.5 15 H14.5 M12 12.5 V17.5"/>',cls:'green',
+   desc:'Hồi 45% máu khi uống (phím H). Đánh quái cũng có cơ hội rơi thêm.',
+   price:35,own:function(){return 'Đang có: '+G.potions+' viên'},
+   buy:function(){G.potions++;return '+1 Hồi Huyết Đan'}},
+  {id:'pot5',name:'Hồi Huyết Đan ×5',icon:'<path d="M8 4 H11 M9.5 4 V8 C7.5 9.2 6.5 11 6.5 13.5 a3.6 3.6 0 0 0 7.2 0 C13.7 11 12.7 9.2 11 8 M15 10 h3 M16.5 10 v3 c-1.6 1-2.4 2.4-2.4 4.2 a3 3 0 0 0 6 0 c0-1.8-.8-3.2-2.4-4.2"/>',cls:'green',
+   desc:'Mua theo lọ 5 viên, rẻ hơn mua lẻ. Để dành đánh boss!',
+   price:150,own:function(){return 'Đang có: '+G.potions+' viên'},
+   buy:function(){G.potions+=5;return '+5 Hồi Huyết Đan'}},
+  {id:'mppot',name:'Linh Lực Đan',icon:'<path d="M12 3 C12 3 6 10.5 6 15 a6 6 0 0 0 12 0 C18 10.5 12 3 12 3 Z M9.5 15.5 a2.8 2.8 0 0 0 2.5 3"/>',cls:'blue',
+   desc:'Hồi đầy linh lực ngay lập tức (phím G) để tung kỹ năng liên tục.',
+   price:30,own:function(){return 'Đang có: '+G.mpPotions+' viên'},
+   buy:function(){G.mpPotions++;return '+1 Linh Lực Đan'}},
+  {id:'expdan',name:'Tu Vi Đan',icon:'<circle cx="12" cy="12" r="7.5"/><path d="M12 7.5 L13.2 10.8 L16.5 12 L13.2 13.2 L12 16.5 L10.8 13.2 L7.5 12 L10.8 10.8 Z"/>',cls:'pink',
+   desc:'Nuốt vào tăng tu vi, nhận ngay kinh nghiệm theo cấp độ hiện tại.',
+   price:90,own:function(){return 'Nhận +'+(80+G.level*15)+' EXP'},
+   buy:function(){var n=80+G.level*15;gainExp(n);return '+'+n+' EXP'}},
+  {id:'sword',name:'Kiếm Thanh Vân',icon:'<path d="M4 20 L16.5 7.5 M16.5 7.5 L20 4 L19.4 8.6 L15.4 9.4 M13 11 L16 14 M4 20 L6.5 17.5"/>',cls:'',
+   desc:'Mài kiếm thêm sắc: +12% sát thương mọi đòn đánh và kỹ năng.',
+   base:140,growth:1.55,max:10,equip:'sword'},
+  {id:'armor',name:'Hộ Thể Giáp',icon:'<path d="M12 3 L19 5.5 V11 C19 16 15.8 19.4 12 21 C8.2 19.4 5 16 5 11 V5.5 Z M12 7.5 V17"/>',cls:'',
+   desc:'+35 máu tối đa, hồi ngay 35 máu và hồi máu nhanh hơn khi nghỉ.',
+   base:120,growth:1.5,max:10,equip:'armor',
+   apply:function(){G.maxHp+=35;G.hp=clamp(G.hp+35,0,G.maxHp)}},
+  {id:'amulet',name:'Ngọc Bội Linh Lực',icon:'<path d="M5 3.5 C7.5 7.5 16.5 7.5 19 3.5"/><circle cx="12" cy="14.5" r="5"/><circle cx="12" cy="14.5" r="1.8"/>',cls:'blue',
+   desc:'+18 linh lực tối đa và hồi linh lực nhanh hơn mỗi giây.',
+   base:110,growth:1.5,max:10,equip:'amulet',
+   apply:function(){G.maxMp+=18;G.mp=clamp(G.mp+18,0,G.maxMp)}},
+  {id:'boots',name:'Phi Vân Ngoa',icon:'<path d="M7 3 h5.5 v8 l6 3.2 V19 H7 Z M7 15.5 h11.5 M4 7.5 h3 M3 11 h4"/>',cls:'',
+   desc:'Giày nhẹ như mây: +5% tốc độ di chuyển và ngự kiếm.',
+   base:100,growth:1.55,max:8,equip:'boots'},
+  {id:'crit',name:'Bùa Chí Mạng',icon:'<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.4"/><path d="M12 2.5 V6 M12 18 V21.5 M2.5 12 H6 M18 12 H21.5"/>',cls:'pink',
+   desc:'+3.5% tỉ lệ chí mạng, đòn chí mạng gây sát thương gần gấp đôi.',
+   base:130,growth:1.6,max:8,equip:'crit'},
+  {id:'magnet',name:'Túi Càn Khôn',icon:'<path d="M6 3.5 V11 a6 6 0 0 0 12 0 V3.5 M6 3.5 h4.5 V11 a1.5 1.5 0 0 0 3 0 V3.5 H18"/>',cls:'',
+   desc:'+1.8m bán kính tự hút vàng và đan dược rơi dưới đất.',
+   base:80,growth:1.5,max:6,equip:'magnet'}
+];
+function shopPrice(item){
+  if(!item.equip)return item.price;
+  var lv=G.equip[item.equip];
+  return Math.round(item.base*Math.pow(item.growth,lv)/5)*5;
+}
+function shopMsg(text,isErr){
+  var m=$('shopMsg');m.textContent=text||'';
+  m.className=isErr?'err':'';
+}
+function renderShop(){
+  $('shopGoldAmt').textContent=G.gold;
+  $('shopStats').innerHTML=
+    '<span>Lv.<b>'+G.level+'</b></span>'+
+    '<span>Sát thương <b>+'+Math.round((dmgMul()-1)*100)+'%</b></span>'+
+    '<span>Chí mạng <b>'+Math.round(critChance(.18)*100)+'%</b></span>'+
+    '<span>Tốc độ <b>+'+(G.equip.boots*5)+'%</b></span>'+
+    '<span>Hút đồ <b>'+magnetR().toFixed(1)+'m</b></span>'+
+    '<span>Hồi Huyết <b>'+G.potions+'</b> · Linh Đan <b>'+G.mpPotions+'</b></span>';
+  var grid=$('shopGrid');grid.innerHTML='';
+  SHOP_ITEMS.forEach(function(item){
+    var lv=item.equip?G.equip[item.equip]:0;
+    var maxed=item.equip&&lv>=item.max;
+    var price=shopPrice(item);
+    var div=document.createElement('div');div.className='shopItem';
+    var pips='';
+    if(item.equip){
+      pips='<div class="pips">';
+      for(var i=0;i<item.max;i++)pips+='<i class="'+(i<lv?'on':'')+'"></i>';
+      pips+='</div>';
+    }
+    div.innerHTML=
+      '<div class="top"><div class="ico '+item.cls+'"><svg viewBox="0 0 24 24">'+item.icon+'</svg></div>'+
+      '<div><div class="nm">'+item.name+'</div>'+
+      (item.equip?'<div class="lv">Cấp '+lv+' / '+item.max+'</div>'+pips:'')+
+      '</div></div>'+
+      '<div class="ds">'+item.desc+'</div>'+
+      (item.own?'<div class="own">'+item.own()+'</div>':'')+
+      '<button class="buyBtn'+(maxed?' maxed':(G.gold<price?' poor':''))+'" type="button">'+
+      (maxed?'Đã mãn cấp':COIN_SVG+price+' vàng')+'</button>';
+    if(!maxed){
+      div.querySelector('.buyBtn').addEventListener('click',function(){buyItem(item)});
+    }
+    grid.appendChild(div);
+  });
+}
+function buyItem(item){
+  var price=shopPrice(item);
+  if(G.gold<price){
+    SFX.error();
+    shopMsg('Chưa đủ vàng! Cần '+price+' vàng — đánh yêu thú, nhặt vàng rơi rồi quay lại nhé.',true);
+    var sg=$('shopGold');sg.classList.remove('shake');void sg.offsetWidth;sg.classList.add('shake');
+    return;
+  }
+  G.gold-=price;G.goldShown=G.gold;
+  var got;
+  if(item.equip){
+    G.equip[item.equip]++;
+    if(item.apply)item.apply();
+    got=item.name+' lên cấp '+G.equip[item.equip]+'!';
+    burst(G.px,G.py+1.6,G.pz,0xffd97a,34,3.4,4.6,.9,{size:.36});
+    spawnRing(G.px,G.py,G.pz,0xffd97a,3.6,.6);
+  }else got=item.buy();
+  SFX.buy();
+  shopMsg('Đã mua: '+got+' (−'+price+' vàng)');
+  renderShop();updateHUD();saveProgress(true);
+}
+function openShop(){
+  if(!G.started||G.over)return;
+  initAudio();
+  G.shopOpen=true;atkHeld=false;
+  $('shopCard').style.display='block';
+  shopMsg('');
+  renderShop();
+}
+function closeShop(){
+  G.shopOpen=false;
+  $('shopCard').style.display='none';
+}
+function toggleShop(){if(G.shopOpen)closeShop();else openShop()}
+function useMpPotion(){
+  if(!G.started||G.over||G.shopOpen)return;
+  if(G.mpPotions<=0){toast('Hết Linh Lực Đan!','Bấm B mở Bách Bảo Các mua thêm',1700);return}
+  if(G.mp>=G.maxMp)return;
+  G.mpPotions--;G.mp=G.maxMp;
+  SFX.potion();
+  floatText(G.px,G.py+3.3,G.pz,'Linh lực đầy!','gem');
+  burst(G.px,G.py+.5,G.pz,0x8fd0ff,38,1.1,3.4,1.05,
+    {size:.34,grav:1.8,swirl:7,swirlR:1.25});
+  spawnRing(G.px,G.py,G.pz,0x8fd0ff,2.6,.6);
+  updateHUD();saveProgress();
+}
+
 function endGame(won){
   if(G.over)return;
   G.over=true;G.won=won;
@@ -3488,7 +4015,8 @@ function endGame(won){
   if(won){
     $('endText').innerHTML='Cổ Thạch Ma Vương đã bị trấn áp, Anh Đào Hoa Hậu cũng '+
       'buông trượng đầu hàng. Sang đạt <b style="color:#ffd97a">Lv.'+G.level+'</b>, '+
-      'tiêu diệt '+(G.kills+2)+' yêu thú và hoa yêu. Thanh Vân Sơn cùng Rừng Anh Đào '+
+      'tiêu diệt '+(G.kills+2)+' yêu thú và hoa yêu, nhặt được <b style="color:#ffd97a">'+
+      G.goldTotal+' vàng</b>. Thanh Vân Sơn cùng Rừng Anh Đào '+
       'yên bình trở lại, hoa rơi trong nắng!';
   }else if(G.stage===2){
     $('endText').innerHTML='Sang đã gục ngã giữa trời hoa rơi ở '+
@@ -3510,7 +4038,10 @@ function resetGame(){
   G.stage=1;G.stageKills=0;
   G.px=0;G.pz=16;G.py=terrainH(0,16);G.vy=0;G.flying=false;G.face=Math.PI;G.yaw=0;G.pitch=.34;
   G.level=1;G.exp=0;G.expNext=70;G.maxHp=220;G.maxMp=100;G.hp=220;G.mp=100;
-  G.kills=0;G.potions=5;G.phase='hunt';G.over=false;G.won=false;G.atkCd=0;
+  G.kills=0;G.potions=5;G.mpPotions=2;G.phase='hunt';G.over=false;G.won=false;G.atkCd=0;
+  G.gold=60;G.goldTotal=0;G.goldShown=60;G.combo=0;G.comboT=0;
+  G.equip={sword:0,armor:0,amulet:0,boots:0,crit:0,magnet:0};
+  clearDrops();closeShop();
   G.cd={s1:0,s2:0,s3:0,pot:0};G.orbitT=0;orbitGroup.visible=false;slamRing.visible=false;
   P.mount.visible=false;P.mountGlow.visible=false;
   $('endCard').style.display='none';$('vignette').style.opacity=0;
@@ -3524,6 +4055,7 @@ function retryStage2(){
   G.stage=2;G.stageKills=0;G.phase='hunt';G.over=false;G.won=false;
   G.px=0;G.pz=16;G.py=terrainH(0,16);G.vy=0;G.flying=false;G.face=Math.PI;G.yaw=0;G.pitch=.34;
   G.hp=G.maxHp;G.mp=G.maxMp;G.potions=Math.max(G.potions,3);
+  G.combo=0;G.comboT=0;clearDrops();closeShop();
   G.cd={s1:0,s2:0,s3:0,pot:0};G.orbitT=0;orbitGroup.visible=false;slamRing.visible=false;
   P.mount.visible=false;P.mountGlow.visible=false;
   $('endCard').style.display='none';$('vignette').style.opacity=0;
@@ -3547,7 +4079,8 @@ var lastServerSave=0,saveDirty=false;
 function collectSave(){
   return {level:G.level,exp:G.exp,expNext:G.expNext,
     maxHp:G.maxHp,maxMp:G.maxMp,hp:Math.round(G.hp),mp:Math.round(G.mp),
-    kills:G.kills,potions:G.potions,phase:G.phase,
+    kills:G.kills,potions:G.potions,mpPotions:G.mpPotions,
+    gold:G.gold,goldTotal:G.goldTotal,equip:G.equip,phase:G.phase,
     stage:G.stage,stageKills:G.stageKills,
     px:Math.round(G.px*10)/10,pz:Math.round(G.pz*10)/10,
     face:G.face,yaw:G.yaw,savedAt:Date.now()};
@@ -3564,6 +4097,15 @@ function applySave(d){
   G.mp=num(d.mp,0,G.maxMp,G.maxMp);
   G.kills=Math.round(num(d.kills,0,1e6,0));
   G.potions=Math.round(num(d.potions,0,9999,5));
+  G.mpPotions=Math.round(num(d.mpPotions,0,9999,2));
+  G.gold=Math.round(num(d.gold,0,1e9,60));G.goldShown=G.gold;
+  G.goldTotal=Math.round(num(d.goldTotal,0,1e9,0));
+  var eq=(d.equip&&typeof d.equip==='object')?d.equip:{};
+  G.equip={
+    sword:Math.round(num(eq.sword,0,10,0)),armor:Math.round(num(eq.armor,0,10,0)),
+    amulet:Math.round(num(eq.amulet,0,10,0)),boots:Math.round(num(eq.boots,0,8,0)),
+    crit:Math.round(num(eq.crit,0,8,0)),magnet:Math.round(num(eq.magnet,0,6,0))};
+  clearDrops();
   G.stage=d.stage===2?2:1;
   G.phase=(d.phase==='boss'||d.phase==='done')?d.phase:'hunt';
   /* Bản lưu cũ đã thắng màn 1 (phase done, chưa có stage):
@@ -3775,6 +4317,9 @@ window.addEventListener('keydown',function(e){
   if(e.code==='Digit3')castSkill(3);
   if(e.code==='KeyF')toggleFly();
   if(e.code==='KeyH')usePotion();
+  if(e.code==='KeyG')useMpPotion();
+  if(e.code==='KeyB'&&G.started)toggleShop();
+  if(e.code==='Escape'&&G.shopOpen)closeShop();
   if(e.code==='Space')doJump();
 });
 window.addEventListener('keyup',function(e){keys[e.code]=false});
@@ -3849,11 +4394,19 @@ bindBtn('slotS2',function(){castSkill(2)});bindBtn('btnS2',function(){castSkill(
 bindBtn('slotS3',function(){castSkill(3)});bindBtn('btnS3',function(){castSkill(3)});
 bindBtn('slotFly',toggleFly);bindBtn('btnFly',toggleFly);
 bindBtn('slotPot',usePotion);
+bindBtn('slotMp',useMpPotion);
+bindBtn('btnPotT',usePotion);
+bindBtn('btnMpT',useMpPotion);
 bindBtn('btnJump',doJump);
+$('btnShop').addEventListener('click',function(){toggleShop()});
+$('goldRow').addEventListener('click',function(){toggleShop()});
+$('btnShopClose').addEventListener('click',function(){closeShop()});
+$('shopPrompt').addEventListener('click',function(){openShop()});
 $('btnSound').addEventListener('click',function(){
   soundOn=!soundOn;this.textContent=soundOn?'♪':'✕';this.style.opacity=soundOn?1:.55;initAudio();
 });
 $('btnHelp').addEventListener('click',function(){
+  closeShop();
   document.body.classList.add('menu');
   $('startCard').style.display='block';
   updateStartCard();
@@ -3943,7 +4496,7 @@ $('btnQuality').addEventListener('click',function(){
   applyQuality(order[(order.indexOf(GFX.mode)+1)%3],true);
 });
 function startGame(){
-  initAudio();document.body.classList.remove('menu');
+  initAudio();closeShop();document.body.classList.remove('menu');
   $('startCard').style.display='none';
   if(!G.started){
     G.started=true;
@@ -3954,7 +4507,7 @@ function startGame(){
           :'Hoa rơi đầy trời — tiêu diệt '+NEED_KILLS2+' hoa yêu',
         3600,'pink');
     else
-      toast('Thanh Vân Sơn','Tiêu diệt '+NEED_KILLS+' yêu thú quanh núi',3000);
+      toast('Thanh Vân Sơn','Tiêu diệt '+NEED_KILLS+' yêu thú · đánh quái rơi vàng, bấm B mở shop',3600);
   }
   updateHUD();
 }
@@ -3971,6 +4524,8 @@ if(document.body.classList.contains('touch')){
     '<div><b>Kiếm Khí / Vạn Kiếm / Lôi</b> Ba kỹ năng</div>'+
     '<div><b>Bay</b> Ngự kiếm phi hành</div>'+
     '<div><b>Nhảy</b> Nhảy lên</div>'+
+    '<div><b>Nút thuốc trái</b> Hồi Huyết Đan / Linh Lực Đan</div>'+
+    '<div><b>Giỏ hàng góc phải</b> Shop Bách Bảo Các — đánh quái rơi vàng, nhặt để mua đồ</div>'+
     '<div><b>✦ Góc phải</b> Chất lượng đồ hoạ</div>';
 }
 window.addEventListener('resize',function(){
@@ -3994,7 +4549,7 @@ function updatePlayer(dt){
   var mag=Math.min(1,Math.hypot(ix,iz));
   G.moveMag=lerp(G.moveMag,mag,1-Math.pow(.0001,dt));
   var inWater=dist2D(G.px,G.pz,POND.x,POND.z)<POND.r&&!G.flying;
-  var speed=G.flying?13.5:(keys.ShiftLeft||keys.ShiftRight)?10.5:7.2;
+  var speed=(G.flying?13.5:(keys.ShiftLeft||keys.ShiftRight)?10.5:7.2)*(1+G.equip.boots*.05);
   if(inWater)speed=4.2;
   if(mag>.08){
     var fx=-Math.sin(G.yaw),fz=-Math.cos(G.yaw);
@@ -4041,8 +4596,8 @@ function updatePlayer(dt){
   P.blob.material.opacity=.34*clamp(1-heightAbove/16,.22,1);
   /* Regen */
   if(G.started&&!G.over){
-    G.mp=clamp(G.mp+dt*4.2,0,G.maxMp);
-    if(G.time-G.lastHurt>5)G.hp=clamp(G.hp+dt*1.6,0,G.maxHp);
+    G.mp=clamp(G.mp+dt*(4.2+G.equip.amulet*.9),0,G.maxMp);
+    if(G.time-G.lastHurt>5)G.hp=clamp(G.hp+dt*(1.6+G.equip.armor*.3),0,G.maxHp);
   }
   G.atkCd=Math.max(0,G.atkCd-dt);
   ['s1','s2','s3','pot'].forEach(function(k){G.cd[k]=Math.max(0,G.cd[k]-dt)});
@@ -4053,7 +4608,7 @@ function updatePlayer(dt){
       G.pendingStrikes.splice(i,1);
       if(!ps.e.dead){
         spawnLightning(ps.e.x,ps.e.y,ps.e.z);
-        var crit=Math.random()<.15;
+        var crit=Math.random()<critChance(.15);
         damageEnemy(ps.e,rand(52,68)*dmgMul()*(crit?1.7:1),crit,1.2);
       }
     }
@@ -4079,7 +4634,7 @@ function updatePlayer(dt){
       G.orbitTick=.3;
       enemies.forEach(function(e){
         if(!e.dead&&dist2D(e.x,e.z,G.px,G.pz)<8&&Math.abs(e.y-G.py)<5)
-          damageEnemy(e,rand(15,21)*dmgMul(),Math.random()<.12,1.4);
+          damageEnemy(e,rand(15,21)*dmgMul(),Math.random()<critChance(.12),1.4);
       });
     }
     if(G.orbitT<=0){
@@ -4410,10 +4965,16 @@ function updateEnemies(dt){
       w.pivot.rotation.z=w.base+w.side*
         Math.sin(G.time*(e.type==='buom'?17:9.5)+e.phase)*.5;
     });
-    /* Hit flash */
+    if(b.eliteRing){
+      b.eliteRing.rotation.y+=dt*2.4;
+      b.eliteRing.position.y=.16+Math.sin(G.time*3+e.phase)*.05;
+    }
+    /* Hit flash (giữ ánh vàng nền của quái Tinh Anh) */
     if(e.flash>0){
       e.flash=Math.max(0,e.flash-dt*6);
-      b.mats.forEach(function(m){if(m.emissive)m.emissive.setRGB(e.flash*.75,e.flash*.12,e.flash*.08)});
+      var eb=e.elite?.30:0,eg=e.elite?.19:0,er=e.elite?.02:0;
+      b.mats.forEach(function(m){if(m.emissive)
+        m.emissive.setRGB(eb+e.flash*.75,eg+e.flash*.12,er+e.flash*.08)});
     }
     b.blob.visible=true;
     b.blob.position.set(e.x,e.y+.05,e.z);
@@ -4477,7 +5038,7 @@ function updateEffects(dt){
         p.hit[e.id]=true;
         spawnFlash(e.x,e.y+e.hover+1.3,e.z,0x9ff2e2,4.2,.3);
         spawnRing(e.x,e.y+e.hover,e.z,0x54e0c8,2.6*e.built.scale,.45);
-        damageEnemy(e,rand(32,42)*dmgMul(),Math.random()<.15,4.5);
+        damageEnemy(e,rand(32,42)*dmgMul(),Math.random()<critChance(.15),4.5);
       }
     });
     if(p.life<=0){
@@ -4681,11 +5242,22 @@ function frame(now){
     G.time+=dt;
     /* Chia bước phụ tối đa 1/30 giây: máy yếu chạy 20fps vẫn giữ đúng
        tốc độ game và va chạm ổn định thay vì chậm dần theo khung hình */
-    var steps=Math.min(3,Math.max(1,Math.ceil(dt/.0334)));
-    var sdt=dt/steps;
-    for(var si=0;si<steps;si++){
-      updatePlayer(sdt);
-      updateEnemies(sdt);
+    if(!G.shopOpen){
+      var steps=Math.min(3,Math.max(1,Math.ceil(dt/.0334)));
+      var sdt=dt/steps;
+      for(var si=0;si<steps;si++){
+        updatePlayer(sdt);
+        updateEnemies(sdt);
+      }
+      if(G.comboT>0){G.comboT-=dt;if(G.comboT<=0)G.combo=0}
+      updateDrops(dt);
+    }
+    /* Gợi ý mua đồ khi đứng gần quầy Bách Bảo Các */
+    var nearShop=G.started&&!G.over&&!G.shopOpen&&
+      dist2D(G.px,G.pz,SHOP_POS.x,SHOP_POS.z)<7;
+    if(hudCache.nearShop!==nearShop){
+      hudCache.nearShop=nearShop;
+      $('shopPrompt').style.display=nearShop?'flex':'none';
     }
     updateEffects(dt);
     updateAmbient(dt);

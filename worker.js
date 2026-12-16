@@ -107,6 +107,20 @@ function sanitizeSave(d) {
     mp: num(d.mp, 0, 1e6, 100),
     kills: Math.round(num(d.kills, 0, 1e6, 0)),
     potions: Math.round(num(d.potions, 0, 9999, 5)),
+    mpPotions: Math.round(num(d.mpPotions, 0, 9999, 2)),
+    gold: Math.round(num(d.gold, 0, 1e9, 60)),
+    goldTotal: Math.round(num(d.goldTotal, 0, 1e9, 0)),
+    equip: (() => {
+      const eq = d.equip && typeof d.equip === 'object' ? d.equip : {};
+      return {
+        sword: Math.round(num(eq.sword, 0, 10, 0)),
+        armor: Math.round(num(eq.armor, 0, 10, 0)),
+        amulet: Math.round(num(eq.amulet, 0, 10, 0)),
+        boots: Math.round(num(eq.boots, 0, 8, 0)),
+        crit: Math.round(num(eq.crit, 0, 8, 0)),
+        magnet: Math.round(num(eq.magnet, 0, 6, 0)),
+      };
+    })(),
     phase,
     stage: d.stage === 2 ? 2 : 1,
     stageKills: Math.round(num(d.stageKills, 0, 99, 0)),
@@ -196,7 +210,6 @@ async function handleApi(req, env, url) {
 
   return json({ error: 'Không tìm thấy API.' }, 404);
 }
-
 
 /* Icon PWA dạng PNG nhúng base64: kết nối GitHub không push được file nhị phân,
    nên Worker tự phục vụ 3 file này để manifest không bị 404 khi cài PWA. */
