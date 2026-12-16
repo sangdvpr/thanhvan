@@ -6227,15 +6227,60 @@ function retryStage(){restartStage(G.stage,false)}
 
 /* ================= Account + save progress (Cloudflare D1) =================
    API cùng origin: POST /api/register, POST /api/login, GET /api/me,
-   POST /api/save (Bearer token). Token + bản sao tiến trình giữ ở
-   localStorage: lần sau vào tự đăng nhập và tải tiến trình cũ.
+   POST /api/save (Bearer token).
+   Cache đăng nhập ở localStorage (thanhvan_login_cache): tên đăng nhập +
+   token phiên (90 ngày như máy chủ) + bản sao tiến trình
+   (thanhvan_save). Lần sau mở game là hiện ngay tài khoản và tiến trình
+   trên máy để chơi luôn, việc kiểm tra/đồng bộ với máy chủ chạy nền.
+   Không bao giờ lưu mật khẩu. Đăng xuất sẽ xoá token khỏi cache, chỉ giữ
+   lại tên đăng nhập điền sẵn cho lần đăng nhập sau.
    Khi API không khả dụng (preview/offline) game vẫn chơi và lưu local. */
 var LS={
   get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},
   set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},
   del:function(k){try{localStorage.removeItem(k)}catch(e){}}
 };
-var AUTH={token:LS.get('thanhvan_token'),user:LS.get('thanhvan_user'),api:true,busy:false};
+var LOGIN_CACHE_KEY='thanhvan_login_cache',SESSION_CACHE_MS=90*86400000;
+function readLoginCache(){
+  var c=null;
+  try{c=JSON.parse(LS.get(LOGIN_CACHE_KEY)||'null')}catch(e){}
+  if(!c||typeof c!=='object')c={};
+  /* Tương thích bản cũ chỉ có thanhvan_token / thanhvan_user. */
+  var username=(typeof c.username==='string'&&c.username)?c.username:(LS.get('thanhvan_user')||'');
+  var token=(typeof c.token==='string'&&c.token)?c.token:(LS.get('thanhvan_token')||null);
+  var expiresAt=Number(c.expiresAt)||0;
+  if(token&&expiresAt&&expiresAt<=Date.now())token=null; /* hết hạn: giữ tên, bỏ token */
+  return {username:String(username).slice(0,24),token:token,
+    expiresAt:expiresAt,cachedAt:Number(c.cachedAt)||0};
+}
+var loginCache=readLoginCache();
+var AUTH={token:loginCache.token,
+  user:loginCache.token?(loginCache.username||null):null,
+  remembered:loginCache.username||'',verified:false,
+  fromCache:!!loginCache.token,api:true,busy:false};
+function writeLoginCache(freshToken){
+  var now=Date.now();
+  loginCache={username:AUTH.remembered||AUTH.user||'',token:AUTH.token||null,
+    expiresAt:AUTH.token?(freshToken?now+SESSION_CACHE_MS:(loginCache.expiresAt||0)):0,
+    cachedAt:now};
+  LS.set(LOGIN_CACHE_KEY,JSON.stringify({v:1,username:loginCache.username,
+    token:loginCache.token,expiresAt:loginCache.expiresAt,cachedAt:now}));
+  if(AUTH.token&&AUTH.user){
+    LS.set('thanhvan_token',AUTH.token);LS.set('thanhvan_user',AUTH.user);
+  }else{LS.del('thanhvan_token');LS.del('thanhvan_user')}
+}
+function clearLoginToken(){
+  AUTH.token=null;AUTH.user=null;AUTH.verified=false;AUTH.fromCache=false;
+  writeLoginCache(false); /* vẫn giữ tên đăng nhập điền sẵn */
+}
+/* So tiến trình bỏ qua savedAt (máy chủ ghi lại mốc này khi lưu):
+   giống nhau thì không dựng lại màn, đăng nhập nhanh hơn hẳn. */
+function saveFingerprint(d){
+  if(!d||typeof d!=='object')return '';
+  var c={};
+  Object.keys(d).sort().forEach(function(k){if(k!=='savedAt')c[k]=d[k]});
+  try{return JSON.stringify(c)}catch(e){return ''}
+}
 var lastServerSave=0,saveDirty=false,lastSaveAt=0;
 function collectSave(){
   return {version:6,level:G.level,exp:G.exp,expNext:G.expNext,
@@ -6362,8 +6407,7 @@ function saveProgress(force,keepalive){
   if(!force&&now-lastServerSave<5000){saveDirty=true;return}
   lastServerSave=now;saveDirty=false;
   api('/api/save','POST',{data:data},keepalive).catch(function(err){
-    if(err&&/hết hạn/.test(err.message)){AUTH.token=null;AUTH.user=null;
-      LS.del('thanhvan_token');LS.del('thanhvan_user');setAuthUI()}
+    if(err&&/hết hạn/.test(err.message)){clearLoginToken();setAuthUI()}
   });
 }
 setInterval(function(){
@@ -6390,21 +6434,34 @@ function setAuthUI(){
   $('btnRegister').style.display=logged?'none':'';
   $('btnLogout').style.display=logged?'':'none';
   setPlayerName(logged?AUTH.user:'Sang');
+  /* Điền sẵn tên đăng nhập đã lưu để đăng nhập lại nhanh hơn. */
+  if(!logged&&AUTH.remembered&&!$('authUser').value)
+    $('authUser').value=AUTH.remembered;
   if(logged){
-    st.innerHTML='Xin chào <b></b> · tiến trình tự lưu lên máy chủ, lần sau vào sẽ tự đăng nhập.';
+    st.innerHTML='Xin chào <b></b> · '+(AUTH.fromCache&&!AUTH.verified
+      ?'đã đăng nhập nhanh từ bộ nhớ máy này, đang đồng bộ tiến trình…'
+      :'đăng nhập đã lưu trên máy này, lần sau mở game là chơi ngay.');
     st.querySelector('b').textContent=AUTH.user;
   }else if(!AUTH.api){
     st.textContent='Chơi khách · máy chủ tài khoản chưa khả dụng, tiến trình lưu trên máy này.';
+  }else if(AUTH.remembered){
+    st.textContent='Chào mừng trở lại, '+AUTH.remembered+
+      ' · tên đăng nhập đã điền sẵn, nhập mật khẩu để đăng nhập lại.';
   }else{
     st.textContent='Chơi khách · đăng nhập để lưu tiến trình lên máy chủ và chơi tiếp ở lần sau.';
   }
 }
 function onAuthSuccess(data,verb){
   AUTH.token=data.token;AUTH.user=data.user.username;AUTH.api=true;
-  LS.set('thanhvan_token',AUTH.token);LS.set('thanhvan_user',AUTH.user);
+  AUTH.remembered=AUTH.user;AUTH.verified=true;AUTH.fromCache=false;
+  writeLoginCache(true); /* lưu cache đăng nhập cho lần vào sau */
   $('authPass').value='';
   if(data.save){
-    applySave(data.save);
+    var localSave=null;
+    try{localSave=JSON.parse(LS.get('thanhvan_save')||'null')}catch(e){}
+    /* Tiến trình máy chủ giống hệt bản trên máy thì khỏi dựng lại màn. */
+    if(saveFingerprint(data.save)!==saveFingerprint(localSave))
+      applySave(data.save);
     LS.set('thanhvan_save',JSON.stringify(data.save));
     authMsg(verb+' thành công! Đã tải tiến trình cũ: Lv.'+G.level+
       ', diệt '+G.kills+' yêu thú, '+(G.phase==='transition'
@@ -6444,30 +6501,49 @@ $('btnRegister').addEventListener('click',function(){doAuth(true)});
 $('btnLogout').addEventListener('click',function(){
   saveProgress(true);
   api('/api/logout','POST',{}).catch(function(){});
-  AUTH.token=null;AUTH.user=null;
-  LS.del('thanhvan_token');LS.del('thanhvan_user');
-  authMsg('Đã đăng xuất. Tiến trình trên máy này vẫn được giữ.');
+  clearLoginToken(); /* xoá token khỏi cache, giữ tên điền sẵn */
+  $('authPass').value='';
+  authMsg('Đã đăng xuất và xoá đăng nhập đã lưu trên máy này. '+
+    'Tiến trình trên máy vẫn được giữ, tên đăng nhập đã điền sẵn cho lần sau.');
   setAuthUI();
 });
 (function initAuth(){
+  /* Đăng nhập nhanh từ cache: áp tiến trình trên máy và hiện tài khoản
+     ngay lập tức, không chờ mạng; kiểm tra máy chủ chạy nền bên dưới. */
   var local=null;
   try{local=JSON.parse(LS.get('thanhvan_save')||'null')}catch(e){}
   if(local)applySave(local);
   setAuthUI();
-  if(!AUTH.token)return;
+  if(!AUTH.token){
+    if(AUTH.remembered)
+      authMsg('Tên đăng nhập đã điền sẵn — nhập mật khẩu để đăng nhập lại nhanh hơn.');
+    return;
+  }
+  authMsg('Đăng nhập nhanh: '+AUTH.user+
+    ' · tiến trình trên máy đã sẵn sàng, bấm Vào Tiên Cảnh chơi ngay trong lúc đồng bộ…');
   api('/api/me','GET').then(function(data){
-    AUTH.user=data.user.username;LS.set('thanhvan_user',AUTH.user);AUTH.api=true;
-    if(data.save&&(Number(data.save.savedAt)||0)>=lastSaveAt){
+    AUTH.user=data.user.username;AUTH.remembered=AUTH.user;
+    AUTH.verified=true;AUTH.api=true;
+    writeLoginCache(false); /* làm mới cache, giữ nguyên hạn token gốc */
+    var serverAt=data.save?(Number(data.save.savedAt)||0):0;
+    var sameSave=!!data.save&&saveFingerprint(data.save)===saveFingerprint(local);
+    if(data.save&&!sameSave&&serverAt>=lastSaveAt&&!G.started){
+      /* Máy chủ có bản mới hơn thật sự mới áp dụng (dựng lại màn). */
       applySave(data.save);LS.set('thanhvan_save',JSON.stringify(data.save));
-    }else saveProgress(true); /* bản trên máy mới hơn: đẩy lên máy chủ */
+    }else if(!data.save||serverAt<lastSaveAt){
+      saveProgress(true); /* bản trên máy mới hơn: đẩy lên máy chủ */
+    }
+    /* sameSave hoặc đã vào game: giữ nguyên cảnh hiện tại, không giật màn. */
     authMsg('Đã tự đăng nhập: '+AUTH.user+' · tiến trình cũ đã sẵn sàng.');
     setAuthUI();
   }).catch(function(err){
     if(err&&/hết hạn/.test(err.message)){
-      AUTH.token=null;AUTH.user=null;
-      LS.del('thanhvan_token');LS.del('thanhvan_user');
-      authMsg('Phiên đăng nhập đã hết hạn, hãy đăng nhập lại.',true);
-    }else AUTH.api=false;
+      clearLoginToken();
+      authMsg('Phiên đăng nhập đã hết hạn, tên đã điền sẵn — nhập mật khẩu để đăng nhập lại.',true);
+    }else{
+      AUTH.api=false; /* giữ cache đăng nhập để chơi tiếp, lần sau thử lại */
+      authMsg('Chưa kết nối được máy chủ — vẫn chơi tiếp bằng đăng nhập và tiến trình đã lưu trên máy này.');
+    }
     setAuthUI();
   });
 })();
