@@ -540,11 +540,21 @@ try{
     if(loseExt)loseExt.loseContext();
   }
 }catch(e){}
-var renderer=new THREE.WebGLRenderer({antialias:!IS_SOFTWARE,powerPreference:'high-performance',stencil:false});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,document.body.classList.contains('touch')?1.6:1.75));
+var IS_TOUCH=document.body.classList.contains('touch');
+/* Điện thoại: không ép GPU hiệu năng cao và trần độ phân giải thấp hơn
+   (1.4 thay vì 1.6, tức ít hơn khoảng 23% điểm ảnh phải vẽ mỗi khung).
+   Bộ làm nét trong khâu hậu kỳ bù lại chi tiết nên hình vẫn sắc, nhưng
+   GPU đỡ phải cày hết sức liên tục — nguyên nhân chính gây nóng máy. */
+var renderer=new THREE.WebGLRenderer({antialias:!IS_SOFTWARE,
+  powerPreference:IS_TOUCH?'default':'high-performance',stencil:false});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,IS_TOUCH?1.4:1.75));
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+/* Điện thoại vẽ lại bản đồ bóng cách một khung (30 lần/giây thay vì 60):
+   bóng nhân vật/quái vẫn bám sát, nhưng bớt một lượt vẽ toàn cảnh mỗi
+   khung hình. renderFrame() bật needsUpdate ở khung cần vẽ lại. */
+renderer.shadowMap.autoUpdate=!IS_TOUCH;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=EXPOSURE;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -561,7 +571,7 @@ var GFX={mode:'high',bloom:true,software:IS_SOFTWARE,
      theo thời gian khung hình để giữ chuyển động mượt trên mọi máy. */
   resScale:1,emaMs:0,govT:0,grace:3.5,goodStreak:0,degradeStage:0,
   bloomWanted:true,shadowWanted:2048,
-  basePr:Math.min(window.devicePixelRatio||1,document.body.classList.contains('touch')?1.6:1.75)};
+  basePr:Math.min(window.devicePixelRatio||1,IS_TOUCH?1.4:1.75)};
 if(GFX.software){
   GFX.bloom=false;renderer.shadowMap.type=THREE.PCFShadowMap;
   GFX.basePr=Math.min(1,1024/Math.max(1,innerWidth));
@@ -632,7 +642,7 @@ function makeRT(depth,samples){
     minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,
     depthBuffer:!!depth,samples:samples||0});
 }
-var rtScene=makeRT(true,(document.body.classList.contains('touch')||GFX.software)?0:4);
+var rtScene=makeRT(true,(IS_TOUCH||GFX.software)?0:4);
 var rtHA=makeRT(false),rtHB=makeRT(false),rtQA=makeRT(false),rtQB=makeRT(false);
 var drawSize=new THREE.Vector2();
 function applySizes(){
@@ -640,10 +650,14 @@ function applySizes(){
   renderer.getDrawingBufferSize(drawSize);
   var w=Math.max(2,drawSize.x),h=Math.max(2,drawSize.y);
   rtScene.setSize(w,h);
-  rtHA.setSize(Math.max(2,w>>1),Math.max(2,h>>1));
-  rtHB.setSize(Math.max(2,w>>1),Math.max(2,h>>1));
-  rtQA.setSize(Math.max(2,w>>2),Math.max(2,h>>2));
-  rtQB.setSize(Math.max(2,w>>2),Math.max(2,h>>2));
+  /* Bloom điện thoại chạy ở 1/4 + 1/8 độ phân giải thay vì 1/2 + 1/4:
+     bỏ hẳn hai lượt vẽ toàn màn hình ở nửa độ phân giải, quầng sáng chỉ
+     mềm hơn một chút. Máy tính giữ nguyên hai tầng như cũ. */
+  var bShift=IS_TOUCH?2:1;
+  rtHA.setSize(Math.max(2,w>>bShift),Math.max(2,h>>bShift));
+  rtHB.setSize(Math.max(2,w>>bShift),Math.max(2,h>>bShift));
+  rtQA.setSize(Math.max(2,w>>(bShift+1)),Math.max(2,h>>(bShift+1)));
+  rtQB.setSize(Math.max(2,w>>(bShift+1)),Math.max(2,h>>(bShift+1)));
   compMat.uniforms.uTexel.value.set(1/w,1/h);
   compMat.uniforms.uFxaa.value=rtScene.samples>0?0:1;
 }
@@ -661,16 +675,27 @@ function blurPass(src,dst,dx,dy){
   blurMat.uniforms.uDir.value.set(dx,dy);
   fsPass(blurMat,dst);
 }
+var shadowTick=0,shadowDirty=true;
 function renderFrame(){
+  /* Điện thoại: chỉ vẽ lại bản đồ bóng cách một khung (xem autoUpdate) */
+  if(IS_TOUCH&&sun.castShadow){
+    shadowTick^=1;
+    if(shadowTick||shadowDirty){
+      renderer.shadowMap.needsUpdate=true;shadowDirty=false;
+    }
+  }
   if(!GFX.bloom||!POST.ok){renderer.render(scene,camera);return}
   renderer.setRenderTarget(rtScene);
   renderer.render(scene,camera);
   brightMat.uniforms.tD.value=rtScene.texture;
   fsPass(brightMat,rtHA);
   var hw=rtHA.width,hh=rtHA.height,qw=rtQA.width,qh=rtQA.height;
-  blurPass(rtHA,rtHB,1.6/hw,0);blurPass(rtHB,rtHA,0,1.6/hh);
-  blurPass(rtHA,rtQB,2.4/hw,0);blurPass(rtQB,rtQA,0,2.4/hh);
-  blurPass(rtQA,rtQB,1.8/qw,0);blurPass(rtQB,rtQA,0,1.8/qh);
+  /* Tầng bloom điện thoại nhỏ hơn nên bước mờ tính theo texel cũng nhỏ
+     lại để bề rộng quầng sáng giữ gần như cũ */
+  var k1=IS_TOUCH?1.15:1.6,k2=IS_TOUCH?1.7:2.4,k3=IS_TOUCH?1.4:1.8;
+  blurPass(rtHA,rtHB,k1/hw,0);blurPass(rtHB,rtHA,0,k1/hh);
+  blurPass(rtHA,rtQB,k2/hw,0);blurPass(rtQB,rtQA,0,k2/hh);
+  blurPass(rtQA,rtQB,k3/qw,0);blurPass(rtQB,rtQA,0,k3/qh);
   compMat.uniforms.tBase.value=rtScene.texture;
   compMat.uniforms.tBloom1.value=rtHA.texture;
   compMat.uniforms.tBloom2.value=rtQA.texture;
@@ -685,7 +710,10 @@ function makeTex(w,h,fn,rx,ry,srgb){
   fn(c.getContext('2d'),w,h);
   var t=new THREE.CanvasTexture(c);
   t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx||1,ry||1);
-  t.anisotropy=Math.min(16,renderer.capabilities.getMaxAnisotropy());
+  /* Lọc dị hướng 16x rất tốn băng thông trên GPU điện thoại khi nhìn
+     mặt đất/lá cây ở góc nghiêng; 4x (điện thoại) / 8x (máy tính) vẫn
+     đủ nét mà nhẹ hơn nhiều. */
+  t.anisotropy=Math.min(IS_TOUCH?4:8,renderer.capabilities.getMaxAnisotropy());
   if(srgb!==false)t.colorSpace=THREE.SRGBColorSpace;
   return t;
 }
@@ -1034,7 +1062,8 @@ function blobShadow(size,opacity){
 var hemi=new THREE.HemisphereLight(0xcfe8f5,0x55703f,.62);scene.add(hemi);
 var sun=new THREE.DirectionalLight(0xfff0d4,3.0);
 sun.position.copy(sunDir).multiplyScalar(120);sun.castShadow=true;
-sun.shadow.mapSize.set(GFX.software?1024:2048,GFX.software?1024:2048);
+var shadowPx=GFX.software?1024:(IS_TOUCH?1536:2048);
+sun.shadow.mapSize.set(shadowPx,shadowPx);
 /* Khung bóng ôm sát người chơi hơn: cùng kích thước bản đồ bóng nhưng
    mỗi texel phủ ít đất hơn nên bóng sắc nét hơn hẳn. */
 sun.shadow.camera.left=-50;sun.shadow.camera.right=50;sun.shadow.camera.top=50;sun.shadow.camera.bottom=-50;
@@ -1775,13 +1804,12 @@ var SHOP_POS={x:7.6,z:13.2};
       transparent:true,opacity:.4,depthWrite:false,blending:THREE.AdditiveBlending}));
     halo.scale.set(2.4,2.4,1);halo.position.y=1.9;g.add(halo);
   });
-  /* Warm light spilling from gate lanterns and the pagoda door */
-  if(!GFX.software){
-    var gateLight=new THREE.PointLight(0xffb84d,30,22,2);
-    gateLight.position.set(0,gateY+4.4,11.5);scene.add(gateLight);
-    var pagodaLight=new THREE.PointLight(0xffc978,42,28,2);
-    pagodaLight.position.set(0,terrainH(0,-34)+3.4,-25.5);scene.add(pagodaLight);
-  }
+  /* Trước đây cổng làng và tháp mỗi nơi một PointLight riêng, luôn có mặt
+     trong mọi màn: cộng với đèn kỹ năng, đèn sét và đèn địa danh là 5 đèn
+     điểm, mà mọi bề mặt trong cảnh đều phải tính cả 5 đèn ở từng điểm ảnh
+     — phần tốn GPU nhất trên điện thoại. Nay đèn địa danh dùng chung
+     (stageLight, xem STAGE_LIGHTS[1]) lo ánh sáng ấm ở tháp; đèn lồng cổng
+     vẫn sáng nhờ vật liệu phát sáng và quầng halo. Tổng còn 3 đèn điểm. */
 })();
 /* Floating islands + waterfalls */
 var islands=[];
@@ -4645,6 +4673,7 @@ function stageSceneryBuilt(stage){
 /* Đèn địa danh dùng chung: chỉ đổi màu/vị trí, số đèn trong cảnh không đổi
    nên shader không phải biên dịch lại khi chuyển màn. */
 var STAGE_LIGHTS={
+  1:{color:0xffc978,intensity:52,distance:34,height:6},
   2:{color:0xff8fb8,intensity:55,distance:34,height:7.5},
   3:{color:0x7fd4ff,intensity:55,distance:34,height:6},
   4:{color:0xff7a2e,intensity:70,distance:38,height:5.5},
@@ -4829,7 +4858,14 @@ function applyTransitionVisuals(){
   sakuraGroup.visible=false;
   [3,4,5,6,7,8].forEach(function(st){stageGroups[st].visible=false});
   transitionGroup.visible=true;
-  stageLight.intensity=0; /* vẫn giữ đèn trong cảnh, chỉ tắt sáng */
+  /* Đèn dùng chung chuyển sang thắp sáng cổng Tiên Môn (không thêm đèn
+     mới nên shader không phải biên dịch lại) */
+  if(GFX.software)stageLight.intensity=0;
+  else{
+    stageLight.color.set(def.accentLight);
+    stageLight.intensity=64;stageLight.distance=38;
+    stageLight.position.set(TRANSITION.portalX,TRANSITION.y+5.5,TRANSITION.portalZ);
+  }
   scene.fog.color.set(0x20344a);scene.fog.near=72;scene.fog.far=345;
   skyMat.uniforms.top.value.copy(linColor(0x1d2a5e));
   skyMat.uniforms.mid.value.copy(linColor(def.sky[1]));
@@ -6607,6 +6643,7 @@ function setShadowSize(sz){
     sun.shadow.mapSize.set(sz,sz);
     if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
   }
+  shadowDirty=true; /* điện thoại vẽ bóng cách khung: ép vẽ lại ngay */
 }
 function applyQuality(mode,announce){
   GFX.mode=mode;
@@ -6617,10 +6654,11 @@ function applyQuality(mode,announce){
   leafDetail.forEach(function(m){m.visible=mode!=='low'});
   var dpr=window.devicePixelRatio||1;
   if(mode==='high'){
-    GFX.basePr=Math.min(dpr,document.body.classList.contains('touch')?1.6:1.75);
-    GFX.bloomWanted=true;GFX.shadowWanted=2048;
+    GFX.basePr=Math.min(dpr,IS_TOUCH?1.4:1.75);
+    GFX.bloomWanted=true;GFX.shadowWanted=IS_TOUCH?1536:2048;
   }else if(mode==='med'){
-    GFX.basePr=GFX.software?Math.min(1,1024/Math.max(1,innerWidth)):Math.min(dpr,1.35);
+    GFX.basePr=GFX.software?Math.min(1,1024/Math.max(1,innerWidth))
+      :Math.min(dpr,IS_TOUCH?1.2:1.35);
     GFX.bloomWanted=!GFX.software;GFX.shadowWanted=GFX.software?768:1024;
   }else{
     GFX.basePr=1;GFX.bloomWanted=false;GFX.shadowWanted=0;
@@ -6628,17 +6666,18 @@ function applyQuality(mode,announce){
   GFX.bloom=GFX.bloomWanted;
   sun.castShadow=GFX.shadowWanted>0;
   if(GFX.shadowWanted>0)setShadowSize(GFX.shadowWanted);
+  shadowDirty=true;
   applyPixelRatio();
   if(announce)toast('Đồ hoạ: '+(mode==='high'?'Cao':mode==='med'?'Trung bình':'Thấp'),
-    mode==='high'?'Lá cành chi tiết · bóng mềm · bloom · tự giữ khung hình mượt':
-    mode==='med'?'Lá cành chi tiết · cân bằng đẹp và mượt':
-    'Ẩn lớp lá chi tiết · ưu tiên mượt mà',1900);
+    mode==='high'?'Lá cành chi tiết · bóng mềm · bloom · giới hạn khung hình cho mát máy':
+    mode==='med'?'Lá cành chi tiết · cân bằng đẹp, mượt và mát máy':
+    'Ẩn lớp lá chi tiết · giảm khung hình, ưu tiên mát máy và tiết kiệm pin',1900);
 }
 /* Bộ điều chỉnh độ phân giải động (dynamic resolution):
    đo thời gian khung hình trung bình, hạ độ phân giải theo bước nhỏ khi
    máy đuối và nâng lại khi còn dư sức — thay vì khóa cứng một mức.
    Chỉ khi đã hạ hết độ phân giải mà vẫn chậm mới tắt bloom rồi giảm bóng. */
-function governFrame(rawMs,dt){
+function governFrame(rawMs,dt,capMs){
   if(GFX.software||document.hidden)return;
   if(rawMs>90){GFX.govT=0;return} /* khựng do tải/chuyển tab: bỏ qua */
   var sample=Math.min(rawMs,50);
@@ -6648,11 +6687,14 @@ function governFrame(rawMs,dt){
   if(GFX.govT<1.3)return;
   GFX.govT=0;
   var ema=GFX.emaMs;
-  if(ema>19.2){
+  /* Ngưỡng theo nhịp khung mục tiêu (capMs): chậm hơn nhịp khoảng 14%
+     là hạ tải, nhanh hơn khoảng 24% mới khôi phục — khôi phục dè dặt
+     để máy không quay lại trạng thái cày hết sức gây nóng. */
+  if(ema>capMs*1.14){
     GFX.goodStreak=0;
-    if(GFX.resScale>.56){
-      var factor=clamp(Math.sqrt(16.7/ema),.8,.94);
-      var next=Math.max(.55,Math.round(GFX.resScale*factor*50)/50);
+    if(GFX.resScale>.51){
+      var factor=clamp(Math.sqrt(capMs/ema),.8,.94);
+      var next=Math.max(.5,Math.round(GFX.resScale*factor*50)/50);
       if(next<GFX.resScale){GFX.resScale=next;applyPixelRatio()}
     }else if(GFX.degradeStage===0&&GFX.bloom){
       GFX.degradeStage=1;GFX.bloom=false;
@@ -6661,7 +6703,7 @@ function governFrame(rawMs,dt){
       if(GFX.shadowWanted>512)setShadowSize(Math.max(512,GFX.shadowWanted/2));
       else sun.castShadow=false;
     }
-  }else if(ema<12.6){
+  }else if(ema<capMs*.76){
     /* Khôi phục thận trọng: cần hai lần đo liên tiếp đều nhanh */
     if(++GFX.goodStreak>=2){
       GFX.goodStreak=0;
@@ -7480,12 +7522,35 @@ function updateCamera(dt){
 }
 
 /* ================= Main loop ================= */
-var lastT=performance.now(),mmT=0;
+var lastT=performance.now(),mmT=0,lastRafT=0,rafEmaMs=16.7;
 function frame(now){
   requestAnimationFrame(frame);
+  /* Đo nhịp quét thật của màn hình: bám theo nhịp ngắn nhất quan sát
+     được (khung rớt chỉ kéo nhẹ lên) để biết máy 60/90/120/144Hz. */
+  if(lastRafT){
+    var rafMs=now-lastRafT;
+    if(rafMs>4&&rafMs<40)
+      rafEmaMs=lerp(rafEmaMs,rafMs,rafMs<rafEmaMs?.3:.01);
+  }
+  lastRafT=now;
+  /* Giới hạn khung hình — đòn mát máy lớn nhất: màn hình 90/120Hz trước
+     đây bắt GPU vẽ 90-120 khung/giây, gấp rưỡi tới gấp đôi mức cần
+     thiết. Nay chơi ở nửa tần số quét (90Hz→45, 120Hz→60, 144Hz→72,
+     60Hz giữ 60) với nhịp đều; ở menu/shop/túi đồ chỉ vẽ 30 khung/giây
+     vì cảnh phía sau gần như đứng yên; mức Thấp hạ thêm để tiết kiệm pin. */
+  var idleCap=!G.started||G.shopOpen||G.bagOpen||
+    document.body.classList.contains('menu');
+  var capMs=idleCap?33.4:
+    rafEmaMs<7.6?13.9:rafEmaMs<9.6?16.7:rafEmaMs<12.6?22.2:16.7;
+  if(GFX.mode==='low'&&!idleCap)capMs=Math.max(capMs,22.2);
+  if(now-lastT<capMs-1.5)return; /* chưa tới nhịp vẽ: bỏ qua khung này */
   var rawMs=now-lastT;lastT=now;
   var dt=Math.min(.1,rawMs/1000);
-  governFrame(rawMs,Math.max(dt,.001));
+  if(idleCap){
+    /* Nhịp 30 khung ở menu/shop không phản ánh sức máy khi chơi:
+       đặt lại số đo để bộ điều chỉnh không hạ oan độ phân giải */
+    GFX.emaMs=0;GFX.grace=Math.max(GFX.grace,1.2);
+  }else governFrame(rawMs,Math.max(dt,.001),capMs);
   try{
     G.time+=dt;
     /* Chia bước phụ tối đa 1/30 giây: máy yếu chạy 20fps vẫn giữ đúng
