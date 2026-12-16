@@ -98,6 +98,7 @@ function sanitizeSave(d) {
   };
   const phase = ['hunt', 'boss', 'done'].includes(d.phase) ? d.phase : 'hunt';
   return {
+    version: Math.round(num(d.version, 1, 99, 5)),
     level: Math.round(num(d.level, 1, 999, 1)),
     exp: Math.round(num(d.exp, 0, 1e9, 0)),
     expNext: Math.round(num(d.expNext, 1, 1e9, 70)),
@@ -122,7 +123,7 @@ function sanitizeSave(d) {
       };
     })(),
     phase,
-    stage: d.stage === 2 ? 2 : 1,
+    stage: Math.round(num(d.stage, 1, 5, 1)),
     stageKills: Math.round(num(d.stageKills, 0, 99, 0)),
     px: num(d.px, -94, 94, 0),
     pz: num(d.pz, -94, 94, 16),

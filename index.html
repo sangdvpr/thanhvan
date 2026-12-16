@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0d3532">
-<meta name="description" content="Game 3D tiên hiệp: trấn áp Cổ Thạch Ma Vương trên Thanh Vân Sơn, rồi bước vào Rừng Anh Đào diệt hoa yêu và đánh bại Anh Đào Hoa Hậu.">
+<meta name="description" content="Game 3D tiên hiệp 5 màn: Thanh Vân Sơn, Rừng Anh Đào, Tuyết Vực Hàn Sơn, Hoả Diệm Dung Cốc và Cửu Thiên Vân Hải. Cấp độ được lưu và giữ nguyên qua từng màn.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
@@ -40,6 +40,9 @@
   #tName{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:15px;color:#ffd9a0}
   #tName.boss{color:#ff9d9d}
   #tName.boss.pink{color:#ffb8d4}
+  #tName.boss.ice{color:#aee6ff}
+  #tName.boss.fire{color:#ffb36b}
+  #tName.boss.heaven{color:#ffe9a8}
   #targetPlate .bar{width:220px;margin:4px auto 0}
   #tFill{background:linear-gradient(180deg,#ffb08a,#e05252 55%,#a82e2e)}
   /* ---------- Minimap + quest ---------- */
@@ -94,6 +97,12 @@
   #toast .sub{font-size:14px;color:#e8f2e4;text-shadow:0 2px 8px rgba(0,0,0,.9);margin-top:4px}
   #toast.pink .big{color:#ffd9e8;text-shadow:0 3px 14px rgba(60,8,32,.85),0 0 34px rgba(240,120,175,.75)}
   #toast.pink .sub{color:#ffeef5}
+  #toast.ice .big{color:#dff4ff;text-shadow:0 3px 14px rgba(8,42,72,.9),0 0 34px rgba(110,200,255,.8)}
+  #toast.ice .sub{color:#eaf7ff}
+  #toast.fire .big{color:#ffd9a8;text-shadow:0 3px 14px rgba(72,18,4,.9),0 0 34px rgba(255,110,40,.85)}
+  #toast.fire .sub{color:#ffe8d8}
+  #toast.heaven .big{color:#fff3c4;text-shadow:0 3px 14px rgba(54,42,4,.85),0 0 36px rgba(255,217,122,.9)}
+  #toast.heaven .sub{color:#fff8dc}
   .card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:40;width:min(92vw,545px);max-height:92dvh;overflow:auto;padding:26px 30px 24px;text-align:center;background:linear-gradient(165deg,rgba(8,34,36,.92),rgba(8,18,22,.94));border:1px solid rgba(212,162,74,.7);border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.65),inset 0 0 60px rgba(46,125,116,.18)}
   .card .seal{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:8px;background:#b03a2e;color:#fff;font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:24px;box-shadow:0 4px 14px rgba(0,0,0,.5);margin-bottom:8px}
   .card h1{font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:clamp(27px,6vw,38px);margin:2px 0 4px;color:#ffe9a8;letter-spacing:.05em;text-shadow:0 3px 16px rgba(0,0,0,.7)}
@@ -238,7 +247,7 @@
     <button class="utilBtn" id="btnQuality" aria-label="Chất lượng đồ hoạ" title="Chất lượng đồ hoạ">✦</button>
     <button class="utilBtn" id="btnSound" aria-label="Bật tắt âm thanh">♪</button>
     <button class="utilBtn" id="btnHelp" aria-label="Hướng dẫn">?</button>
-    <button class="utilBtn" id="btnReset" aria-label="Chơi lại">↻</button>
+    <button class="utilBtn" id="btnReset" aria-label="Chơi lại từ màn 1, giữ nguyên cấp độ" title="Chơi lại từ màn 1 · giữ nguyên cấp độ">↻</button>
   </div>
 </div>
 
@@ -273,7 +282,7 @@
 <div class="card" id="startCard">
   <div class="seal">仙</div>
   <h1>Thanh Vân Tiên Cảnh</h1>
-  <p class="tag" id="startTag">Yêu thú đang quấy nhiễu Thanh Vân Sơn. Cầm kiếm lên, tiêu diệt <b style="color:#ffd97a">8 yêu thú</b> để dụ Cổ Thạch Ma Vương xuất hiện và trấn áp nó — rồi bước vào <b style="color:#ffb8d4">Rừng Anh Đào</b> diệt hoa yêu!</p>
+  <p class="tag" id="startTag">Hành trình 5 màn: <b style="color:#ffd97a">Thanh Vân Sơn → Rừng Anh Đào → Tuyết Vực Hàn Sơn → Hoả Diệm Dung Cốc → Cửu Thiên Vân Hải</b>. Tiêu diệt yêu thú, trấn áp boss từng màn; cấp độ, vàng và trang bị được lưu lại, không quay về Lv.1.</p>
   <div class="ctrlGrid" id="ctrlGrid">
     <div><b>W A S D</b> Di chuyển</div>
     <div><b>Kéo chuột</b> Xoay camera · lăn chuột zoom</div>
@@ -1932,6 +1941,382 @@ function buildSakuraForest(){
   if(GFX.mode==='low')leafDetail.forEach(function(m){m.visible=false});
 }
 
+/* ================= Năm màn chơi =================
+   Màn 1 Thanh Vân Sơn và màn 2 Rừng Anh Đào dùng cảnh nền + lớp phủ
+   anh đào ở trên. Ba map mới (3-5) có lớp phủ cảnh riêng dựng lười
+   khi lần đầu bước vào: tuyết/băng, dung nham và mây trời tiên giới.
+   Mọi thông số theo màn (quái, boss, màu trời, nhiệm vụ, đòn diện
+   rộng) nằm trong STAGE_DEFS để chuyển màn không đụng tới cấp độ. */
+var STAGE_DEFS={
+  1:{name:'Thanh Vân Sơn',need:8,label:'yêu thú',
+    hunt:'Tiêu diệt yêu thú quanh Thanh Vân Sơn',
+    intro:'Yêu thú đang quấy nhiễu Thanh Vân Sơn',
+    done:'Thanh Vân Sơn đã yên bình',
+    bossName:'Cổ Thạch Ma Vương',bossType:'golem',
+    types:['wolf','wolf','fox','wolf','fox','golem','wolf','fox','wolf','golem','fox','wolf'],
+    landmark:{x:0,z:-34,dx:0,dz:0,name:'Thanh Vân Sơn'},
+    accent:0xc86bff,accentLight:0xa8e6b0,accentCss:'#c86bff',toastCls:'',
+    fog:0xd8e7ec,fogNear:88,fogFar:335,
+    sky:[0x2e7cc2,0x8cc4e6,0xf2dfba,0xdcebf0],
+    sun:0xfff0d4,sunI:3.0,hemi:0xcfe8f5,hemiGround:0x55703f,hemiI:.62,
+    rim:0x9fd0ff,sunSprite:0xfff3c4,water:0x1d7fae,ground:0xffffff,
+    particle:{size:.3,opacity:.85,color:0xffc7da,active:170,fall:.75,sway:1.4,rise:false},
+    firefly:0xffdf9a,cloud:0xffffff,mist:0xe9f3f6,
+    minimap:['rgba(24,58,52,.95)','rgba(8,26,28,.95)','#3a9bc8'],
+    summon:null,summonText:'',slam:{dist:11,cd:5.2,radius:7,dmg:30}},
+  2:{name:'Rừng Anh Đào',need:10,label:'hoa yêu',
+    hunt:'Tiêu diệt hoa yêu trong Rừng Anh Đào',
+    intro:'Hoa rơi đầy trời giữa rừng anh đào',
+    done:'Rừng Anh Đào đã yên bình, hoa rơi trong nắng',
+    bossName:'Anh Đào Hoa Hậu',bossType:'hoa',
+    types:['hoa','buom','hoa','thu','buom','hoa','buom','thu','hoa','buom','hoa','thu'],
+    landmark:{x:MOTHER.x,z:MOTHER.z,dx:4.5,dz:7.5,name:'Anh Đào Mẫu Thụ'},
+    accent:0xff8fb8,accentLight:0xffc7da,accentCss:'#ff5ea8',toastCls:'pink',
+    fog:0xf0c9d8,fogNear:62,fogFar:302,
+    sky:[0x5f74bd,0xe8a8c8,0xffd9b0,0xf6d3de],
+    sun:0xffd3ba,sunI:2.75,hemi:0xf6cfe0,hemiGround:0x6a7a4a,hemiI:.68,
+    rim:0xffb8d0,sunSprite:0xffd9e4,water:0x8a6bb8,ground:0xf3d9de,
+    particle:{size:.52,opacity:.98,color:0xffa8c8,active:260,fall:1.35,sway:2.3,rise:false},
+    firefly:0xffb8d8,cloud:0xffe4ee,mist:0xf6d3de,
+    minimap:['rgba(74,34,54,.95)','rgba(34,14,30,.95)','#9a7fd8'],
+    summon:['hoa','buom'],summonText:'Hoa yêu hộ vệ!',
+    slam:{dist:12.5,cd:5.6,radius:8.8,dmg:36}},
+  3:{name:'Tuyết Vực Hàn Sơn',need:12,label:'hàn thú',
+    hunt:'Tiêu diệt hàn thú giữa trời tuyết rơi',
+    intro:'Tuyết trắng phủ kín Hàn Sơn, băng tinh mọc khắp nơi',
+    done:'Tuyết Vực Hàn Sơn đã yên bình, tuyết rơi lặng lẽ',
+    bossName:'Hàn Băng Ma Vương',bossType:'hanbang',
+    types:['tuyetlang','bangho','tuyetlang','hanbang','bangho','tuyetlang','bangho','hanbang','tuyetlang','bangho','tuyetlang','hanbang'],
+    landmark:{x:48,z:-44,dx:-5,dz:6,name:'Băng Tinh Đài'},
+    accent:0x6ec8ff,accentLight:0xd8f2ff,accentCss:'#7fd4ff',toastCls:'ice',
+    fog:0xdcecf5,fogNear:58,fogFar:300,
+    sky:[0x3a6ea8,0xa8cdea,0xf2e8dc,0xdcecf5],
+    sun:0xeaf4ff,sunI:2.65,hemi:0xd8ecfa,hemiGround:0x8aa0a8,hemiI:.72,
+    rim:0x9fd8ff,sunSprite:0xeaf6ff,water:0x9fd4e8,ground:0xdcecf2,
+    particle:{size:.34,opacity:.95,color:0xffffff,active:260,fall:1.0,sway:2.8,rise:false},
+    firefly:0xbfe6ff,cloud:0xf2f8fc,mist:0xe4f2fa,
+    minimap:['rgba(28,58,84,.95)','rgba(10,28,48,.95)','#aee6ff'],
+    summon:['tuyetlang','bangho'],summonText:'Hàn thú hộ vệ!',
+    slam:{dist:13,cd:5.8,radius:9.2,dmg:44}},
+  4:{name:'Hoả Diệm Dung Cốc',need:12,label:'hoả thú',
+    hunt:'Tiêu diệt hoả thú quanh các hồ dung nham',
+    intro:'Dung nham sôi sục, tàn lửa bay đầy trời hoàng hôn',
+    done:'Hoả Diệm Dung Cốc đã nguội dần, tàn lửa thưa thớt',
+    bossName:'Viêm Diệm Ma Vương',bossType:'dungnham',
+    types:['hoalang','diemho','hoalang','dungnham','diemho','hoalang','diemho','dungnham','hoalang','diemho','hoalang','dungnham'],
+    landmark:{x:-52,z:30,dx:6,dz:-4,name:'Hoả Diệm Đàn'},
+    accent:0xff7a2e,accentLight:0xffc98a,accentCss:'#ff8a3d',toastCls:'fire',
+    fog:0xdf9a72,fogNear:52,fogFar:285,
+    sky:[0x3a2a4a,0xb85a3a,0xffb36b,0xe8a878],
+    sun:0xffb36b,sunI:2.55,hemi:0xf0b898,hemiGround:0x5a3428,hemiI:.62,
+    rim:0xff8a5e,sunSprite:0xffc98a,water:0xff6a1e,ground:0xc79a7d,
+    particle:{size:.3,opacity:.95,color:0xffa04d,active:220,fall:1.15,sway:1.7,rise:true},
+    firefly:0xffb36b,cloud:0xf0c8a8,mist:0xe8b898,
+    minimap:['rgba(84,36,20,.95)','rgba(42,16,10,.95)','#ff7a2e'],
+    summon:['hoalang','diemho'],summonText:'Hoả thú hộ vệ!',
+    slam:{dist:13.5,cd:6.0,radius:9.6,dmg:56}},
+  5:{name:'Cửu Thiên Vân Hải',need:14,label:'thiên binh và tiên nữ',
+    hunt:'Vượt qua thiên binh và tiên nữ trên biển mây',
+    intro:'Biển mây vàng óng, cột ngọc và tiên quang khắp nơi',
+    done:'Cửu Thiên Vân Hải mở rộng, tiên quang rực rỡ',
+    bossName:'Cửu Thiên Huyền Nữ',bossType:'tiennu',
+    types:['vandiep','tiennu','thienbinh','vandiep','tiennu','vandiep','thienbinh','tiennu','vandiep','tiennu','thienbinh','vandiep'],
+    landmark:{x:54,z:8,dx:-6,dz:0,name:'Cửu Thiên Môn'},
+    accent:0xffd97a,accentLight:0x9ff2e2,accentCss:'#ffd97a',toastCls:'heaven',
+    fog:0xcfeadd,fogNear:70,fogFar:320,
+    sky:[0x2a6ab8,0x8fd8e8,0xffe9b0,0xd8f2e8],
+    sun:0xfff3c4,sunI:3.05,hemi:0xd8f2e8,hemiGround:0x7a9a6a,hemiI:.7,
+    rim:0xffe9a8,sunSprite:0xfff3c4,water:0x37c8b4,ground:0xe8f0d8,
+    particle:{size:.36,opacity:.92,color:0xffe9a8,active:260,fall:.45,sway:1.8,rise:false},
+    firefly:0xffe9a8,cloud:0xfff6dc,mist:0xe8f6ec,
+    minimap:['rgba(24,66,74,.95)','rgba(10,34,44,.95)','#54e0c8'],
+    summon:['vandiep','tiennu'],summonText:'Tiên nữ hộ vệ!',
+    slam:{dist:14,cd:6.2,radius:10,dmg:68}}
+};
+function stageDef(stage){
+  var n=Math.round(Number(stage)||1);
+  return STAGE_DEFS[clamp(n,1,5)]||STAGE_DEFS[1];
+}
+function currentStageDef(){return stageDef(G.stage)}
+var stageGroups={},stageBeams={},stageBuilt={};
+[3,4,5].forEach(function(st){
+  stageGroups[st]=new THREE.Group();
+  stageGroups[st].visible=false;
+  scene.add(stageGroups[st]);
+});
+function stageScatter(n,lm,clear){
+  var pts=[],guard=0;
+  while(pts.length<n&&guard++<n*70){
+    var a=rand(0,Math.PI*2),r=rand(8,88),x=Math.cos(a)*r,z=Math.sin(a)*r;
+    if(dist2D(x,z,POND.x,POND.z)<POND.r+2.5)continue;
+    if(Math.abs(x)<5&&z>-44&&z<26)continue;
+    if(dist2D(x,z,0,-34)<13)continue;
+    if(dist2D(x,z,0,16)<12)continue;
+    if(dist2D(x,z,SHOP_POS.x,SHOP_POS.z)<9)continue;
+    if(lm&&dist2D(x,z,lm.x,lm.z)<(clear||12))continue;
+    if(terrainH(x,z)>10.5)continue;
+    pts.push({x:x,z:z,y:terrainH(x,z),s:rand(.7,1.3),h:rand(.7,1.9),
+      rot:rand(0,Math.PI*2),pool:rand(1.6,4.2)});
+  }
+  return pts;
+}
+function tintStage(im,pts,hue,sat,l0,l1){
+  var c=new THREE.Color();
+  pts.forEach(function(p,i){
+    c.setHSL(hue+rand(-.02,.02),sat,rand(l0,l1));im.setColorAt(i,c);
+  });
+  if(im.instanceColor)im.instanceColor.needsUpdate=true;
+}
+function addStageBeam(stage,group,x,y,z,color){
+  var beam=new THREE.Mesh(new THREE.CylinderGeometry(1.7,2.6,46,18,1,true),
+    new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:.13,
+      depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));
+  beam.position.set(x,y+23,z);beam.renderOrder=3;group.add(beam);
+  stageBeams[stage]=beam;return beam;
+}
+function buildStageOverlay(stage){
+  if(stage<3||stage>5||stageBuilt[stage])return;
+  stageBuilt[stage]=true;
+  var def=stageDef(stage),g=stageGroups[stage],lm=def.landmark;
+  var N=GFX.software?.55:1;
+  function halo(parent,x,y,z,color,scale){
+    var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:spriteTex,color:color,
+      transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending}));
+    sp.scale.set(scale,scale,1);sp.position.set(x,y,z);parent.add(sp);return sp;
+  }
+  var ly=terrainH(lm.x,lm.z);
+  var lg=new THREE.Group();lg.position.set(lm.x,ly,lm.z);g.add(lg);
+  if(stage===3){
+    /* Thảm tuyết + gò tuyết phủ đất */
+    var carpets=stageScatter(Math.round(115*N),lm,10);
+    var carpetGeo=new THREE.CircleGeometry(1,18);carpetGeo.rotateX(-Math.PI/2);
+    var carpetIm=instanced(carpetGeo,new THREE.MeshStandardMaterial({roughness:1,
+      transparent:true,opacity:.52,depthWrite:false,
+      polygonOffset:true,polygonOffsetFactor:-2}),carpets,function(p){
+      dummy.position.set(p.x,p.y+.07,p.z);
+      dummy.scale.set(p.s*3.4,1,p.s*rand(2.2,3.2));
+      dummy.rotation.set(0,p.rot,0)},false,g);
+    carpetIm.renderOrder=1;tintStage(carpetIm,carpets,.58,.28,.88,.97);
+    var mounds=stageScatter(Math.round(58*N),lm,11);
+    var moundIm=instanced(new THREE.SphereGeometry(1,12,9),
+      new THREE.MeshStandardMaterial({color:0xf4fafd,roughness:.92}),mounds,function(p){
+      dummy.position.set(p.x,p.y+.12,p.z);
+      dummy.scale.set(p.s*rand(1.2,2.1),p.s*rand(.32,.55),p.s*rand(1.1,1.8));
+      dummy.rotation.set(0,p.rot,0)},false,g);
+    tintStage(moundIm,mounds,.58,.22,.9,.98);
+    /* Băng tinh mọc nghiêng khắp tuyết vực */
+    var crystals=stageScatter(Math.round(82*N),lm,10);
+    var crystalGeo=new THREE.ConeGeometry(.48,2.3,6);crystalGeo.translate(0,1.15,0);
+    var crystalIm=instanced(crystalGeo,new THREE.MeshStandardMaterial({
+      color:0x9fdcf5,emissive:0x2a7ab8,emissiveIntensity:.75,roughness:.22,
+      metalness:.1,transparent:true,opacity:.94,flatShading:true}),crystals,function(p){
+      dummy.position.set(p.x,p.y-.08,p.z);
+      dummy.scale.set(p.s,p.s*p.h,p.s);
+      dummy.rotation.set(rand(-.28,.28),p.rot,rand(-.28,.28))},true,g);
+    tintStage(crystalIm,crystals,.55,.55,.78,.95);
+    /* Thông phủ tuyết */
+    var pines=stageScatter(Math.round(28*N),lm,13);
+    instanced(new THREE.CylinderGeometry(.14,.36,3.4,8),
+      new THREE.MeshStandardMaterial({map:TEX.bark,color:0x6a5548,roughness:1}),
+      pines,function(p){
+        dummy.position.set(p.x,p.y+1.7*p.s,p.z);dummy.scale.setScalar(p.s);
+        dummy.rotation.set(0,p.rot,0)},true,g);
+    [[2.3,3.2,3.3],[1.8,2.8,4.9],[1.25,2.3,6.3]].forEach(function(L){
+      var tier=instanced(new THREE.ConeGeometry(L[0],L[1],12),
+        new THREE.MeshStandardMaterial({color:0x2e5a66,roughness:.95}),pines,function(p){
+        dummy.position.set(p.x,p.y+L[2]*p.s,p.z);
+        dummy.scale.set(p.s,p.s,p.s);dummy.rotation.set(0,p.rot,0)},true,g);
+      tintStage(tier,pines,.52,.32,.72,.95);
+    });
+    instanced(new THREE.ConeGeometry(.58,1.15,10),
+      new THREE.MeshStandardMaterial({color:0xf4fafd,roughness:.9}),pines,function(p){
+      dummy.position.set(p.x,p.y+7.25*p.s,p.z);dummy.scale.setScalar(p.s);
+      dummy.rotation.set(0,p.rot,0)},false,g);
+    /* Mặt hồ đóng băng */
+    var ice=new THREE.Mesh(new THREE.CircleGeometry(POND.r+1.3,44),
+      new THREE.MeshStandardMaterial({color:0xcfeaf8,transparent:true,opacity:.58,
+        roughness:.18,metalness:.08,depthWrite:false}));
+    ice.rotation.x=-Math.PI/2;ice.position.set(POND.x,.24,POND.z);
+    ice.renderOrder=2;g.add(ice);
+    [4.5,8,11.5].forEach(function(r){
+      var ring=new THREE.Mesh(new THREE.RingGeometry(r-.14,r+.14,44),
+        new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.42,
+          depthWrite:false,side:THREE.DoubleSide}));
+      ring.rotation.x=-Math.PI/2;ring.position.set(POND.x,.27,POND.z);
+      ring.renderOrder=3;g.add(ring);
+    });
+    /* Băng Tinh Đài */
+    var iceMat=new THREE.MeshStandardMaterial({color:0x9fdcf5,emissive:0x2a7ab8,
+      emissiveIntensity:.9,roughness:.2,metalness:.1,flatShading:true});
+    var plat=new THREE.Mesh(new THREE.CylinderGeometry(7.2,8.1,.6,22),MAT.stone);
+    plat.position.y=.28;plat.receiveShadow=true;lg.add(plat);
+    var plat2=new THREE.Mesh(new THREE.CylinderGeometry(5.2,6,.55,22),MAT.stone);
+    plat2.position.y=.8;plat2.receiveShadow=true;lg.add(plat2);
+    var giant=new THREE.Mesh(new THREE.OctahedronGeometry(1.55),iceMat);
+    giant.scale.set(1,3.1,1);giant.position.y=5.6;giant.castShadow=true;lg.add(giant);
+    for(var ci=0;ci<7;ci++){
+      var ca=ci/7*Math.PI*2;
+      var shard=new THREE.Mesh(new THREE.ConeGeometry(.55,rand(2.6,4.4),6),iceMat);
+      shard.position.set(Math.cos(ca)*3.6,2.0,Math.sin(ca)*3.6);
+      shard.rotation.set(Math.sin(ca)*.32,0,-Math.cos(ca)*.32);
+      shard.castShadow=true;lg.add(shard);
+    }
+    halo(lg,0,5.6,0,0x9fdcf5,8);
+    if(!GFX.software){
+      var iceLight=new THREE.PointLight(0x7fd4ff,55,34,2);
+      iceLight.position.y=6;lg.add(iceLight);
+    }
+  }else if(stage===4){
+    /* Hồ dung nham: viền đỏ sẫm + lõi vàng sáng */
+    var pools=stageScatter(Math.round(58*N),lm,11);
+    var poolGeo=new THREE.CircleGeometry(1,20);poolGeo.rotateX(-Math.PI/2);
+    var poolIm=instanced(poolGeo,new THREE.MeshStandardMaterial({color:0xd83a08,
+      emissive:0xb82a00,emissiveIntensity:1.5,roughness:.45,
+      transparent:true,opacity:.94,depthWrite:false,
+      polygonOffset:true,polygonOffsetFactor:-2}),pools,function(p){
+      dummy.position.set(p.x,p.y+.08,p.z);
+      dummy.scale.set(p.pool,1,p.pool*rand(.68,.95));
+      dummy.rotation.set(0,p.rot,0)},false,g);
+    poolIm.renderOrder=1;tintStage(poolIm,pools,.045,.85,.72,.95);
+    var coreIm=instanced(poolGeo,new THREE.MeshBasicMaterial({color:0xffc94d,
+      transparent:true,opacity:.9,depthWrite:false,
+      polygonOffset:true,polygonOffsetFactor:-3}),pools,function(p){
+      dummy.position.set(p.x,p.y+.11,p.z);
+      dummy.scale.set(p.pool*.52,1,p.pool*.4);
+      dummy.rotation.set(0,p.rot+.4,0)},false,g);
+    coreIm.renderOrder=2;
+    /* Cột đá bazan + đá tàn lửa */
+    var columns=stageScatter(Math.round(72*N),lm,11);
+    var colIm=instanced(new THREE.CylinderGeometry(.52,.72,3.2,7),
+      new THREE.MeshStandardMaterial({color:0x4a3a36,map:rockTex(1,1),
+        roughness:1,flatShading:true}),columns,function(p){
+      var sy=p.h;
+      dummy.scale.set(p.s,sy,p.s);
+      dummy.position.set(p.x,p.y+1.6*sy-.25,p.z);
+      dummy.rotation.set(rand(-.06,.06),p.rot,rand(-.06,.06))},true,g);
+    tintStage(colIm,columns,.05,.18,.62,.95);
+    var rocks=stageScatter(Math.round(66*N),lm,10);
+    var rockIm=instanced(new THREE.DodecahedronGeometry(.85,0),
+      new THREE.MeshStandardMaterial({color:0x5a3428,emissive:0x8a2a00,
+        emissiveIntensity:.55,roughness:1,flatShading:true}),rocks,function(p){
+      dummy.position.set(p.x,p.y+.3*p.s,p.z);
+      dummy.scale.set(p.s*rand(.8,1.7),p.s*rand(.55,1.1),p.s*rand(.8,1.7));
+      dummy.rotation.set(rand(0,3),p.rot,rand(0,3))},true,g);
+    tintStage(rockIm,rocks,.04,.4,.7,1);
+    /* Cây cháy đen trơ cành */
+    var dead=stageScatter(Math.round(30*N),lm,13);
+    var charMat=new THREE.MeshStandardMaterial({map:TEX.bark,color:0x3a2a24,roughness:1});
+    instanced(new THREE.CylinderGeometry(.13,.38,4.4,7),charMat,dead,function(p){
+      dummy.position.set(p.x,p.y+2.2*p.s,p.z);dummy.scale.setScalar(p.s);
+      dummy.rotation.set(rand(-.09,.09),p.rot,rand(-.09,.09))},true,g);
+    var branches=[];
+    dead.forEach(function(p){
+      for(var bi=0;bi<3;bi++)
+        branches.push({x:p.x,y:p.y+rand(2.8,4.1)*p.s,z:p.z,s:p.s,
+          rot:p.rot+bi*2.1+rand(-.4,.4),tilt:rand(.65,1.05)});
+    });
+    var branchGeo=new THREE.CylinderGeometry(.3,1,1,6);branchGeo.translate(0,.5,0);
+    instanced(branchGeo,charMat,branches,function(b){
+      dummy.position.set(b.x,b.y,b.z);
+      dummy.scale.set(.13*b.s,2.3*b.s,.13*b.s);
+      dummy.rotation.set(Math.cos(b.rot)*b.tilt,0,Math.sin(b.rot)*b.tilt)},false,g);
+    /* Hoả Diệm Đàn */
+    var darkStone=new THREE.MeshStandardMaterial({color:0x4a3a36,map:rockTex(2,1),
+      roughness:1,flatShading:true});
+    var lavaMat=new THREE.MeshStandardMaterial({color:0xff6a1e,emissive:0xd83a00,
+      emissiveIntensity:2.0,roughness:.35,flatShading:true});
+    var plat4=new THREE.Mesh(new THREE.CylinderGeometry(7.4,8.3,.65,22),darkStone);
+    plat4.position.y=.3;plat4.receiveShadow=true;lg.add(plat4);
+    var lavaRing=new THREE.Mesh(new THREE.TorusGeometry(4.7,.34,10,40),lavaMat);
+    lavaRing.rotation.x=Math.PI/2;lavaRing.position.y=.78;lg.add(lavaRing);
+    var obelisk=new THREE.Mesh(new THREE.ConeGeometry(1.55,7.6,7),lavaMat);
+    obelisk.position.y=4.6;obelisk.castShadow=true;lg.add(obelisk);
+    for(var pi=0;pi<6;pi++){
+      var pa=pi/6*Math.PI*2;
+      var pillar=new THREE.Mesh(new THREE.CylinderGeometry(.55,.78,rand(3.6,5.6),7),darkStone);
+      pillar.position.set(Math.cos(pa)*5.9,2.4,Math.sin(pa)*5.9);
+      pillar.castShadow=true;lg.add(pillar);
+      var ember=new THREE.Mesh(new THREE.OctahedronGeometry(.42),lavaMat);
+      ember.position.set(Math.cos(pa)*5.9,5.4,Math.sin(pa)*5.9);lg.add(ember);
+    }
+    halo(lg,0,4.8,0,0xff8a3d,9);
+    if(!GFX.software){
+      var fireLight=new THREE.PointLight(0xff7a2e,70,38,2);
+      fireLight.position.y=5.5;lg.add(fireLight);
+    }
+  }else{
+    /* Biển mây lững lờ phủ mặt đất */
+    var puffs=stageScatter(Math.round(95*N),lm,10);
+    var puffIm=instanced(new THREE.SphereGeometry(1,14,10),
+      new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.5,
+        roughness:1,depthWrite:false}),puffs,function(p){
+      dummy.position.set(p.x,p.y+rand(.45,1.15),p.z);
+      dummy.scale.set(p.s*rand(2.2,3.6),p.s*rand(.42,.68),p.s*rand(1.6,2.6));
+      dummy.rotation.set(0,p.rot,0)},false,g);
+    puffIm.renderOrder=1;tintStage(puffIm,puffs,.12,.3,.9,1);
+    /* Cột ngọc bích đầu vàng */
+    var pillars=stageScatter(Math.round(34*N),lm,13);
+    var jadeMat=new THREE.MeshStandardMaterial({color:0xd8f2e4,roughness:.35,
+      metalness:.08,envMapIntensity:.9});
+    instanced(new THREE.CylinderGeometry(.34,.46,3.6,10),jadeMat,pillars,function(p){
+      dummy.position.set(p.x,p.y+1.8*p.s,p.z);dummy.scale.setScalar(p.s);
+      dummy.rotation.set(0,p.rot,0)},true,g);
+    instanced(new THREE.SphereGeometry(.5,12,10),MAT.gold,pillars,function(p){
+      dummy.position.set(p.x,p.y+3.85*p.s,p.z);dummy.scale.setScalar(p.s);
+      dummy.rotation.set(0,p.rot,0)},false,g);
+    instanced(new THREE.CylinderGeometry(.72,.86,.42,10),MAT.stone,pillars,function(p){
+      dummy.position.set(p.x,p.y+.21*p.s,p.z);dummy.scale.setScalar(p.s);
+      dummy.rotation.set(0,p.rot,0)},false,g);
+    /* Tiên tinh lơ lửng + vòng pháp trận vàng trên đất */
+    var orbs=stageScatter(Math.round(66*N),lm,10);
+    var orbIm=instanced(new THREE.OctahedronGeometry(.46),
+      new THREE.MeshStandardMaterial({color:0x9ff2e2,emissive:0x1a9a86,
+        emissiveIntensity:1.5,roughness:.25,flatShading:true}),orbs,function(p){
+      dummy.position.set(p.x,p.y+rand(1.8,4.8),p.z);
+      dummy.scale.set(p.s,p.s*1.55,p.s);
+      dummy.rotation.set(0,p.rot,0)},false,g);
+    tintStage(orbIm,orbs,.42,.45,.82,1);
+    var rings=stageScatter(Math.round(42*N),lm,11);
+    var ringGeo=new THREE.RingGeometry(.82,1,28);ringGeo.rotateX(-Math.PI/2);
+    var ringIm=instanced(ringGeo,new THREE.MeshBasicMaterial({color:0xffd97a,
+      transparent:true,opacity:.5,depthWrite:false,side:THREE.DoubleSide,
+      polygonOffset:true,polygonOffsetFactor:-2}),rings,function(p){
+      dummy.position.set(p.x,p.y+.09,p.z);
+      dummy.scale.set(p.s*2.2,1,p.s*2.2);
+      dummy.rotation.set(0,p.rot,0)},false,g);
+    ringIm.renderOrder=1;
+    /* Cửu Thiên Môn */
+    var plat5=new THREE.Mesh(new THREE.CylinderGeometry(7.4,8.3,.65,24),MAT.stone);
+    plat5.position.y=.3;plat5.receiveShadow=true;lg.add(plat5);
+    var plat6=new THREE.Mesh(new THREE.CylinderGeometry(5.4,6.2,.55,24),MAT.stone);
+    plat6.position.y=.85;plat6.receiveShadow=true;lg.add(plat6);
+    [-3.4,3.4].forEach(function(x){
+      var pil=new THREE.Mesh(new THREE.CylinderGeometry(.48,.62,8.6,12),jadeMat);
+      pil.position.set(x,5.2,0);pil.castShadow=true;lg.add(pil);
+      var cap=new THREE.Mesh(new THREE.SphereGeometry(.72,14,11),MAT.gold);
+      cap.position.set(x,9.85,0);lg.add(cap);
+      var base=box(1.7,.8,1.7,MAT.stone,x,1.35,0,lg);base.castShadow=true;
+    });
+    box(10.6,.62,.9,MAT.red,0,8.9,0,lg);
+    box(12.2,.55,1.05,MAT.gold,0,10.15,0,lg);
+    var gateRing=new THREE.Mesh(new THREE.TorusGeometry(3.55,.2,12,48),MAT.gold);
+    gateRing.position.y=5.9;gateRing.castShadow=true;lg.add(gateRing);
+    var heart=new THREE.Mesh(new THREE.OctahedronGeometry(.95),
+      new THREE.MeshStandardMaterial({color:0x9ff2e2,emissive:0x1a9a86,
+        emissiveIntensity:2.0,roughness:.22,flatShading:true}));
+    heart.scale.y=1.65;heart.position.y=5.9;lg.add(heart);
+    lg.rotation.y=Math.atan2(-lm.x,-lm.z);
+    halo(lg,0,5.9,0,0xffe9a8,10);
+    if(!GFX.software){
+      var heavenLight=new THREE.PointLight(0xffd97a,65,38,2);
+      heavenLight.position.y=6.5;lg.add(heavenLight);
+    }
+  }
+  addStageBeam(stage,g,lm.x,ly,lm.z,def.accent);
+  dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
+  if(GFX.mode==='low')leafDetail.forEach(function(m){m.visible=false});
+}
+
 /* Clouds */
 var clouds=[];
 (function makeClouds(){
@@ -2366,16 +2751,37 @@ var ENEMY_TYPES={
     bossName:'Anh Đào Hoa Hậu',bossHp:1650,bossDmg:30,bossExp:650,bossScale:2.0,bossSpeedMul:.72,
     bossRange:3.4,bossHover:1.35,bossProjDmg:15},
   buom:{name:'Điệp Hoa Yêu',hp:80,speed:6.3,dmg:11,exp:48,gold:[19,30],range:1.7,scale:.9,body:0xc39bff,belly:0xf3e8ff,accent:0x8a4fd8,barH:2.75,blob:1.7,hover:.85},
-  thu:{name:'Đào Thụ Yêu',hp:265,speed:2.5,dmg:18,exp:72,gold:[32,50],range:2.5,scale:1.3,body:0x8a5f52,belly:0x6fae52,accent:0xd84f92,barH:3.95,blob:2.8}
+  thu:{name:'Đào Thụ Yêu',hp:265,speed:2.5,dmg:18,exp:72,gold:[32,50],range:2.5,scale:1.3,body:0x8a5f52,belly:0x6fae52,accent:0xd84f92,barH:3.95,blob:2.8},
+  /* --- Màn 3: hàn thú --- */
+  tuyetlang:{name:'Tuyết Lang',hp:215,speed:5.0,dmg:16,exp:78,gold:[28,44],range:2.0,scale:1.05,body:0xdcecf5,belly:0xffffff,accent:0x6ec8ff,barH:2.3,blob:2.2},
+  bangho:{name:'Băng Hồ',hp:175,speed:6.2,dmg:15,exp:86,gold:[32,50],range:1.8,scale:.92,body:0xa8d8f0,belly:0xf2fbff,accent:0x3a8ac8,barH:2.25,blob:2.1},
+  hanbang:{name:'Hàn Băng Cự Nhân',hp:440,speed:2.9,dmg:27,exp:125,gold:[55,85],bossGold:1100,range:2.5,scale:1.45,body:0x9fc8e0,belly:0xd8f2ff,accent:0x3a7ab8,barH:4.3,blob:3.1,
+    bossName:'Hàn Băng Ma Vương',bossHp:2650,bossDmg:42,bossExp:1100,bossScale:2.2,bossSpeedMul:.64},
+  /* --- Màn 4: hoả thú --- */
+  hoalang:{name:'Hoả Lang',hp:305,speed:5.4,dmg:22,exp:115,gold:[42,64],range:2.0,scale:1.08,body:0x8a4a34,belly:0xe8a878,accent:0xff6a1e,barH:2.35,blob:2.25},
+  diemho:{name:'Diệm Hồ',hp:260,speed:6.6,dmg:20,exp:125,gold:[48,72],range:1.8,scale:.94,body:0xd85a24,belly:0xffe0b8,accent:0x8a2a08,barH:2.3,blob:2.15},
+  dungnham:{name:'Dung Nham Cự Nhân',hp:630,speed:3.0,dmg:36,exp:180,gold:[80,120],bossGold:1600,range:2.6,scale:1.5,body:0x5a3428,belly:0xff8a3d,accent:0xd83a08,barH:4.4,blob:3.2,
+    bossName:'Viêm Diệm Ma Vương',bossHp:3850,bossDmg:54,bossExp:1600,bossScale:2.25,bossSpeedMul:.66},
+  /* --- Màn 5: thiên binh, tiên nữ --- */
+  vandiep:{name:'Vân Điệp Tiên',hp:365,speed:6.8,dmg:26,exp:170,gold:[65,95],range:1.8,scale:.94,body:0x9fe8dc,belly:0xfff8dc,accent:0xd9a94e,barH:2.85,blob:1.8,hover:.95},
+  tiennu:{name:'Tiên Nữ Vân Hải',hp:430,speed:4.4,dmg:24,exp:185,gold:[70,105],bossGold:2400,range:2.0,scale:1.02,body:0xffe9b0,belly:0xffffff,accent:0x1a9a86,barH:3.15,blob:2.0,
+    hover:1.1,ranged:true,projDmg:20,shootEvery:2.3,
+    bossName:'Cửu Thiên Huyền Nữ',bossHp:5250,bossDmg:62,bossExp:2400,bossScale:2.05,bossSpeedMul:.74,
+    bossRange:3.6,bossHover:1.5,bossProjDmg:26},
+  thienbinh:{name:'Thiên Binh',hp:860,speed:3.3,dmg:44,exp:250,gold:[110,160],range:2.7,scale:1.52,body:0xd8e4e0,belly:0xfff3c4,accent:0xd9a94e,barH:4.5,blob:3.3}
 };
 function buildBeast(type,boss){
   var t=ENEMY_TYPES[type];
   var g=new THREE.Group();
-  var surfTex=type==='golem'?rockTex(1,1):type==='thu'?TEX.bark:
-    (type==='hoa'||type==='buom')?TEX.fabric:TEX.fur;
-  var bodyMat=new THREE.MeshStandardMaterial({color:t.body,map:surfTex,bumpMap:surfTex,bumpScale:.35,roughness:.94,flatShading:type==='golem'}),
-      bellyMat=new THREE.MeshStandardMaterial({color:t.belly,map:surfTex,roughness:.94,flatShading:type==='golem'}),
-      accMat=new THREE.MeshStandardMaterial({color:t.accent,map:surfTex,roughness:.94,flatShading:type==='golem'});
+  var isFlower=['hoa','buom','vandiep','tiennu'].indexOf(type)>=0;
+  var isButterfly=type==='buom'||type==='vandiep';
+  var isGolem=['golem','hanbang','dungnham','thienbinh'].indexOf(type)>=0;
+  var isFox=['fox','bangho','diemho'].indexOf(type)>=0;
+  var surfTex=isGolem?rockTex(1,1):type==='thu'?TEX.bark:
+    isFlower?TEX.fabric:TEX.fur;
+  var bodyMat=new THREE.MeshStandardMaterial({color:t.body,map:surfTex,bumpMap:surfTex,bumpScale:.35,roughness:.94,flatShading:isGolem}),
+      bellyMat=new THREE.MeshStandardMaterial({color:t.belly,map:surfTex,roughness:.94,flatShading:isGolem}),
+      accMat=new THREE.MeshStandardMaterial({color:t.accent,map:surfTex,roughness:.94,flatShading:isGolem});
   var mats=[bodyMat,bellyMat,accMat];
   var body=new THREE.Group();g.add(body);
   var legs=[],wings=[];
@@ -2391,12 +2797,17 @@ function buildBeast(type,boss){
       0,0,.035,fg);
     fg.scale.setScalar(s);return fg;
   }
-  if(type==='hoa'||type==='buom'){
-    var skinMat=stdMat(0xf6cfae,.52),hairMat=stdMat(type==='hoa'?0xe87fab:0x9a6ae0,.55),
-        leafMat=stdMat(0x4d8a4a,.85),
-        wingMat=new THREE.MeshStandardMaterial({color:type==='hoa'?0xbfe8c8:0xe3c8ff,
+  if(isFlower){
+    var skinMat=stdMat(0xf6cfae,.52),
+        hairMat=stdMat(type==='hoa'?0xe87fab:type==='buom'?0x9a6ae0:
+          type==='vandiep'?0x37b8a8:0x2a6a7a,.55),
+        leafMat=stdMat(type==='tiennu'||type==='vandiep'?0xd9a94e:0x4d8a4a,.85),
+        wingMat=new THREE.MeshStandardMaterial({
+          color:type==='hoa'?0xbfe8c8:type==='buom'?0xe3c8ff:
+            type==='vandiep'?0xbff2e8:0xffe9b0,
           transparent:true,opacity:.82,roughness:.4,side:THREE.DoubleSide,
-          emissive:type==='hoa'?0x2a6a3a:0x5a2a8a,emissiveIntensity:.35});
+          emissive:type==='hoa'?0x2a6a3a:type==='buom'?0x5a2a8a:
+            type==='vandiep'?0x1a7a6a:0x8a6420,emissiveIntensity:.35});
     mats.push(skinMat,hairMat,leafMat);
     /* Váy cánh hoa xoè */
     var skirtPts=[];
@@ -2442,7 +2853,10 @@ function buildBeast(type,boss){
     face2.scale.set(.92,.96,.92);
     [-1,1].forEach(function(s){
       part(new THREE.SphereGeometry(.032,8,6),
-        new THREE.MeshStandardMaterial({color:0xd84f92,emissive:0xa81e66,emissiveIntensity:1.8}),
+        new THREE.MeshStandardMaterial({
+          color:type==='tiennu'?0x1a9a86:type==='vandiep'?0x37b8a8:0xd84f92,
+          emissive:type==='tiennu'||type==='vandiep'?0x0d6a5a:0xa81e66,
+          emissiveIntensity:1.8}),
         s*.095,.03,.27,headG2);
       var blush2=part(new THREE.CircleGeometry(.055,10),
         new THREE.MeshBasicMaterial({color:0xff9ec4,transparent:true,opacity:.7,depthWrite:false}),
@@ -2453,7 +2867,7 @@ function buildBeast(type,boss){
     });
     var lips2=part(new THREE.SphereGeometry(.04,9,7),stdMat(0xd84f92,.5),0,-.14,.255,headG2);
     lips2.scale.set(1.25,.55,.6);
-    if(type==='buom'){
+    if(isButterfly){
       /* Râu bướm đầu hoa + cánh bướm lớn */
       [-1,1].forEach(function(s){
         var ant=part(new THREE.CylinderGeometry(.018,.026,.62,5),accMat,s*.14,.48,.08,headG2);
@@ -2506,7 +2920,8 @@ function buildBeast(type,boss){
         var staff=new THREE.Group();staff.position.set(.07,-.9,.1);staff.rotation.x=.5;armR2.add(staff);
         part(new THREE.CylinderGeometry(.035,.045,2.5,7),stdMat(0x6e4e2e,.8),0,.55,0,staff);
         var staffFlower=miniFlower(staff,0,1.95,.06,2.5,bodyMat);
-        var staffGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:spriteTex,color:0xff9ec4,
+        var staffGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:spriteTex,
+          color:type==='tiennu'?0xffe9a8:0xff9ec4,
           transparent:true,opacity:.75,depthWrite:false,blending:THREE.AdditiveBlending}));
         staffGlow.scale.set(1.7,1.7,1);staffGlow.position.set(0,1.95,.1);staff.add(staffGlow);
         var ribbon=part(new THREE.PlaneGeometry(.16,1.1,1,5),
@@ -2562,17 +2977,19 @@ function buildBeast(type,boss){
       var root2=part(new THREE.ConeGeometry(.3,1.5,7),barkMat2,s*.85,.42,-.3,body);
       root2.rotation.set(-.7,0,-s*.8);
     });
-  }else if(type==='golem'){
+  }else if(isGolem){
     var torso=part(new THREE.DodecahedronGeometry(.95,0),bodyMat,0,1.75,0,body);
     torso.scale.set(1.05,1.15,.85);
     part(new THREE.DodecahedronGeometry(.55,0),bellyMat,0,1.45,.5,body);
+    var coreCol=type==='hanbang'?0x9fdcf5:type==='dungnham'?0xff6a1e:
+      type==='thienbinh'?0xffe9a8:0xffb84d;
     var core=part(new THREE.OctahedronGeometry(.3),
-      new THREE.MeshStandardMaterial({color:0xffb84d,emissive:0xff8a1e,emissiveIntensity:2.2,roughness:.3}),0,1.95,.72,body);
+      new THREE.MeshStandardMaterial({color:coreCol,emissive:coreCol,emissiveIntensity:2.2,roughness:.3}),0,1.95,.72,body);
     mats.push(core.material);
     var head=part(new THREE.DodecahedronGeometry(.5,0),bodyMat,0,3.05,.1,body);
     [-1,1].forEach(function(s){
       part(new THREE.SphereGeometry(.09,8,6),
-        new THREE.MeshStandardMaterial({color:0xff5533,emissive:0xff3300,emissiveIntensity:2.4}),s*.2,3.15,.52,body);
+        new THREE.MeshStandardMaterial({color:coreCol,emissive:coreCol,emissiveIntensity:2.4}),s*.2,3.15,.52,body);
       var horn=part(new THREE.ConeGeometry(.14,.75,6),accMat,s*.42,3.5,0,body);
       horn.rotation.z=-s*.5;
       var arm=new THREE.Group();arm.position.set(s*1.0,2.35,0);body.add(arm);
@@ -2610,12 +3027,12 @@ function buildBeast(type,boss){
       var ear=part(new THREE.ConeGeometry(.14,.42,6),accMat,s*.2,.36,-.05,headG);
       ear.rotation.z=-s*.22;
       part(new THREE.SphereGeometry(.055,8,6),
-        new THREE.MeshStandardMaterial({color:0xffcc33,emissive:0xff9900,emissiveIntensity:2.2}),s*.16,.08,.3,headG);
+        new THREE.MeshStandardMaterial({color:t.accent,emissive:t.accent,emissiveIntensity:2.2}),s*.16,.08,.3,headG);
       /* fangs */
       var fang=part(new THREE.ConeGeometry(.035,.16,5),stdMat(0xffffff,.4),s*.11,-.24,.5,headG);
       fang.rotation.x=Math.PI;
     });
-    if(type==='fox'){
+    if(isFox){
       var tails=6;
       for(var k=0;k<tails;k++){
         var ta=(k-(tails-1)/2)*.34;
@@ -3058,16 +3475,17 @@ function spawnEnemyProjectile(x,y,z,dmg,spread){
   }
   var speed=13.5;
   var g=new THREE.Group();
+  var pDef=currentStageDef();
   var core=new THREE.Mesh(new THREE.SphereGeometry(.19,10,8),
-    new THREE.MeshStandardMaterial({color:0xffc7da,emissive:0xe84f92,emissiveIntensity:2.2,roughness:.4}));
+    new THREE.MeshStandardMaterial({color:pDef.accentLight,emissive:pDef.accent,emissiveIntensity:2.2,roughness:.4}));
   g.add(core);
   for(var i=0;i<5;i++){
     var holder=new THREE.Group();holder.rotation.z=i/5*Math.PI*2;g.add(holder);
     var petal=new THREE.Mesh(new THREE.SphereGeometry(.15,8,6),
-      new THREE.MeshBasicMaterial({color:0xf6a8c8,transparent:true,opacity:.92}));
+      new THREE.MeshBasicMaterial({color:pDef.accentLight,transparent:true,opacity:.92}));
     petal.position.y=.24;petal.scale.set(.7,1.25,.35);holder.add(petal);
   }
-  var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:spriteTex,color:0xff9ec4,
+  var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:spriteTex,color:pDef.accent,
     transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending}));
   halo.scale.set(1.25,1.25,1);g.add(halo);
   g.position.set(x,y,z);g.renderOrder=7;scene.add(g);
@@ -3159,7 +3577,7 @@ slamRing.rotation.x=-Math.PI/2;slamRing.visible=false;slamRing.renderOrder=4;sce
 
 /* ================= Game state ================= */
 var NEED_KILLS=8,NEED_KILLS2=10;
-function stageNeed(){return G.stage===2?NEED_KILLS2:NEED_KILLS}
+function stageNeed(){return currentStageDef().need}
 var G={
   started:false,over:false,won:false,time:0,
   px:0,pz:16,py:0,vy:0,grounded:true,flying:false,face:Math.PI, /* face -z */
@@ -3223,6 +3641,7 @@ function spawnEnemy(type,x,z,boss){
   return e;
 }
 function spawnPos(){
+  var def=currentStageDef(),lm=def.landmark;
   for(var i=0;i<40;i++){
     var a=rand(0,Math.PI*2),r=rand(20,58);
     var x=Math.cos(a)*r,z=Math.sin(a)*r-6;
@@ -3230,17 +3649,15 @@ function spawnPos(){
     if(dist2D(x,z,POND.x,POND.z)<POND.r+3)continue;
     if(Math.abs(x)<6&&z>-44&&z<24)continue;
     if(dist2D(x,z,0,-34)<12)continue;
-    if(G.stage===2&&dist2D(x,z,MOTHER.x,MOTHER.z)<15)continue;
+    if(G.stage>=2&&dist2D(x,z,lm.x,lm.z)<15)continue;
     if(terrainH(x,z)>9)continue;
     return {x:x,z:z};
   }
-  return G.stage===2?{x:30,z:-24}:{x:24,z:-20};
+  return G.stage>=2?{x:lm.x+lm.dx+14,z:lm.z+lm.dz+10}:{x:24,z:-20};
 }
 var populatedStage=0;
 function populateStage(stage){
-  var types=stage===2
-    ?['hoa','buom','hoa','thu','buom','hoa','buom','thu','hoa','buom','hoa','thu']
-    :['wolf','wolf','fox','wolf','fox','golem','wolf','fox','wolf','golem','fox','wolf'];
+  var types=stageDef(stage).types;
   types.forEach(function(tp){var p=spawnPos();spawnEnemy(tp,p.x,p.z,false)});
   populatedStage=stage;
 }
@@ -3256,72 +3673,92 @@ populateStage(1);
 
 /* ================= Chuyển màn ================= */
 function applyStageVisuals(stage){
-  var s2=stage===2;
-  if(s2)buildSakuraForest(); /* dựng rừng khi lần đầu vào màn 2 */
-  sakuraGroup.visible=s2;
-  scene.fog.color.set(s2?0xf0c9d8:0xd8e7ec);
-  scene.fog.near=s2?62:88;scene.fog.far=s2?302:335;
-  skyMat.uniforms.top.value.copy(linColor(s2?0x5f74bd:0x2e7cc2));
-  skyMat.uniforms.mid.value.copy(linColor(s2?0xe8a8c8:0x8cc4e6));
-  skyMat.uniforms.bot.value.copy(linColor(s2?0xffd9b0:0xf2dfba));
-  skyMat.uniforms.haze.value.copy(linColor(s2?0xf6d3de:0xdcebf0));
-  sun.color.set(s2?0xffd3ba:0xfff0d4);sun.intensity=s2?2.75:3.0;
-  hemi.color.set(s2?0xf6cfe0:0xcfe8f5);
-  hemi.groundColor.set(s2?0x6a7a4a:0x55703f);
-  hemi.intensity=s2?.68:.62;
-  rim.color.set(s2?0xffb8d0:0x9fd0ff);
-  sunSprite.material.color.set(s2?0xffd9e4:0xfff3c4);
-  if(waterMesh)waterMesh.material.color.set(s2?0x8a6bb8:0x1d7fae);
-  if(groundMesh)groundMesh.material.color.set(s2?0xf3d9de:0xffffff);
-  /* Hoa rơi: màn 2 dày và to hơn hẳn */
-  petals.material.size=s2?.52:.3;
-  petals.material.opacity=s2?.98:.85;
-  petals.material.color.set(s2?0xffa8c8:0xffc7da);
-  petalActive=s2?PETALS:170;
+  var def=stageDef(stage);
+  if(stage===2)buildSakuraForest(); /* dựng rừng khi lần đầu vào màn 2 */
+  if(stage>=3)buildStageOverlay(stage); /* dựng cảnh map mới khi lần đầu vào */
+  sakuraGroup.visible=stage===2;
+  [3,4,5].forEach(function(st){stageGroups[st].visible=stage===st});
+  scene.fog.color.set(def.fog);
+  scene.fog.near=def.fogNear;scene.fog.far=def.fogFar;
+  skyMat.uniforms.top.value.copy(linColor(def.sky[0]));
+  skyMat.uniforms.mid.value.copy(linColor(def.sky[1]));
+  skyMat.uniforms.bot.value.copy(linColor(def.sky[2]));
+  skyMat.uniforms.haze.value.copy(linColor(def.sky[3]));
+  sun.color.set(def.sun);sun.intensity=def.sunI;
+  hemi.color.set(def.hemi);
+  hemi.groundColor.set(def.hemiGround);
+  hemi.intensity=def.hemiI;
+  rim.color.set(def.rim);
+  sunSprite.material.color.set(def.sunSprite);
+  if(waterMesh)waterMesh.material.color.set(def.water);
+  if(groundMesh)groundMesh.material.color.set(def.ground);
+  /* Hạt bay trong không khí theo màn: cánh hoa, tuyết, tàn lửa, tiên quang */
+  petals.material.size=def.particle.size;
+  petals.material.opacity=def.particle.opacity;
+  petals.material.color.set(def.particle.color);
+  petalActive=def.particle.active;
   petalGeo.setDrawRange(0,petalActive);
-  if(fireflyMat)fireflyMat.color.set(s2?0xffb8d8:0xffdf9a);
+  for(var q=0;q<PETALS;q++){
+    petalPos[q*3]=G.px+rand(-55,55);
+    petalPos[q*3+1]=G.py+rand(1,16);
+    petalPos[q*3+2]=G.pz+rand(-55,55);
+  }
+  petalGeo.attributes.position.needsUpdate=true;
+  if(fireflyMat)fireflyMat.color.set(def.firefly);
+  clouds.forEach(function(c){c.material.color.set(def.cloud)});
+  mists.forEach(function(m){m.material.color.set(def.mist)});
   var qt=document.getElementById('questTitle');
-  if(qt)qt.textContent=s2?'Màn 2 · Rừng Anh Đào':'Màn 1 · Thanh Vân Sơn';
+  if(qt){
+    qt.textContent='Màn '+stage+' · '+def.name;
+    qt.style.color=def.accentCss;
+  }
   updateStartCard();
 }
-function enterStage2(){
-  G.stage=2;G.phase='hunt';G.stageKills=0;G.boss=null;
+/* Chuyển sang màn kế tiếp: giữ nguyên cấp độ, kinh nghiệm, vàng,
+   trang bị và đan dược — chỉ hồi đầy máu/linh lực và tặng thêm đan. */
+function enterStage(next,prevBossName){
+  var def=stageDef(next);
+  G.stage=next;G.phase='hunt';G.stageKills=0;G.boss=null;
   G.hp=G.maxHp;G.mp=G.maxMp;G.potions+=3;
   clearEnemies();
-  applyStageVisuals(2);
-  populateStage(2);
+  applyStageVisuals(next);
+  populateStage(next);
   SFX.stage();G.shake=reduced?0:.35;
-  burst(G.px,G.py+2,G.pz,0xff9ec4,80,6,8,1.3);
+  burst(G.px,G.py+2,G.pz,def.accent,80,6,8,1.3);
   burst(G.px,G.py+2,G.pz,0xffe9a8,45,5,7,1.1);
-  toast('Màn 2 · Rừng Anh Đào',
-    'Cổ Thạch Ma Vương đã bị trấn áp! Hoa rơi đầy trời — tiêu diệt '+
-    NEED_KILLS2+' hoa yêu để dụ Anh Đào Hoa Hậu xuất hiện · +3 Hồi Huyết Đan',
-    5600,'pink');
+  toast('Màn '+next+' · '+def.name,
+    (prevBossName?prevBossName+' đã bị đánh bại! ':'')+def.intro+
+    ' — tiêu diệt '+def.need+' '+def.label+' để dụ '+def.bossName+
+    ' xuất hiện · Giữ nguyên Lv.'+G.level+' · +3 Hồi Huyết Đan',
+    5600,def.toastCls);
   updateHUD();saveProgress(true);
 }
 function spawnStageBoss(quiet){
-  if(G.stage===2){
-    var bx=MOTHER.x+4.5,bz=MOTHER.z+7.5;
-    G.boss=spawnEnemy('hoa',bx,bz,true);
-    G.boss.face=Math.atan2(G.px-bx,G.pz-bz);
-    if(!quiet){
-      SFX.queen();G.shake=reduced?0:.5;
-      burst(bx,terrainH(bx,bz)+4,bz,0xff9ec4,90,7,9,1.4);
-      burst(bx,terrainH(bx,bz)+4,bz,0xffe9a8,45,5,7,1.1);
-      toast('Anh Đào Hoa Hậu Xuất Hiện!',
-        'Nàng ngự dưới gốc Anh Đào Mẫu Thụ — đi theo cột sáng hồng trên bản đồ nhỏ',
-        5200,'pink');
-    }
-  }else{
+  var def=currentStageDef(),lm=def.landmark;
+  if(G.stage===1){
     var gx=G.px,gz=G.pz-26;
     if(dist2D(gx,gz,0,-34)<14){gx+=20;gz-=6}
     gx=clamp(gx,-70,70);gz=clamp(gz,-78,60);
-    G.boss=spawnEnemy('golem',gx,gz,true);
+    G.boss=spawnEnemy(def.bossType,gx,gz,true);
     G.boss.aggro=true;
     if(!quiet){
       SFX.boss();G.shake=reduced?0:.7;
-      burst(gx,terrainH(gx,gz)+2,gz,0xc86bff,70,7,8,1.2);
-      toast('Cổ Thạch Ma Vương Xuất Hiện!','Đánh bại nó để mở đường vào Rừng Anh Đào',3800);
+      burst(gx,terrainH(gx,gz)+2,gz,def.accent,70,7,8,1.2);
+      toast(def.bossName+' Xuất Hiện!',
+        'Đánh bại nó để mở đường vào Rừng Anh Đào',3800,def.toastCls);
+    }
+  }else{
+    var bx=lm.x+lm.dx,bz=lm.z+lm.dz;
+    G.boss=spawnEnemy(def.bossType,bx,bz,true);
+    G.boss.face=Math.atan2(G.px-bx,G.pz-bz);
+    if(!quiet){
+      if(G.stage===2||G.stage===5)SFX.queen();else SFX.boss();
+      G.shake=reduced?0:.55;
+      burst(bx,terrainH(bx,bz)+4,bz,def.accent,90,7,9,1.4);
+      burst(bx,terrainH(bx,bz)+4,bz,0xffe9a8,45,5,7,1.1);
+      toast(def.bossName+' Xuất Hiện!',
+        'Nó ngự tại '+lm.name+' — đi theo cột sáng trên bản đồ nhỏ',
+        5200,def.toastCls);
     }
   }
   return G.boss;
@@ -3339,20 +3776,24 @@ function toast(big,sub,ms,cls){
 }
 function updateStartCard(){
   var tag=$('startTag');if(!tag)return;
-  if(G.stage===2&&G.phase==='done'){
-    tag.innerHTML='Anh Đào Hoa Hậu đã buông trượng đầu hàng, '+
-      '<b style="color:#ffb8d4">Rừng Anh Đào</b> yên bình trở lại. '+
-      'Vào ngắm hoa rơi, hoặc bấm ↻ trong game để chơi lại từ đầu.';
-    if(!G.started)$('btnStart').textContent='Vào Rừng Anh Đào · Lv.'+G.level;
-  }else if(G.stage===2){
-    tag.innerHTML='Anh Đào Hoa Hậu đã chiếm <b style="color:#ffb8d4">Rừng Anh Đào</b>, '+
-      'hoa yêu bay khắp nơi giữa trời hoa rơi. Tiêu diệt <b style="color:#ffd97a">'+
-      NEED_KILLS2+' hoa yêu</b> để dụ nàng xuất hiện dưới gốc Anh Đào Mẫu Thụ!';
-    if(!G.started)$('btnStart').textContent='Vào Rừng Anh Đào · Lv.'+G.level;
+  var def=currentStageDef();
+  if(G.stage===5&&G.phase==='done'){
+    tag.innerHTML='<b style="color:#ffe9a8">Cửu Thiên Huyền Nữ</b> đã nhường bước, '+
+      'cả 5 màn đều yên bình. Sang đang ở <b style="color:#ffd97a">Lv.'+G.level+
+      '</b> — vào ngắm biển mây, hoặc bấm ↻ để chơi lại từ màn 1, cấp độ vẫn giữ nguyên.';
+    if(!G.started)$('btnStart').textContent='Vào Cửu Thiên Vân Hải · Lv.'+G.level;
+  }else if(G.stage>=2){
+    tag.innerHTML='<b style="color:'+def.accentCss+'">'+def.bossName+'</b> đang chiếm '+
+      '<b style="color:'+def.accentCss+'">'+def.name+'</b>. '+def.intro+
+      '. Tiêu diệt <b style="color:#ffd97a">'+def.need+' '+def.label+
+      '</b> để dụ nó xuất hiện tại '+def.landmark.name+
+      '! Cấp độ <b style="color:#ffd97a">Lv.'+G.level+'</b> được giữ nguyên.';
+    if(!G.started)$('btnStart').textContent='Vào '+def.name+' · Lv.'+G.level;
   }else{
-    tag.innerHTML='Yêu thú đang quấy nhiễu Thanh Vân Sơn. Cầm kiếm lên, tiêu diệt '+
-      '<b style="color:#ffd97a">8 yêu thú</b> để dụ Cổ Thạch Ma Vương xuất hiện và '+
-      'trấn áp nó — rồi bước vào <b style="color:#ffb8d4">Rừng Anh Đào</b> diệt hoa yêu!';
+    tag.innerHTML='Hành trình 5 màn: <b style="color:#ffd97a">Thanh Vân Sơn → '+
+      'Rừng Anh Đào → Tuyết Vực Hàn Sơn → Hoả Diệm Dung Cốc → Cửu Thiên Vân Hải</b>. '+
+      'Tiêu diệt <b style="color:#ffd97a">8 yêu thú</b> để dụ Cổ Thạch Ma Vương '+
+      'xuất hiện và trấn áp nó. Cấp độ, vàng và trang bị được lưu lại qua từng màn.';
     if(!G.started)
       $('btnStart').textContent=(G.level>1||G.kills>0||G.phase!=='hunt')
         ?'Tiếp Tục · Lv.'+G.level:'Vào Tiên Cảnh';
@@ -3447,20 +3888,17 @@ function updateHUD(){
     $('slotFly').classList.toggle('active',v);
     $('btnFly').style.borderColor=v?'#ffe9a8':'';
   },G.flying);
+  var qDef=currentStageDef();
   if(G.phase==='hunt'){
-    hudText('questText',G.stage===2
-      ?'Tiêu diệt hoa yêu trong Rừng Anh Đào'
-      :'Tiêu diệt yêu thú quanh Thanh Vân Sơn');
+    hudText('questText',qDef.hunt);
     hudText('questProg',G.stageKills+' / '+stageNeed());
   }else if(G.phase==='boss'){
-    hudText('questText',G.stage===2
-      ?'Đánh bại Anh Đào Hoa Hậu dưới gốc Mẫu Thụ!'
-      :'Trấn áp Cổ Thạch Ma Vương!');
+    hudText('questText',G.stage===1
+      ?'Trấn áp Cổ Thạch Ma Vương!'
+      :'Đánh bại '+qDef.bossName+' tại '+qDef.landmark.name+'!');
     hudText('questProg',G.boss&&!G.boss.dead?'Máu boss: '+Math.max(0,Math.ceil(G.boss.hp))+' / '+G.boss.maxHp:'');
   }else{
-    hudText('questText',G.stage===2
-      ?'Rừng Anh Đào đã yên bình, hoa rơi trong nắng'
-      :'Thanh Vân Sơn đã yên bình');
+    hudText('questText',qDef.done);
     hudText('questProg','Hoàn thành ✓');
   }
   /* Target plate: nearest living enemy within 26 */
@@ -3475,7 +3913,7 @@ function updateHUD(){
   if(showT){
     hudText('tName',(best.boss?'★ ':'')+best.name);
     hudFlag('tCls',function(v){$('tName').className=v},
-      best.boss?('boss'+(G.stage===2?' pink':'')):'');
+      best.boss?('boss '+(currentStageDef().toastCls||'')).trim():'');
     hudBar('tHp',$('tFill'),best.hp/best.maxHp);
     hudText('tText',Math.max(0,Math.ceil(best.hp))+' / '+best.maxHp);
   }
@@ -3486,11 +3924,8 @@ function drawMinimap(){
   var S=mm.width,C=S/2,scale=C/105;
   mmCtx.clearRect(0,0,S,S);
   var grad=mmCtx.createRadialGradient(C,C,6,C,C,C);
-  if(G.stage===2){
-    grad.addColorStop(0,'rgba(74,34,54,.95)');grad.addColorStop(1,'rgba(34,14,30,.95)');
-  }else{
-    grad.addColorStop(0,'rgba(24,58,52,.95)');grad.addColorStop(1,'rgba(8,26,28,.95)');
-  }
+  var mDef=currentStageDef();
+  grad.addColorStop(0,mDef.minimap[0]);grad.addColorStop(1,mDef.minimap[1]);
   mmCtx.fillStyle=grad;mmCtx.beginPath();mmCtx.arc(C,C,C-1,0,6.3);mmCtx.fill();
   mmCtx.strokeStyle='rgba(212,162,74,.5)';mmCtx.lineWidth=1.5;
   mmCtx.beginPath();mmCtx.arc(C,C,C-2,0,6.3);mmCtx.stroke();
@@ -3499,22 +3934,22 @@ function drawMinimap(){
     if(dist2D(mx,mz,C,C)>C-5)return;
     mmCtx.fillStyle=color;mmCtx.beginPath();mmCtx.arc(mx,mz,r,0,6.3);mmCtx.fill();
   }
-  dot(POND.x,POND.z,G.stage===2?'#9a7fd8':'#3a9bc8',POND.r*scale);
+  dot(POND.x,POND.z,mDef.minimap[2],POND.r*scale);
   dot(0,-34,'#ffd97a',3.4); /* pagoda */
   dot(0,10,'#e8a04c',2.4);  /* gate */
   dot(SHOP_POS.x,SHOP_POS.z,'#ffd94d',3.2); /* Bách Bảo Các */
   dot(SHOP_POS.x,SHOP_POS.z,'#7a4d00',1.4);
-  if(G.stage===2){
-    /* Anh Đào Mẫu Thụ: chấm hồng, nhấp nháy khi Hoa Hậu đã xuất hiện */
+  if(G.stage>=2){
+    /* Địa danh boss của màn: chấm màu màn, nhấp nháy khi boss đã xuất hiện */
     var pulse=G.phase==='boss'?4.6+Math.sin(G.time*6)*1.4:4.2;
-    dot(MOTHER.x,MOTHER.z,'#ff8fb8',pulse);
-    dot(MOTHER.x,MOTHER.z,'#ffeef5',1.9);
+    dot(mDef.landmark.x,mDef.landmark.z,mDef.accentCss,pulse);
+    dot(mDef.landmark.x,mDef.landmark.z,'#ffffff',1.9);
   }
   drops.forEach(function(d){
     if(d.kind==='gold'||d.kind==='gem')dot(d.x,d.z,'#ffd94d',1.7);
   });
   enemies.forEach(function(e){
-    if(!e.dead)dot(e.x,e.z,e.boss?(G.stage===2?'#ff5ea8':'#c86bff'):
+    if(!e.dead)dot(e.x,e.z,e.boss?mDef.accentCss:
       e.elite?'#ffc04d':'#ff6b5e',e.boss?4.4:e.elite?3.4:2.6);
   });
   /* player arrow */
@@ -3562,28 +3997,29 @@ function damageEnemy(e,amount,crit,kb){
 }
 function killEnemy(e){
   e.dead=true;e.deathT=0;e.hp=0;
+  var def=currentStageDef();
   var ey=e.y+e.hover+1.2;
-  burst(e.x,ey,e.z,e.boss?(G.stage===2?0xff8fb8:0xc86bff):(G.stage===2?0xffc7da:0xa8e6b0),
+  burst(e.x,ey,e.z,e.boss?def.accent:def.accentLight,
     e.boss?90:34,5.5,6,1.1);
   burst(e.x,ey,e.z,0xffe9a8,e.boss?50:18,4,5,.9,{size:.38});
-  spawnPillar(e.x,e.y,e.z,e.boss?(G.stage===2?0xff8fb8:0xc86bff):0xa8e6b0,
+  spawnPillar(e.x,e.y,e.z,e.boss?def.accent:def.accentLight,
     e.boss?3.2:1.5,e.boss?11:6,e.boss?1.3:.8);
   spawnRing(e.x,e.y,e.z,0xffe9a8,(e.boss?8:4)*e.built.scale,.7);
   floatText(e.x,e.y+e.hover+2.6,e.z,'+'+e.exp+' EXP','exp');
   gainExp(e.exp);
   spawnDrops(e);
-  if(e.boss&&G.stage===1){
-    /* Thắng màn 1: mở màn 2 Rừng Anh Đào ngay tại chỗ */
+  if(e.boss&&G.stage<5){
+    /* Thắng boss: mở map kế tiếp ngay, cấp độ giữ nguyên */
     slamRing.visible=false;
-    enterStage2();
+    enterStage(G.stage+1,e.name);
     return;
   }
   if(e.boss){
     G.phase='done';slamRing.visible=false;
     SFX.win();
     setTimeout(function(){endGame(true)},1400);
-    toast('Anh Đào Hoa Hậu Đã Bị Đánh Bại!',
-      'Rừng Anh Đào trở lại yên bình, hoa rơi trong nắng',4200,'pink');
+    toast(def.bossName+' Đã Bị Đánh Bại!',
+      def.done+' · Lv.'+G.level+' được lưu lại',4200,def.toastCls);
   }else{
     G.kills++;
     if(G.phase==='hunt'){
@@ -3593,7 +4029,7 @@ function killEnemy(e){
         spawnStageBoss(false);
       }else{
         toast('Đã diệt '+G.stageKills+' / '+stageNeed()+
-          (G.stage===2?' hoa yêu':' yêu thú'),'',1500,G.stage===2?'pink':'');
+          ' '+def.label,'',1500,def.toastCls);
       }
     }
   }
@@ -3601,7 +4037,9 @@ function killEnemy(e){
 }
 function gainExp(n){
   G.exp+=n;
+  var leveled=false;
   while(G.exp>=G.expNext){
+    leveled=true;
     G.exp-=G.expNext;G.level++;
     G.expNext=Math.round(70*Math.pow(G.level,1.32));
     G.maxHp+=22;G.maxMp+=10;G.hp=G.maxHp;G.mp=G.maxMp;
@@ -3614,6 +4052,7 @@ function gainExp(n){
     toast('Đột Phá! Lv.'+G.level,'Máu và linh lực đã hồi đầy',2400);
     floatText(G.px,G.py+3.6,G.pz,'LEVEL UP!','crit');
   }
+  if(leveled&&G.started)saveProgress(true);
 }
 function hurtPlayer(amount){
   if(G.over||!G.started)return;
@@ -4010,59 +4449,50 @@ function useMpPotion(){
 function endGame(won){
   if(G.over)return;
   G.over=true;G.won=won;
+  var def=currentStageDef();
   $('endSeal').textContent=won?'勝':'敗';
   $('endTitle').textContent=won?'Thắng Lợi!':'Trọng Thương...';
   if(won){
-    $('endText').innerHTML='Cổ Thạch Ma Vương đã bị trấn áp, Anh Đào Hoa Hậu cũng '+
-      'buông trượng đầu hàng. Sang đạt <b style="color:#ffd97a">Lv.'+G.level+'</b>, '+
-      'tiêu diệt '+(G.kills+2)+' yêu thú và hoa yêu, nhặt được <b style="color:#ffd97a">'+
-      G.goldTotal+' vàng</b>. Thanh Vân Sơn cùng Rừng Anh Đào '+
-      'yên bình trở lại, hoa rơi trong nắng!';
-  }else if(G.stage===2){
-    $('endText').innerHTML='Sang đã gục ngã giữa trời hoa rơi ở '+
-      '<b style="color:#ffd97a">Lv.'+G.level+'</b> sau khi diệt '+G.stageKills+
-      ' / '+NEED_KILLS2+' hoa yêu. Đừng nản — vào lại Rừng Anh Đào, cấp độ vẫn được giữ!';
+    $('endText').innerHTML='Cả năm boss đã bị trấn áp: Cổ Thạch Ma Vương, '+
+      'Anh Đào Hoa Hậu, Hàn Băng Ma Vương, Viêm Diệm Ma Vương và '+
+      'Cửu Thiên Huyền Nữ. Sang đạt <b style="color:#ffd97a">Lv.'+G.level+'</b>, '+
+      'tiêu diệt '+(G.kills+5)+' yêu thú, nhặt được <b style="color:#ffd97a">'+
+      G.goldTotal+' vàng</b>. Năm vùng đất yên bình trở lại — '+
+      'cấp độ và trang bị được lưu lại, chơi lại vẫn giữ nguyên Lv.'+G.level+'!';
   }else{
-    $('endText').innerHTML='Sang đã gục ngã trước yêu thú ở '+
-      '<b style="color:#ffd97a">Lv.'+G.level+'</b> sau khi diệt '+G.kills+
-      ' con. Tu tiên vốn gian nan — thử lại nhé!';
+    $('endText').innerHTML='Sang đã gục ngã ở <b style="color:'+def.accentCss+'">'+
+      def.name+'</b> tại <b style="color:#ffd97a">Lv.'+G.level+'</b> sau khi diệt '+
+      G.stageKills+' / '+def.need+' '+def.label+
+      '. Đừng nản — vào lại '+def.name+', cấp độ Lv.'+G.level+' vẫn được giữ nguyên!';
   }
-  $('btnAgain').textContent=(!won&&G.stage===2)?'Vào Lại Rừng Anh Đào':
-    (won?'Chơi Lại Từ Đầu':'Chơi Lại');
+  $('btnAgain').textContent=won
+    ?'Chơi Lại Từ Màn 1 · Giữ Lv.'+G.level
+    :'Vào Lại '+def.name+' · Giữ Lv.'+G.level;
   $('endCard').style.display='block';
   if(!won)SFX.die();
   updateHUD();saveProgress(true);
 }
-function resetGame(){
+/* Bắt đầu lại một màn mà KHÔNG reset cấp độ: cấp độ, kinh nghiệm,
+   máu/linh lực tối đa, vàng, trang bị và đan dược đều giữ nguyên. */
+function restartStage(stage,replay){
+  var def=stageDef(stage);
   clearEnemies();
-  G.stage=1;G.stageKills=0;
-  G.px=0;G.pz=16;G.py=terrainH(0,16);G.vy=0;G.flying=false;G.face=Math.PI;G.yaw=0;G.pitch=.34;
-  G.level=1;G.exp=0;G.expNext=70;G.maxHp=220;G.maxMp=100;G.hp=220;G.mp=100;
-  G.kills=0;G.potions=5;G.mpPotions=2;G.phase='hunt';G.over=false;G.won=false;G.atkCd=0;
-  G.gold=60;G.goldTotal=0;G.goldShown=60;G.combo=0;G.comboT=0;
-  G.equip={sword:0,armor:0,amulet:0,boots:0,crit:0,magnet:0};
-  clearDrops();closeShop();
-  G.cd={s1:0,s2:0,s3:0,pot:0};G.orbitT=0;orbitGroup.visible=false;slamRing.visible=false;
-  P.mount.visible=false;P.mountGlow.visible=false;
-  $('endCard').style.display='none';$('vignette').style.opacity=0;
-  applyStageVisuals(1);
-  populateStage(1);updateHUD();saveProgress(true);
-  toast('Thanh Vân Sơn','Tiêu diệt '+NEED_KILLS+' yêu thú quanh núi',2600);
-}
-/* Gục ở màn 2: vào lại rừng, giữ cấp độ và trang bị */
-function retryStage2(){
-  clearEnemies();
-  G.stage=2;G.stageKills=0;G.phase='hunt';G.over=false;G.won=false;
+  G.stage=stage;G.stageKills=0;G.phase='hunt';G.over=false;G.won=false;
   G.px=0;G.pz=16;G.py=terrainH(0,16);G.vy=0;G.flying=false;G.face=Math.PI;G.yaw=0;G.pitch=.34;
   G.hp=G.maxHp;G.mp=G.maxMp;G.potions=Math.max(G.potions,3);
   G.combo=0;G.comboT=0;clearDrops();closeShop();
   G.cd={s1:0,s2:0,s3:0,pot:0};G.orbitT=0;orbitGroup.visible=false;slamRing.visible=false;
   P.mount.visible=false;P.mountGlow.visible=false;
   $('endCard').style.display='none';$('vignette').style.opacity=0;
-  applyStageVisuals(2);
-  populateStage(2);updateHUD();saveProgress(true);
-  toast('Rừng Anh Đào','Tiêu diệt '+NEED_KILLS2+' hoa yêu giữa trời hoa rơi',3000,'pink');
+  applyStageVisuals(stage);
+  populateStage(stage);updateHUD();saveProgress(true);
+  toast('Màn '+stage+' · '+def.name,
+    (replay?'Chơi lại từ đầu hành trình — ':'')+
+    'Tiêu diệt '+def.need+' '+def.label+' · Giữ nguyên Lv.'+G.level,
+    3200,def.toastCls);
 }
+function resetGame(){restartStage(1,true)}
+function retryStage(){restartStage(G.stage,false)}
 
 /* ================= Account + save progress (Cloudflare D1) =================
    API cùng origin: POST /api/register, POST /api/login, GET /api/me,
@@ -4075,9 +4505,9 @@ var LS={
   del:function(k){try{localStorage.removeItem(k)}catch(e){}}
 };
 var AUTH={token:LS.get('thanhvan_token'),user:LS.get('thanhvan_user'),api:true,busy:false};
-var lastServerSave=0,saveDirty=false;
+var lastServerSave=0,saveDirty=false,lastSaveAt=0;
 function collectSave(){
-  return {level:G.level,exp:G.exp,expNext:G.expNext,
+  return {version:5,level:G.level,exp:G.exp,expNext:G.expNext,
     maxHp:G.maxHp,maxMp:G.maxMp,hp:Math.round(G.hp),mp:Math.round(G.mp),
     kills:G.kills,potions:G.potions,mpPotions:G.mpPotions,
     gold:G.gold,goldTotal:G.goldTotal,equip:G.equip,phase:G.phase,
@@ -4088,6 +4518,7 @@ function collectSave(){
 function applySave(d){
   if(!d||typeof d!=='object')return false;
   function num(v,lo,hi,def){v=Number(v);return isFinite(v)?clamp(v,lo,hi):def}
+  /* Cấp độ luôn lấy từ bản lưu, không bao giờ tự quay về Lv.1 */
   G.level=Math.round(num(d.level,1,999,1));
   G.expNext=Math.round(num(d.expNext,1,1e9,Math.round(70*Math.pow(G.level,1.32))));
   G.exp=Math.round(num(d.exp,0,G.expNext-1,0));
@@ -4105,21 +4536,28 @@ function applySave(d){
     sword:Math.round(num(eq.sword,0,10,0)),armor:Math.round(num(eq.armor,0,10,0)),
     amulet:Math.round(num(eq.amulet,0,10,0)),boots:Math.round(num(eq.boots,0,8,0)),
     crit:Math.round(num(eq.crit,0,8,0)),magnet:Math.round(num(eq.magnet,0,6,0))};
+  /* Chỉ số tối đa tối thiểu theo cấp độ + trang bị, phòng bản lưu cũ thiếu */
+  G.maxHp=Math.max(G.maxHp,220+(G.level-1)*22+G.equip.armor*35);
+  G.maxMp=Math.max(G.maxMp,100+(G.level-1)*10+G.equip.amulet*18);
+  G.hp=clamp(G.hp,1,G.maxHp);G.mp=clamp(G.mp,0,G.maxMp);
   clearDrops();
-  G.stage=d.stage===2?2:1;
+  G.stage=Math.round(num(d.stage,1,5,1));
   G.phase=(d.phase==='boss'||d.phase==='done')?d.phase:'hunt';
-  /* Bản lưu cũ đã thắng màn 1 (phase done, chưa có stage):
-     đưa thẳng vào màn 2 Rừng Anh Đào */
+  /* Bản lưu cũ đã thắng boss của một màn (phase done) thì mở màn kế
+     tiếp: thắng màn 1 -> màn 2, thắng màn 2 (bản cũ) -> màn 3 mới... */
   var migrated=false;
-  if(G.stage===1&&G.phase==='done'){
-    G.stage=2;G.phase='hunt';migrated=true;
+  if(G.phase==='done'&&G.stage<5){
+    G.stage+=1;G.phase='hunt';migrated=true;
   }
-  G.stageKills=migrated?0:Math.round(num(d.stageKills,0,99,
-    G.stage===1?Math.min(G.kills,NEED_KILLS):0));
+  var def=currentStageDef();
+  G.stageKills=migrated?0:Math.round(num(d.stageKills,0,def.need,
+    G.stage===1?Math.min(G.kills,def.need):0));
+  if(G.phase==='boss')G.stageKills=def.need;
   G.px=num(d.px,-94,94,0);G.pz=num(d.pz,-94,94,16);
-  if(migrated){G.px=0;G.pz=16;G.hp=G.maxHp;G.mp=G.maxMp}
+  if(migrated){G.px=0;G.pz=16;G.hp=G.maxHp;G.mp=G.maxMp;G.potions+=3}
   G.py=terrainH(G.px,G.pz);G.vy=0;G.flying=false;
   G.face=num(d.face,-100,100,Math.PI);G.yaw=num(d.yaw,-100,100,0);
+  lastSaveAt=Number(d.savedAt)||0;
   applyStageVisuals(G.stage);
   if(populatedStage!==G.stage){
     clearEnemies();populateStage(G.stage);
@@ -4150,6 +4588,7 @@ function api(path,method,body,keepalive){
 }
 function saveProgress(force,keepalive){
   var data=collectSave();
+  lastSaveAt=data.savedAt;
   LS.set('thanhvan_save',JSON.stringify(data));
   if(!AUTH.token||!AUTH.api)return;
   var now=Date.now();
@@ -4201,8 +4640,8 @@ function onAuthSuccess(data,verb){
     applySave(data.save);
     LS.set('thanhvan_save',JSON.stringify(data.save));
     authMsg(verb+' thành công! Đã tải tiến trình cũ: Lv.'+G.level+
-      ', diệt '+G.kills+' yêu thú'+
-      (G.stage===2?', đang ở Rừng Anh Đào':'')+'.');
+      ', diệt '+G.kills+' yêu thú, đang ở Màn '+G.stage+' · '+
+      currentStageDef().name+'.');
   }else{
     authMsg(verb+' thành công! Tiến trình hiện tại sẽ được lưu cho tài khoản này.');
     saveProgress(true);
@@ -4248,8 +4687,9 @@ $('btnLogout').addEventListener('click',function(){
   if(!AUTH.token)return;
   api('/api/me','GET').then(function(data){
     AUTH.user=data.user.username;LS.set('thanhvan_user',AUTH.user);AUTH.api=true;
-    if(data.save){applySave(data.save);LS.set('thanhvan_save',JSON.stringify(data.save))}
-    else saveProgress(true);
+    if(data.save&&(Number(data.save.savedAt)||0)>=lastSaveAt){
+      applySave(data.save);LS.set('thanhvan_save',JSON.stringify(data.save));
+    }else saveProgress(true); /* bản trên máy mới hơn: đẩy lên máy chủ */
     authMsg('Đã tự đăng nhập: '+AUTH.user+' · tiến trình cũ đã sẵn sàng.');
     setAuthUI();
   }).catch(function(err){
@@ -4500,21 +4940,22 @@ function startGame(){
   $('startCard').style.display='none';
   if(!G.started){
     G.started=true;
-    if(G.stage===2)
-      toast('Màn 2 · Rừng Anh Đào',
-        G.phase==='boss'
-          ?'Anh Đào Hoa Hậu đang ngự dưới gốc Mẫu Thụ — theo cột sáng hồng!'
-          :'Hoa rơi đầy trời — tiêu diệt '+NEED_KILLS2+' hoa yêu',
-        3600,'pink');
-    else
-      toast('Thanh Vân Sơn','Tiêu diệt '+NEED_KILLS+' yêu thú · đánh quái rơi vàng, bấm B mở shop',3600);
+    var def=currentStageDef();
+    toast('Màn '+G.stage+' · '+def.name,
+      G.phase==='boss'
+        ?def.bossName+' đang ngự tại '+def.landmark.name+' — theo cột sáng trên bản đồ nhỏ!'
+        :G.phase==='done'
+          ?def.done+' · Lv.'+G.level+' được giữ nguyên'
+          :def.intro+' — tiêu diệt '+def.need+' '+def.label+
+            (G.stage===1?' · đánh quái rơi vàng, bấm B mở shop':''),
+      3800,def.toastCls);
   }
   updateHUD();
 }
 $('btnStart').addEventListener('click',startGame);
 $('btnAgain').addEventListener('click',function(){
   initAudio();
-  if(G.stage===2&&!G.won)retryStage2();else resetGame();
+  if(G.won)resetGame();else retryStage();
 });
 if(document.body.classList.contains('touch')){
   $('ctrlGrid').innerHTML=
@@ -4794,6 +5235,7 @@ function updatePlayer(dt){
 }
 
 function updateEnemies(dt){
+  var def=currentStageDef();
   enemies.forEach(function(e){
     var b=e.built;
     if(e.dead){
@@ -4807,31 +5249,31 @@ function updateEnemies(dt){
         var p=spawnPos();e.x=p.x;e.z=p.z;e.y=terrainH(p.x,p.z);
         e.hp=e.maxHp;e.dead=false;e.deathT=0;e.aggro=false;e.shootCd=rand(1.2,2.6);
         b.g.rotation.z=0;b.g.position.set(e.x,e.y+e.hover,e.z);
-        burst(e.x,e.y+e.hover+1,e.z,G.stage===2?0xffc7da:0xa8e6b0,16,2.5,3.5,.7);
+        burst(e.x,e.y+e.hover+1,e.z,def.accentLight,16,2.5,3.5,.7);
       }
       return;
     }
     var dx=G.px-e.x,dz=G.pz-e.z,dist=Math.hypot(dx,dz);
     var playerHigh=G.py-e.y>3.4;
-    if(G.started&&!G.over&&dist<(e.boss&&G.stage===2?21:17))e.aggro=true;
+    if(G.started&&!G.over&&dist<(e.boss&&G.stage>=2?21:17))e.aggro=true;
     if(dist>46)e.aggro=false;
     var mvx=0,mvz=0,spd=0;
     e.atkCd-=dt;e.castT=Math.max(0,e.castT-dt);
     if(e.aggro&&G.started&&!G.over){
-      /* Hoa Hậu gọi hoa yêu hộ vệ ở 62% và 32% máu */
-      if(e.boss&&G.stage===2){
+      /* Boss màn 2-5 gọi hộ vệ ở 62% và 32% máu */
+      if(e.boss&&def.summon){
         [.62,.32].forEach(function(frac){
           if(e.hp/e.maxHp<frac&&!e.summoned[frac]){
             e.summoned[frac]=true;
             for(var si=0;si<2;si++){
               var sa=rand(0,Math.PI*2);
-              var minion=spawnEnemy(si?'buom':'hoa',
+              var minion=spawnEnemy(def.summon[si],
                 e.x+Math.cos(sa)*5,e.z+Math.sin(sa)*5,false);
               minion.aggro=true;
-              burst(minion.x,minion.y+minion.hover+1.4,minion.z,0xff9ec4,26,4,5,.8);
+              burst(minion.x,minion.y+minion.hover+1.4,minion.z,def.accent,26,4,5,.8);
             }
-            floatText(e.x,e.y+e.hover+6.4,e.z,'Hoa yêu hộ vệ!','crit');
-            SFX.queen();
+            floatText(e.x,e.y+e.hover+6.4,e.z,def.summonText,'crit');
+            if(G.stage===2||G.stage===5)SFX.queen();else SFX.boss();
           }
         });
       }
@@ -4851,17 +5293,18 @@ function updateEnemies(dt){
         if(e.shootCd<=0&&dist<19&&dist>2.5){
           e.shootCd=e.shootEvery*rand(.85,1.2);e.castT=.42;
           spawnEnemyProjectile(e.x,e.y+e.hover+1.95*b.scale,e.z,e.projDmg,0);
-          burst(e.x,e.y+e.hover+1.95*b.scale,e.z,0xffc7da,8,1.6,1.6,.45);
+          burst(e.x,e.y+e.hover+1.95*b.scale,e.z,def.accentLight,8,1.6,1.6,.45);
           SFX.petal();
         }
-        /* Hoa Hậu tung loạt 5 đạn hoa xoè quạt */
+        /* Boss tầm xa tung loạt 5 đạn xoè quạt */
         if(e.boss){
           e.volleyCd-=dt;
           if(e.volleyCd<=0&&dist>5&&dist<26){
             e.volleyCd=4.8;e.castT=.5;
             for(var vi=-2;vi<=2;vi++)
-              spawnEnemyProjectile(e.x,e.y+e.hover+2.1*b.scale,e.z,13,vi*.17);
-            burst(e.x,e.y+e.hover+2.1*b.scale,e.z,0xff9ec4,22,3,3,.6);
+              spawnEnemyProjectile(e.x,e.y+e.hover+2.1*b.scale,e.z,
+                Math.max(10,e.projDmg-2),vi*.17);
+            burst(e.x,e.y+e.hover+2.1*b.scale,e.z,def.accent,22,3,3,.6);
             SFX.petal();
           }
         }
@@ -4877,27 +5320,27 @@ function updateEnemies(dt){
             if(dist<e.range+1.1&&!playerHigh)
               hurtPlayer(e.dmg*rand(.85,1.2));
             burst(e.x+dx/(dist||1)*1.4,e.y+e.hover+1,e.z+dz/(dist||1)*1.4,
-              G.stage===2?0xff9ec4:0xffb08a,7,2,2,.4);
+              def.accent,7,2,2,.4);
           }
         }
       }
-      /* Đòn diện rộng của boss: đập đất / bão cánh hoa */
+      /* Đòn diện rộng của boss theo màn: đập đất, bão hoa/tuyết/lửa/quang */
       if(e.boss){
         e.slamCd-=dt;
-        if(e.slamCd<=0&&dist<(G.stage===2?12.5:11)&&e.slamT<=0){
-          e.slamT=.95;e.slamCd=G.stage===2?5.6:5.2;
+        if(e.slamCd<=0&&dist<def.slam.dist&&e.slamT<=0){
+          e.slamT=.95;e.slamCd=def.slam.cd;
           slamRing.position.set(e.x,terrainH(e.x,e.z)+.22,e.z);
-          slamRing.material.color.set(G.stage===2?0xff5ea8:0xff5544);
+          slamRing.material.color.set(def.accent);
           slamRing.visible=true;
-          if(G.stage===2)SFX.queen();else SFX.boss();
+          if(G.stage===2||G.stage===5)SFX.queen();else SFX.boss();
         }
       }
     }else{
       e.wanderT-=dt;
       if(e.wanderT<=0){
         e.wanderT=rand(2.5,5);
-        if(e.boss&&G.stage===2){
-          /* Hoa Hậu lượn quanh Mẫu Thụ chờ người chơi tới */
+        if(e.boss&&G.stage>=2){
+          /* Boss lượn quanh địa danh của màn chờ người chơi tới */
           e.wx=e.homeX+rand(-7,7);e.wz=e.homeZ+rand(-7,7);
         }else{
           e.wx=e.x+rand(-13,13);e.wz=e.z+rand(-13,13);
@@ -4911,20 +5354,14 @@ function updateEnemies(dt){
     if(e.slamT>0){
       e.slamT-=dt;spd=0;
       slamRing.material.opacity=.35+Math.abs(Math.sin(G.time*16))*.45;
-      var sc=(G.stage===2?1.35:1)+(0.95-e.slamT)*.12;slamRing.scale.set(sc,sc,1);
+      var sc=def.slam.radius/6.4+(0.95-e.slamT)*.12;slamRing.scale.set(sc,sc,1);
       if(e.slamT<=0){
         slamRing.visible=false;G.shake=reduced?0:.55;
-        if(G.stage===2){
-          SFX.thunder();
-          burst(e.x,e.y+.6,e.z,0xff9ec4,75,9,7,1.0);
-          burst(e.x,e.y+.6,e.z,0xffe9a8,35,6,6,.8);
-          if(dist2D(G.px,G.pz,e.x,e.z)<8.8&&G.py-e.y<3.0)hurtPlayer(36);
-        }else{
-          SFX.thunder();
-          burst(e.x,e.y+.5,e.z,0xd9c08a,55,8,6,.9);
-          burst(e.x,e.y+.5,e.z,0xff8a5e,30,6,5,.7);
-          if(dist2D(G.px,G.pz,e.x,e.z)<7&&G.py-e.y<2.6)hurtPlayer(30);
-        }
+        SFX.thunder();
+        burst(e.x,e.y+.6,e.z,def.accent,75,9,7,1.0);
+        burst(e.x,e.y+.6,e.z,0xffe9a8,35,6,6,.8);
+        if(dist2D(G.px,G.pz,e.x,e.z)<def.slam.radius&&G.py-e.y<3.0)
+          hurtPlayer(def.slam.dmg);
       }
     }
     /* Separation */
@@ -4963,7 +5400,7 @@ function updateEnemies(dt){
     });
     if(b.wings)b.wings.forEach(function(w){
       w.pivot.rotation.z=w.base+w.side*
-        Math.sin(G.time*(e.type==='buom'?17:9.5)+e.phase)*.5;
+        Math.sin(G.time*((e.type==='buom'||e.type==='vandiep')?17:9.5)+e.phase)*.5;
     });
     if(b.eliteRing){
       b.eliteRing.rotation.y+=dt*2.4;
@@ -5092,29 +5529,35 @@ function updateEffects(dt){
     pr.x+=pr.vx*dt;pr.y+=pr.vy*dt;pr.z+=pr.vz*dt;
     pr.g.position.set(pr.x,pr.y,pr.z);
     pr.g.rotation.z+=dt*pr.spin;pr.g.rotation.y+=dt*3;
-    if(Math.random()<dt*26)burst(pr.x,pr.y,pr.z,0xffc7da,1,.3,.5,.45,{size:.3});
+    if(Math.random()<dt*26)burst(pr.x,pr.y,pr.z,currentStageDef().accentLight,1,.3,.5,.45,{size:.3});
     var hitPlayer=G.started&&!G.over&&td<1.2;
     if(hitPlayer){
-      burst(pr.x,pr.y,pr.z,0xff8fb8,16,3,3,.55);
+      burst(pr.x,pr.y,pr.z,currentStageDef().accent,16,3,3,.55);
       hurtPlayer(pr.dmg*rand(.85,1.15));
     }
     if(hitPlayer||pr.life<=0||pr.y<terrainH(pr.x,pr.z)+.15){
-      if(!hitPlayer)burst(pr.x,pr.y,pr.z,0xffc7da,8,2,2,.45);
+      if(!hitPlayer)burst(pr.x,pr.y,pr.z,currentStageDef().accentLight,8,2,2,.45);
       scene.remove(pr.g);eProjectiles.splice(ep,1);
     }
   }
   updateParticles(dt);
-  /* Hoa rơi quanh người chơi — màn 2 rơi dày, xoáy theo gió */
-  var petalFall=G.stage===2?1.35:.75;
-  var petalSway=G.stage===2?2.3:1.4;
-  var gust=G.stage===2?Math.max(0,Math.sin(G.time*.45))*2.2:0;
+  /* Hạt bay quanh người chơi theo màn: cánh hoa, tuyết rơi,
+     tàn lửa bay lên (màn 4), tiên quang lững lờ (màn 5) */
+  var pDef=currentStageDef().particle;
+  var gust=G.stage===2||G.stage===3
+    ?Math.max(0,Math.sin(G.time*.45))*2.2:0;
   for(var q=0;q<petalActive;q++){
-    petalPos[q*3]+=Math.sin(G.time*1.3+petalSeed[q])*dt*petalSway+dt*(.8+gust);
-    petalPos[q*3+1]-=dt*petalFall*(0.75+0.25*Math.sin(petalSeed[q]*3));
-    petalPos[q*3+2]+=Math.cos(G.time*1.1+petalSeed[q])*dt*(petalSway*.8);
-    if(petalPos[q*3+1]<terrainH(petalPos[q*3],petalPos[q*3+2])+.2){
+    petalPos[q*3]+=Math.sin(G.time*1.3+petalSeed[q])*dt*pDef.sway+dt*(.8+gust);
+    petalPos[q*3+1]+=(pDef.rise?1:-1)*dt*pDef.fall*(0.75+0.25*Math.sin(petalSeed[q]*3));
+    petalPos[q*3+2]+=Math.cos(G.time*1.1+petalSeed[q])*dt*(pDef.sway*.8);
+    var groundY=terrainH(petalPos[q*3],petalPos[q*3+2]);
+    if(pDef.rise
+        ?petalPos[q*3+1]>G.py+17
+        :petalPos[q*3+1]<groundY+.2){
       petalPos[q*3]=G.px+rand(-55,55);petalPos[q*3+2]=G.pz+rand(-55,55);
-      petalPos[q*3+1]=G.py+rand(7,16);
+      petalPos[q*3+1]=pDef.rise
+        ?terrainH(petalPos[q*3],petalPos[q*3+2])+rand(.4,2.5)
+        :G.py+rand(7,16);
     }
   }
   petalGeo.attributes.position.needsUpdate=true;
@@ -5150,9 +5593,10 @@ function updateAmbient(dt){
     b.m.rotation.x=Math.sin(G.time*1.7+b.phase)*(reduced?.04:.13);
     b.m.rotation.y=Math.sin(G.time*1.15+b.phase)*.1;
   });
-  if(motherBeam&&G.stage===2){
-    motherBeam.rotation.y+=dt*.25;
-    motherBeam.material.opacity=G.phase==='boss'
+  var beam=G.stage===2?motherBeam:stageBeams[G.stage];
+  if(beam){
+    beam.rotation.y+=dt*.25;
+    beam.material.opacity=G.phase==='boss'
       ?.3+Math.sin(G.time*5)*.1
       :.12+Math.sin(G.time*1.6)*.04;
   }

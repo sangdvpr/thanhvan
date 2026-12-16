@@ -1,6 +1,6 @@
 /* Thanh Vân Tiên Cảnh — service worker: chơi offline + cài lên màn hình chính.
    Tăng CACHE khi phát hành bản mới để client nhận file mới. */
-const CACHE = 'thanhvan-v3';
+const CACHE = 'thanhvan-v4';
 const PRECACHE = [
   './',
   'index.html',
