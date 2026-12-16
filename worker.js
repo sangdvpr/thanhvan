@@ -126,10 +126,10 @@ function sanitizeSave(d) {
       };
     })(),
     phase,
-    stage: Math.round(num(d.stage, 1, 5, 1)),
+    stage: Math.round(num(d.stage, 1, 8, 1)),
     stageKills: Math.round(num(d.stageKills, 0, 99, 0)),
-    nextStage: Math.round(num(d.nextStage, 0, 5, 0)),
-    clearedStage: Math.round(num(d.clearedStage, 0, 5, 0)),
+    nextStage: Math.round(num(d.nextStage, 0, 8, 0)),
+    clearedStage: Math.round(num(d.clearedStage, 0, 8, 0)),
     lastBossName: typeof d.lastBossName === 'string'
       ? d.lastBossName.slice(0, 80) : '',
     transitionReward: !!d.transitionReward,
