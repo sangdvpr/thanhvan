@@ -368,7 +368,7 @@
   <button class="slot" id="slotS2" aria-label="Vạn Kiếm Quy Tông"><span class="key">2</span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5 V7 M12 17 V21.5 M2.5 12 H7 M17 12 H21.5 M5.3 5.3 L8.5 8.5 M15.5 15.5 L18.7 18.7 M18.7 5.3 L15.5 8.5 M8.5 15.5 L5.3 18.7"/></svg><span class="nm">Vạn Kiếm</span><i class="cd"></i></button>
   <button class="slot" id="slotS3" aria-label="Thiên Lôi"><span class="key">3</span><svg viewBox="0 0 24 24"><path d="M13 2 L5 13.5 H11 L9.5 22 L19 10 H12.8 Z"/></svg><span class="nm">Thiên Lôi</span><i class="cd"></i></button>
   <button class="slot" id="slotFly" aria-label="Ngự kiếm phi hành"><span class="key">F</span><svg viewBox="0 0 24 24"><path d="M2.5 17.5 L21.5 6.5 M14 9.5 L17.5 12.5 M5 14.5 C7 18 10 19.5 13.5 19 M8 11.5 C9 14.5 11.5 16 14.5 15.8"/></svg><span class="nm">Ngự Kiếm</span><i class="cd"></i></button>
-  <button class="slot" id="slotPot" aria-label="Uống thuốc hồi máu"><span class="key">H</span><span class="cnt" id="potCnt">5</span><svg viewBox="0 0 24 24"><path d="M10 3 H14 M11 3 V8 C8 9.5 6.5 12 6.5 15 a5.5 5.5 0 0 0 11 0 C17.5 12 16 9.5 13 8 V3 M9.5 15 H14.5 M12 12.5 V17.5"/></svg><span class="nm">Hồi Huyết</span><i class="cd"></i></button>
+  <button class="slot" id="slotPot" aria-label="Uống Hồi Huyết Đan, máu thấp tự uống" title="Hồi Huyết Đan (H) · máu ≤35% tự uống"><span class="key">H</span><span class="cnt" id="potCnt">5</span><svg viewBox="0 0 24 24"><path d="M10 3 H14 M11 3 V8 C8 9.5 6.5 12 6.5 15 a5.5 5.5 0 0 0 11 0 C17.5 12 16 9.5 13 8 V3 M9.5 15 H14.5 M12 12.5 V17.5"/></svg><span class="nm">Hồi Huyết</span><i class="cd"></i></button>
   <button class="slot" id="slotMp" aria-label="Uống Linh Lực Đan"><span class="key">G</span><span class="cnt" id="mpCnt">2</span><svg viewBox="0 0 24 24" style="stroke:#8fd0ff"><path d="M12 3 C12 3 6 10.5 6 15 a6 6 0 0 0 12 0 C18 10.5 12 3 12 3 Z M9.5 15.5 a2.8 2.8 0 0 0 2.5 3"/></svg><span class="nm">Linh Đan</span><i class="cd"></i></button>
   <button class="slot autoSlot" id="slotAuto" type="button" aria-label="Bật tự động đánh quái gần nhất" aria-pressed="false" title="Tự động đánh quái gần nhất (T)"><span class="key">T</span><span class="cnt" id="autoState">TẮT</span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.2"/><path d="M12 2.5 V6 M12 18 V21.5 M2.5 12 H6 M18 12 H21.5 M8.8 15.2 L15.2 8.8 M15.2 8.8 L15.6 12 M15.2 8.8 L12 8.4"/></svg><span class="nm">Tự Đánh</span><i class="cd"></i></button>
 </div>
@@ -385,7 +385,7 @@
 <button id="btnAutoTouch" type="button" aria-label="Bật tự động đánh quái gần nhất" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.2"/><path d="M12 2.5 V6 M12 18 V21.5 M2.5 12 H6 M18 12 H21.5 M8.8 15.2 L15.2 8.8 M15.2 8.8 L15.6 12 M15.2 8.8 L12 8.4"/></svg><span>Tự Đánh</span><small id="autoTouchState">TẮT</small></button>
 
 <div id="touchPots">
-  <button class="potBtn" id="btnPotT" aria-label="Uống thuốc hồi máu"><span class="cnt" id="potCntT">5</span><svg viewBox="0 0 24 24"><path d="M10 3 H14 M11 3 V8 C8 9.5 6.5 12 6.5 15 a5.5 5.5 0 0 0 11 0 C17.5 12 16 9.5 13 8 V3 M9.5 15 H14.5 M12 12.5 V17.5"/></svg><small>Hồi Huyết</small></button>
+  <button class="potBtn" id="btnPotT" aria-label="Uống Hồi Huyết Đan, máu thấp tự uống"><span class="cnt" id="potCntT">5</span><svg viewBox="0 0 24 24"><path d="M10 3 H14 M11 3 V8 C8 9.5 6.5 12 6.5 15 a5.5 5.5 0 0 0 11 0 C17.5 12 16 9.5 13 8 V3 M9.5 15 H14.5 M12 12.5 V17.5"/></svg><small>Hồi Huyết</small></button>
   <button class="potBtn mp" id="btnMpT" aria-label="Uống Linh Lực Đan"><span class="cnt" id="mpCntT">2</span><svg viewBox="0 0 24 24"><path d="M12 3 C12 3 6 10.5 6 15 a6 6 0 0 0 12 0 C18 10.5 12 3 12 3 Z"/></svg><small>Linh Đan</small></button>
 </div>
 <button id="shopPrompt" type="button">Bách Bảo Các · Chạm để mua đồ</button>
@@ -406,7 +406,7 @@
     <div><b>1 · 2 · 3</b> Kiếm Khí · Vạn Kiếm · Thiên Lôi</div>
     <div><b>F</b> Ngự kiếm phi hành</div>
     <div><b>Space</b> Nhảy &nbsp; <b style="min-width:0">Shift</b> Chạy nhanh</div>
-    <div><b>H / G</b> Hồi Huyết Đan / Linh Lực Đan</div>
+    <div><b>H / G</b> Hồi Huyết Đan / Linh Lực Đan · máu ≤35% tự uống Hồi Huyết</div>
     <div><b>B</b> Shop Bách Bảo Các — đánh quái rơi vàng, nhặt để mua đồ</div>
     <div><b>I / C</b> Túi đồ / chi tiết nhân vật</div>
     <div><b>Q / E</b> Xoay camera</div>
@@ -6254,6 +6254,7 @@ var G={
   atkCd:0,atkAnim:0,atkCombo:0,castAnim:0,hurtCd:0,lastHurt:-9,
   auto:false,autoTarget:null,autoDist:0,autoPaused:false,autoSprint:false,
   autoSkillT:0,autoStuckT:0,autoCheckX:0,autoCheckZ:0,autoSideT:0,autoSide:1,
+  potWarned:false,
   cd:{s1:0,s2:0,s3:0,pot:0},orbitT:0,orbitTick:0,
   moveMag:0,runPhase:0,pendingStrikes:[]
 };
@@ -7353,7 +7354,8 @@ function faceNearest(range){
    trừ khi có quái hộ vệ đứng sát người), tự chạy tới tầm đánh, đánh thường
    và dùng kỹ năng khi hợp lý. Kéo WASD/cần gạt hoặc ngự kiếm sẽ tạm dừng;
    mở shop/túi đồ/trợ giúp cũng tạm dừng. Chế độ giữ qua Tiên Môn sang màn
-   kế, nhưng không tự uống thuốc và tắt khi chết/chơi lại/hết màn cuối. */
+   kế và tắt khi chết/chơi lại/hết màn cuối. Máu xuống thấp thì nhân vật
+   tự uống Hồi Huyết Đan (xem updateAutoPotion), kể cả khi đánh tay. */
 function autoCombatAllowed(){
   return G.started&&!G.over&&!G.shopOpen&&!G.bagOpen&&
     !G.transitionEntering&&(G.phase==='hunt'||G.phase==='boss')&&
@@ -7435,9 +7437,9 @@ function setAutoAttack(on,announce){
         sub=(G.phase==='boss'&&G.autoTarget.boss
           ?'Ưu tiên boss: ':'Mục tiêu gần nhất: ')+G.autoTarget.name+' cách '+
           Math.max(0,Math.round(G.autoDist))+
-          'm · Tự dùng kỹ năng, không tự uống thuốc · WASD/cần gạt để tạm dừng';
+          'm · Tự dùng kỹ năng, máu ≤35% tự uống Hồi Huyết Đan · WASD/cần gạt để tạm dừng';
       else
-        sub='Đang chờ quái xuất hiện · Tự dùng kỹ năng, không tự uống thuốc · WASD/cần gạt để tạm dừng';
+        sub='Đang chờ quái xuất hiện · Tự dùng kỹ năng, máu ≤35% tự uống Hồi Huyết Đan · WASD/cần gạt để tạm dừng';
       toast('Tự Động Đánh Quái',sub,3400);
     }else{
       toast('Đã Tắt Tự Động Đánh','Bạn tự điều khiển nhân vật',1500);
@@ -7843,21 +7845,44 @@ function doJump(){
   if(!G.started||G.over||G.shopOpen||G.bagOpen||G.transitionEntering||G.flying||!G.grounded)return;
   G.vy=8.6;G.grounded=false;SFX.jump();
 }
-function usePotion(fromBag){
+function usePotion(fromBag,auto){
   if(!G.started||G.over||G.shopOpen||(G.bagOpen&&!fromBag)||
      G.transitionEntering||G.cd.pot>0)return false;
   if(G.potions<=0){toast('Hết Hồi Huyết Đan!','Đánh quái rơi thêm, hoặc bấm B mua ở Bách Bảo Các',1900);return false}
   if(G.hp>=G.maxHp)return false;
   G.potions--;G.cd.pot=2;
   var heal=G.maxHp*.45;G.hp=clamp(G.hp+heal,0,G.maxHp);
+  if(G.hp>=G.maxHp*.3)$('vignette').style.opacity=0;
   SFX.potion();
-  floatText(G.px,G.py+3.3,G.pz,'+'+Math.round(heal),'heal');
+  floatText(G.px,G.py+3.3,G.pz,(auto?'Tự uống đan +':'+')+Math.round(heal),'heal');
   burst(G.px,G.py+.5,G.pz,0x9df0a8,38,1.1,3.4,1.05,
     {size:.34,grav:1.8,swirl:7,swirlR:1.25});
   spawnRing(G.px,G.py,G.pz,0x9df0a8,2.6,.6);
   spawnPillar(G.px,G.py,G.pz,0x7fe89a,1.35,4.5,.7);
   updateHUD();saveProgress();
   return true;
+}
+/* Tự uống Hồi Huyết Đan khi máu thấp: máu còn ≤35% trong lúc săn quái
+   hoặc đánh boss thì nhân vật tự uống một viên (hồi 45% nên lên khoảng
+   80%, không phí đan), dùng chung hồi chiêu 2 giây với phím H nên vẫn
+   bấm H uống sớm hơn được. Áp dụng cả khi đánh tay lẫn Tự Đánh; không
+   uống ở Tiên Môn, khi mở shop/túi đồ hay lúc chuyển màn. Hết đan thì
+   chỉ cảnh báo một lần cho tới khi máu hồi lên trên ngưỡng. */
+var AUTO_POT_HP=.35;
+function updateAutoPotion(){
+  if(!G.started||G.over||G.shopOpen||G.bagOpen||G.transitionEntering||
+     (G.phase!=='hunt'&&G.phase!=='boss'))return;
+  if(G.hp>G.maxHp*AUTO_POT_HP){G.potWarned=false;return}
+  if(G.hp<=0||G.cd.pot>0)return;
+  if(G.potions<=0){
+    if(!G.potWarned){
+      G.potWarned=true;
+      toast('Máu thấp — hết Hồi Huyết Đan!',
+        'Đánh quái rơi thêm, hoặc bấm B mua ở Bách Bảo Các',2400);
+    }
+    return;
+  }
+  usePotion(false,true);
 }
 
 /* ================= Rơi đồ: vàng, đan dược, linh thạch =================
@@ -8035,7 +8060,7 @@ function updateDrops(dt){
 var COIN_SVG='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><rect x="9.4" y="9.4" width="5.2" height="5.2"/></svg>';
 var SHOP_ITEMS=[
   {id:'pot',name:'Hồi Huyết Đan',icon:'<path d="M10 3 H14 M11 3 V8 C8 9.5 6.5 12 6.5 15 a5.5 5.5 0 0 0 11 0 C17.5 12 16 9.5 13 8 V3 M9.5 15 H14.5 M12 12.5 V17.5"/>',cls:'green',
-   desc:'Hồi 45% máu khi uống (phím H). Đánh quái cũng có cơ hội rơi thêm.',
+   desc:'Hồi 45% máu khi uống (phím H); máu ≤35% nhân vật tự uống. Đánh quái cũng có cơ hội rơi thêm.',
    price:35,own:function(){return 'Đang có: '+G.potions+' viên'},
    buy:function(){G.potions++;return '+1 Hồi Huyết Đan'}},
   {id:'pot5',name:'Hồi Huyết Đan ×5',icon:'<path d="M8 4 H11 M9.5 4 V8 C7.5 9.2 6.5 11 6.5 13.5 a3.6 3.6 0 0 0 7.2 0 C13.7 11 12.7 9.2 11 8 M15 10 h3 M16.5 10 v3 c-1.6 1-2.4 2.4-2.4 4.2 a3 3 0 0 0 6 0 c0-1.8-.8-3.2-2.4-4.2"/>',cls:'green',
@@ -8191,7 +8216,7 @@ function bagItems(){
      actionLabel:'Mở Bách Bảo Các',action:function(){openShop()}},
     {id:'pot',name:'Hồi Huyết Đan',type:'Đan dược hồi máu',rarity:{cls:'r1',name:'Lục phẩm'},
      qty:function(){return G.potions},
-     desc:'Uống để hồi 45% máu tối đa. Có thể mua ở Bách Bảo Các hoặc nhặt khi đánh quái rơi đồ.',
+     desc:'Uống để hồi 45% máu tối đa; máu còn ≤35% khi săn quái/đánh boss nhân vật sẽ tự uống. Có thể mua ở Bách Bảo Các hoặc nhặt khi đánh quái rơi đồ.',
      effect:function(){return 'Hồi <b>'+Math.round(G.maxHp*.45)+' máu</b> · Máu hiện tại <b>'+Math.ceil(G.hp)+' / '+G.maxHp+'</b>'},
      actionLabel:'Uống Hồi Huyết Đan',
      action:function(){
@@ -9104,7 +9129,7 @@ if(document.body.classList.contains('touch')){
     '<div><b>Kiếm Khí / Vạn Kiếm / Lôi</b> Ba kỹ năng</div>'+
     '<div><b>Bay</b> Ngự kiếm phi hành</div>'+
     '<div><b>Nhảy</b> Nhảy lên</div>'+
-    '<div><b>Nút thuốc trái</b> Hồi Huyết Đan / Linh Lực Đan</div>'+
+    '<div><b>Nút thuốc trái</b> Hồi Huyết Đan / Linh Lực Đan · máu ≤35% tự uống Hồi Huyết</div>'+
     '<div><b>Giỏ hàng góc phải</b> Shop Bách Bảo Các — đánh quái rơi vàng, nhặt để mua đồ</div>'+
     '<div><b>Túi góc phải</b> Túi đồ và chi tiết nhân vật</div>'+
     '<div><b>Tiên Môn</b> Thắng boss sẽ vào không gian chuyển màn, chuẩn bị rồi chạm cổng để qua màn kế</div>'+
@@ -9204,6 +9229,7 @@ function updatePlayer(dt){
   }
   G.atkCd=Math.max(0,G.atkCd-dt);
   ['s1','s2','s3','pot'].forEach(function(k){G.cd[k]=Math.max(0,G.cd[k]-dt)});
+  updateAutoPotion(); /* máu ≤35% thì tự uống Hồi Huyết Đan */
   /* Pending lightning strikes */
   for(var i=G.pendingStrikes.length-1;i>=0;i--){
     var ps=G.pendingStrikes[i];
